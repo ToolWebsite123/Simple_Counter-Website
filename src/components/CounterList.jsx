@@ -1,187 +1,302 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
+import { useI18n } from '../i18n/I18nContext'
 
-function CounterList({ 
-  counters, 
-  selectedCounterId, 
-  onSelectCounter, 
-  onDeleteCounter, 
+function CounterList({
+  counters,
+  selectedCounterId,
+  onSelectCounter,
+  onDeleteCounter,
   onRenameCounter,
   onDuplicateCounter,
-  onCreateClick, 
-  onClose 
+  onReorderCounters,
+  onImportCounters,
+  onCreateClick,
+  onClose,
 }) {
+  const { t } = useI18n()
   const [searchQuery, setSearchQuery] = useState('')
+  const [dragIndex, setDragIndex] = useState(null)
+  const [backupStatus, setBackupStatus] = useState('')
+  const fileInputRef = useRef(null)
 
-  // Filter counters based on search query
   const filteredCounters = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return counters
-    }
-
+    if (!searchQuery.trim()) return counters
     const query = searchQuery.toLowerCase().trim()
-    
-    return counters.filter(counter => {
-      // Search by name
+    return counters.filter((counter) => {
       const nameMatch = counter.name.toLowerCase().includes(query)
-      
-      // Search by recent activity
-      // Check if counter has history entries in the last 24 hours
-      const hasRecentActivity = counter.history && counter.history.length > 0 && (() => {
-        const lastEntry = counter.history[counter.history.length - 1]
-        if (!lastEntry) return false
-        const lastActivityTime = new Date(lastEntry.timestamp)
-        const now = new Date()
-        const hoursSinceActivity = (now - lastActivityTime) / (1000 * 60 * 60)
-        return hoursSinceActivity <= 24
-      })()
-      
-      // Check if query matches "recent" or "active"
-      const recentActivityMatch = (query === 'recent' || query === 'active' || query === 'recently') && hasRecentActivity
-      
-      return nameMatch || recentActivityMatch
+      const hasRecent =
+        counter.history &&
+        counter.history.length > 0 &&
+        (Date.now() - new Date(counter.history[counter.history.length - 1].timestamp).getTime()) /
+          3600000 <=
+          24
+      const recentMatch = ['recent', 'active', 'recently'].includes(query) && hasRecent
+      return nameMatch || recentMatch
     })
   }, [counters, searchQuery])
 
+  const canReorder = !searchQuery.trim() && typeof onReorderCounters === 'function'
+
+  const handleExportJson = () => {
+    const payload = {
+      app: 'Number-Counter.com',
+      exportedAt: new Date().toISOString(),
+      counters,
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `number-counter-backup-${new Date().toISOString().split('T')[0]}.json`
+    a.click()
+    URL.revokeObjectURL(url)
+    setBackupStatus('Backup JSON downloaded!')
+    setTimeout(() => setBackupStatus(''), 2500)
+  }
+
+  const handleImportFile = (e) => {
+    const file = e.target.files?.[0]
+    if (!file || !onImportCounters) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''))
+        const list = Array.isArray(parsed) ? parsed : parsed?.counters
+        if (Array.isArray(list) && list.length > 0) {
+          onImportCounters(list)
+          setBackupStatus(`Restored ${list.length} counter(s)!`)
+        } else {
+          setBackupStatus('Invalid backup file.')
+        }
+      } catch {
+        setBackupStatus('Could not read JSON file.')
+      }
+      setTimeout(() => setBackupStatus(''), 3000)
+    }
+    reader.readAsText(file)
+    e.target.value = ''
+  }
+
   return (
     <>
-      <div 
-        className="fixed inset-0 bg-black bg-opacity-50 z-30"
-        onClick={onClose}
-      />
-      <div className="fixed left-0 top-0 h-full w-full sm:w-80 bg-gray-800 border-r border-gray-700 z-40 overflow-y-auto overscroll-contain">
-        <div className="p-4 sm:p-5 border-b border-gray-700">
+      <div className="fixed inset-0 bg-slate-900/35 dark:bg-black/65 backdrop-blur-sm z-40" onClick={onClose} />
+      <aside className="fixed start-0 top-0 h-full w-full sm:w-80 max-w-sm bg-white dark:bg-[#111113] border-e border-[#E2E8F0] dark:border-zinc-800 z-50 flex flex-col overscroll-contain shadow-2xl">
+        <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-zinc-800 shrink-0">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl sm:text-2xl font-light text-white tracking-tight">Counters</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">
+              {t('counters')} ({counters.length})
+            </h2>
             <button
+              type="button"
               onClick={onClose}
-              className="text-gray-400 hover:text-white active:text-white transition-colors touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-50 transition-colors touch-manipulation w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800"
               aria-label="Close"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              ✕
             </button>
           </div>
-          
-          {/* Search Input */}
+
           <div className="relative mb-3">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name or 'recent'..."
-              className="w-full pl-10 pr-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all min-h-[44px]"
+              placeholder={t('searchCountersPlaceholder')}
+              className="w-full px-3.5 py-2.5 bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 rounded-xl text-slate-900 dark:text-zinc-100 text-sm focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 min-h-[42px]"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors"
+                className="absolute inset-y-0 end-0 w-10 flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-zinc-200 text-sm"
                 aria-label="Clear search"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                ✕
               </button>
             )}
           </div>
 
           <button
+            type="button"
             onClick={onCreateClick}
-            className="w-full px-4 py-2.5 bg-gray-700 hover:bg-gray-600 active:bg-gray-500 text-white rounded-lg transition-colors text-sm sm:text-base font-light border border-gray-600 touch-manipulation min-h-[44px]"
+            className="w-full px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all active:scale-[0.99] text-sm font-semibold shadow-sm touch-manipulation min-h-[42px]"
           >
-            + New Counter
+            {t('newCounterBtn')}
           </button>
+          {canReorder && counters.length > 1 && (
+            <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-2">
+              Tip: Drag cards or use arrows to reorder counters.
+            </p>
+          )}
         </div>
-        
-        <div className="p-2 sm:p-3">
+
+        <div className="flex-1 overflow-y-auto p-3 space-y-2">
           {filteredCounters.length === 0 ? (
-            <div className="text-center py-8">
-              <div className="mb-3 flex justify-center">
-                <svg className="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
-              <p className="text-gray-400 text-sm sm:text-base mb-1">No counters found</p>
-              <p className="text-gray-500 text-xs sm:text-sm">
-                {searchQuery ? 'Try a different search term' : 'Create a new counter to get started'}
-              </p>
-            </div>
+            <div className="text-center py-10 text-slate-500 dark:text-zinc-400 text-sm">No counters match your search.</div>
           ) : (
-            filteredCounters.map(counter => (
-            <div
-              key={counter.id}
-              className={`p-3 sm:p-4 mb-2 rounded-lg cursor-pointer transition-all touch-manipulation ${
-                selectedCounterId === counter.id
-                  ? 'bg-gray-700 border border-gray-600 shadow-md'
-                  : 'bg-gray-800 hover:bg-gray-750 active:bg-gray-700 border border-gray-700'
-              }`}
-              onClick={() => {
-                onSelectCounter(counter.id)
-                onClose()
-              }}
-            >
-              <div className="flex justify-between items-center">
-                <div className="flex-1 min-w-0 pr-2">
-                  <div className="text-white font-light text-sm sm:text-base truncate">{counter.name}</div>
-                  <div className="text-gray-400 text-xs sm:text-sm mt-1">{counter.value}</div>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      onRenameCounter(counter.id)
-                    }}
-                    className="text-gray-500 hover:text-blue-400 active:text-blue-500 transition-colors p-2 touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
-                    aria-label="Rename counter"
-                    title="Rename"
-                  >
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                    </svg>
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      onDuplicateCounter(counter.id)
-                    }}
-                    className="text-gray-500 hover:text-green-400 active:text-green-500 transition-colors p-2 touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
-                    aria-label="Duplicate counter"
-                    title="Duplicate"
-                  >
-                    <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </button>
-                  {counters.length > 1 && (
+            filteredCounters.map((counter, idx) => (
+              <div
+                key={counter.id}
+                draggable={canReorder}
+                onDragStart={() => setDragIndex(idx)}
+                onDragOver={(e) => {
+                  if (canReorder) e.preventDefault()
+                }}
+                onDrop={() => {
+                  if (canReorder && dragIndex !== null && dragIndex !== idx) {
+                    onReorderCounters(dragIndex, idx)
+                  }
+                  setDragIndex(null)
+                }}
+                onDragEnd={() => setDragIndex(null)}
+                className={`p-3.5 rounded-xl cursor-pointer transition-all border ${
+                  selectedCounterId === counter.id
+                    ? 'bg-blue-50/80 dark:bg-blue-500/15 border-blue-300 dark:border-blue-500/40 shadow-sm'
+                    : 'bg-[#F8FAFC] dark:bg-zinc-900/70 hover:bg-slate-100/80 dark:hover:bg-zinc-800/80 border-[#E2E8F0] dark:border-zinc-800'
+                } ${dragIndex === idx ? 'opacity-50' : ''}`}
+                onClick={() => {
+                  onSelectCounter(counter.id)
+                  onClose()
+                }}
+              >
+                <div className="flex justify-between items-center gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span
+                      className="w-3 h-3 rounded-full shrink-0 ring-2 ring-white dark:ring-zinc-900 shadow-sm"
+                      style={{ backgroundColor: counter.settings?.accentColor || '#2563eb' }}
+                    />
+                    <div className="min-w-0">
+                      <div className="text-slate-900 dark:text-zinc-100 font-semibold text-sm truncate">{counter.name}</div>
+                      <div className="text-slate-500 dark:text-zinc-400 text-xs tabular-nums">
+                        Count: <span className="text-slate-800 dark:text-zinc-200 font-semibold">{counter.value}</span>
+                        {counter.settings?.step && counter.settings.step !== 1
+                          ? ` · Step ${counter.settings.step}`
+                          : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center flex-wrap gap-0.5 shrink-0">
+                    {canReorder && counters.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onReorderCounters(idx, idx - 1)
+                          }}
+                          className="text-slate-400 hover:text-slate-800 dark:hover:text-zinc-100 disabled:opacity-25 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800 text-xs"
+                          aria-label="Move up"
+                        >
+                          ▲
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === counters.length - 1}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onReorderCounters(idx, idx + 1)
+                          }}
+                          className="text-slate-400 hover:text-slate-800 dark:hover:text-zinc-100 disabled:opacity-25 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800 text-xs"
+                          aria-label="Move down"
+                        >
+                          ▼
+                        </button>
+                      </>
+                    )}
+
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation()
-                        onDeleteCounter(counter.id)
+                        onRenameCounter(counter.id)
                       }}
-                      className="text-gray-500 hover:text-red-400 active:text-red-500 transition-colors p-2 touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
-                      aria-label="Delete counter"
-                      title="Delete"
+                      className="text-slate-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
+                      aria-label="Rename counter"
+                      title="Rename"
                     >
-                      <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                       </svg>
                     </button>
-                  )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onDuplicateCounter(counter.id)
+                      }}
+                      className="text-slate-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
+                      aria-label="Duplicate counter"
+                      title="Duplicate"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </button>
+
+                    {counters.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onDeleteCounter(counter.id)
+                        }}
+                        className="text-slate-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
+                        aria-label="Delete counter"
+                        title="Delete"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
             ))
           )}
         </div>
-      </div>
+
+        {/* JSON Backup & Restore Footer */}
+        <div className="p-3.5 border-t border-[#E2E8F0] dark:border-zinc-800 bg-[#F8FAFC] dark:bg-zinc-950/60 shrink-0 space-y-2">
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 transition-colors"
+            >
+              {t('backupJson')}
+            </button>
+            {onImportCounters && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 transition-colors"
+                >
+                  {t('restoreJson')}
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleImportFile}
+                  className="hidden"
+                />
+              </>
+            )}
+          </div>
+          {backupStatus && (
+            <p className="text-[11px] font-semibold text-center text-emerald-600 dark:text-emerald-400">
+              {backupStatus}
+            </p>
+          )}
+        </div>
+      </aside>
     </>
   )
 }
 
 export default CounterList
-

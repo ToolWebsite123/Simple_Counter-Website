@@ -1,0 +1,54 @@
+{
+  "name": "Number Counter – Free Online Counter",
+  "short_name": "Number Counter",
+  "description": "Free online Number Counter, Tally Counter, Click Counter, Digital Tasbih Counter, and Multi-Counter Grid. Works offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tally Counter",
+      "short_name": "Tally",
+      "url": "/tally-counter"
+    },
+    {
+      "name": "Tasbih Counter",
+      "short_name": "Tasbih",
+      "url": "/tasbih-counter"
+    },
+    {
+      "name": "Click Counter",
+      "short_name": "Click",
+      "url": "/click-counter"
+    },
+    {
+      "name": "Multi-Counter Grid",
+      "short_name": "Multi",
+      "url": "/multi-counter"
+    }
+  ]
+}
+

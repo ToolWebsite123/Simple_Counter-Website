@@ -1,0 +1,2 @@
+# Serve real HTTP 404 for unknown routes (existing prerendered static routes are served first with 200)
+/* /404.html 404

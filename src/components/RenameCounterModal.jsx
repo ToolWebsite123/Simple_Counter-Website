@@ -1,84 +1,76 @@
 import { useState, useEffect } from 'react'
+import { useI18n } from '../i18n/I18nContext'
 
 function RenameCounterModal({ counter, onClose, onRename }) {
+  const { t } = useI18n()
   const [counterName, setCounterName] = useState(counter?.name || '')
 
   useEffect(() => {
-    if (counter) {
-      setCounterName(counter.name)
-    }
+    if (counter) setCounterName(counter.name)
   }, [counter])
 
-  const handleRename = () => {
-    if (!counterName.trim()) {
-      alert('Please enter a counter name')
-      return
+  const handleRename = (e) => {
+    e?.preventDefault()
+    if (!counterName.trim()) return
+    if (counterName.trim() !== counter.name) {
+      onRename(counterName.trim())
     }
-    if (counterName.trim() === counter.name) {
-      onClose()
-      return
-    }
-    onRename(counterName)
     onClose()
   }
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleRename()
-    }
-    if (e.key === 'Escape') {
-      onClose()
-    }
-  }
-
-  // Prevent body scroll when modal is open
   useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
     document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = 'unset'
+      window.removeEventListener('keydown', onKey)
     }
-  }, [])
+  }, [onClose])
 
   if (!counter) return null
 
   return (
-    <div 
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 sm:p-6 overscroll-contain"
+    <div
+      className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose()
-        }
+        if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="bg-gray-800 rounded-xl border border-gray-700 p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl overscroll-contain">
-        <h2 className="text-xl sm:text-2xl font-light text-white mb-4 sm:mb-5 tracking-tight">Rename Counter</h2>
+      <form
+        onSubmit={handleRename}
+        className="bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-6 max-w-md w-full shadow-2xl space-y-4"
+      >
+        <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">{t('renameCounter')}</h2>
         <input
           type="text"
           value={counterName}
           onChange={(e) => setCounterName(e.target.value)}
-          onKeyDown={handleKeyPress}
-          placeholder="Counter name"
-          className="w-full px-4 py-2.5 bg-gray-900 border border-gray-700 rounded-lg text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all mb-4 sm:mb-5 min-h-[44px]"
+          placeholder={t('counterName')}
+          className="w-full px-4 py-2.5 bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 rounded-xl text-slate-900 dark:text-zinc-100 text-sm focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 min-h-[44px]"
           autoFocus
+          required
         />
         <div className="flex gap-3 justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 sm:px-5 py-2 bg-gray-700 hover:bg-gray-600 active:bg-gray-500 text-white rounded-lg transition-colors text-sm sm:text-base touch-manipulation min-h-[44px]"
+            className="min-h-[44px] px-4 py-2 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 rounded-xl text-sm font-medium"
           >
-            Cancel
+            {t('cancel')}
           </button>
           <button
-            onClick={handleRename}
-            className="px-4 sm:px-5 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-lg transition-colors text-sm sm:text-base touch-manipulation min-h-[44px]"
+            type="submit"
+            className="min-h-[44px] px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm"
           >
-            Rename
+            {t('saveName')}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   )
 }
 
 export default RenameCounterModal
-

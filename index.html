@@ -1,46 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary Meta Tags -->
+  <!-- Search Console Verification -->
   <meta name="google-site-verification" content="google55facb054b2b18da" />
-  <title>Counter App - Simple & Powerful Counter Tool</title>
-  <meta name="title" content="Counter App - Simple & Powerful Counter Tool" />
-  <meta name="description"
-    content="A simple, elegant counter application with multiple counters, history tracking, customizable settings, and full localStorage persistence. Track anything with ease." />
-  <meta name="keywords" content="counter, counter app, tracking, productivity, tool, web app" />
-  <meta name="author" content="Counter App" />
 
-  <!-- Canonical URL -->
+  <!-- Dynamic Head Injection Slot (populated per route at build time by prerender.mjs) -->
+  <!--app-head-start-->
+  <title>Number Counter – Free Online Counter Tool</title>
+  <meta name="title" content="Number Counter – Free Online Counter Tool" />
+  <meta name="description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
   <link rel="canonical" href="https://www.number-counter.com/" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
-
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Number-Counter.com" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://www.number-counter.com/" />
-  <meta property="og:title" content="Counter App - Simple & Powerful Counter Tool" />
-  <meta property="og:description"
-    content="A simple, elegant counter application with multiple counters, history tracking, and customizable settings." />
+  <meta property="og:title" content="Number Counter – Free Online Counter Tool" />
+  <meta property="og:description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
+  <meta property="og:image" content="https://www.number-counter.com/og/number-counter.png" />
+  <meta property="og:image:alt" content="Number Counter – Free Online Counter Tool" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.number-counter.com/" />
+  <meta name="twitter:title" content="Number Counter – Free Online Counter Tool" />
+  <meta name="twitter:description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
+  <meta name="twitter:image" content="https://www.number-counter.com/og/number-counter.png" />
+  <!--app-head-end-->
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary" />
-  <meta property="twitter:url" content="https://www.number-counter.com/" />
-  <meta property="twitter:title" content="Counter App - Simple & Powerful Counter Tool" />
-  <meta property="twitter:description"
-    content="A simple, elegant counter application with multiple counters, history tracking, and customizable settings." />
+  <!-- Fonts for crisp Latin, Arabic & Urdu typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Theme Color -->
-  <meta name="theme-color" content="#111827" />
+  <!-- PWA & Icons -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nc_color_mode') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
-<body>
-  <div id="root"></div>
+<body class="bg-slate-50 text-slate-900">
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

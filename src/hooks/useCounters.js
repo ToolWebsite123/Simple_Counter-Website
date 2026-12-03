@@ -1,221 +1,405 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 
-// Helper function to ensure counter has all required fields
-function ensureCounterStructure(counter) {
+const DEFAULT_SETTINGS = {
+  startValue: 0,
+  step: 1,
+  limitsEnabled: false,
+  minValue: 0,
+  maxValue: 100,
+  accentColor: '#2563eb',
+  backgroundColor: '#ffffff',
+  themeId: 'pure-light',
+  soundEnabled: true,
+  soundPack: 'soft',
+  speechReadout: false,
+  vibrationEnabled: true,
+  fontSize: 'auto',
+  confirmReset: true,
+}
+
+const DEFAULT_COUNTER = {
+  id: 'default-counter-1',
+  name: 'Counter 1',
+  value: 0,
+  settings: { ...DEFAULT_SETTINGS },
+  history: [],
+  undoStack: [],
+  redoStack: [],
+}
+
+export function ensureCounterStructure(counter) {
   return {
-    id: counter.id || Date.now().toString(),
+    id: counter.id || `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     name: counter.name || 'Counter',
-    value: typeof counter.value === 'number' ? counter.value : 0,
+    value: typeof counter.value === 'number' && Number.isFinite(counter.value) ? counter.value : 0,
     settings: {
-      limitsEnabled: counter.settings?.limitsEnabled || false,
-      minValue: typeof counter.settings?.minValue === 'number' ? counter.settings.minValue : 0,
-      maxValue: typeof counter.settings?.maxValue === 'number' ? counter.settings.maxValue : 100,
-      accentColor: counter.settings?.accentColor || '#6366f1',
-      backgroundColor: counter.settings?.backgroundColor || '#111827'
+      ...DEFAULT_SETTINGS,
+      ...(counter.settings || {}),
+      startValue: Number.isFinite(Number(counter.settings?.startValue)) ? Number(counter.settings.startValue) : 0,
+      step:
+        Number.isFinite(Number(counter.settings?.step)) && Number(counter.settings.step) !== 0
+          ? Number(counter.settings.step)
+          : 1,
+      minValue: Number.isFinite(Number(counter.settings?.minValue)) ? Number(counter.settings.minValue) : 0,
+      maxValue: Number.isFinite(Number(counter.settings?.maxValue)) ? Number(counter.settings.maxValue) : 100,
     },
-    history: Array.isArray(counter.history) ? counter.history : []
+    history: Array.isArray(counter.history) ? counter.history.slice(-500) : [],
+    undoStack: Array.isArray(counter.undoStack) ? counter.undoStack.slice(-50) : [],
+    redoStack: Array.isArray(counter.redoStack) ? counter.redoStack.slice(-50) : [],
   }
 }
 
-export function useCounters() {
-  const [counters, setCounters] = useState(() => {
-    // Load counters from localStorage
+export function useCounters(storagePrefix = '') {
+  const countersKey = storagePrefix ? `${storagePrefix}_counters` : 'counters'
+  const selectedKey = storagePrefix ? `${storagePrefix}_selectedCounterId` : 'selectedCounterId'
+
+  // SSR-safe deterministic initial state (avoids React hydration mismatches)
+  const [counters, setCounters] = useState([DEFAULT_COUNTER])
+  const [selectedCounterId, setSelectedCounterId] = useState(DEFAULT_COUNTER.id)
+  const [hydrated, setHydrated] = useState(false)
+  const syncChannelRef = useRef(null)
+  const ignoreNextBroadcastRef = useRef(false)
+
+  const countersRef = useRef(counters)
+  countersRef.current = counters
+  const selectedCounterIdRef = useRef(selectedCounterId)
+  selectedCounterIdRef.current = selectedCounterId
+
+  // Hydrate from localStorage on client mount
+  useEffect(() => {
+    setHydrated(false)
     try {
-      const savedCounters = localStorage.getItem('counters')
-      if (savedCounters) {
-        const parsed = JSON.parse(savedCounters)
-        // Ensure at least one counter exists and has proper structure
-        if (parsed.length > 0) {
-          // Migrate and ensure all counters have proper structure
-          return parsed.map(ensureCounterStructure)
+      const saved = localStorage.getItem(countersKey)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const migrationKey = `${countersKey}_neutral_surface_v2`
+          const needsNeutralMigration = !localStorage.getItem(migrationKey)
+          const migrated = parsed.map((raw) => {
+            const c = ensureCounterStructure(raw)
+            if (needsNeutralMigration) {
+              return {
+                ...c,
+                settings: {
+                  ...c.settings,
+                  themeId: 'pure-light',
+                  backgroundColor: '#ffffff',
+                  accentColor: '#2563eb',
+                },
+              }
+            }
+            return c
+          })
+          if (needsNeutralMigration) {
+            localStorage.setItem(migrationKey, '1')
+          }
+          setCounters(migrated)
+          const savedSelected = localStorage.getItem(selectedKey)
+          if (savedSelected && migrated.some((c) => c.id === savedSelected)) {
+            setSelectedCounterId(savedSelected)
+          } else {
+            setSelectedCounterId(migrated[0].id)
+          }
         }
       }
     } catch (error) {
       console.warn('Failed to load counters:', error)
+    } finally {
+      setHydrated(true)
     }
-    // Default: create one counter
-    return [{
-      id: Date.now().toString(),
-      name: 'Counter 1',
-      value: 0,
-      settings: {
-        limitsEnabled: false,
-        minValue: 0,
-        maxValue: 100,
-        accentColor: '#6366f1',
-        backgroundColor: '#111827'
-      },
-      history: []
-    }]
-  })
+  }, [countersKey, selectedKey])
 
-  const [selectedCounterId, setSelectedCounterId] = useState(() => {
-    // Load selected counter ID from localStorage
-    try {
-      const saved = localStorage.getItem('selectedCounterId')
-      if (saved) {
-        // Check if this counter exists in the loaded counters
-        const savedCounters = localStorage.getItem('counters')
-        if (savedCounters) {
-          const parsed = JSON.parse(savedCounters)
-          if (parsed.length > 0 && parsed.find(c => c.id === saved)) {
-            return saved
-          }
-        }
-      }
-    } catch (error) {
-      console.warn('Failed to load selected counter:', error)
-    }
-    // Return null initially, will be set after counters load
-    return null
-  })
-
-  // Set default selected counter if none is selected
+  // Persist counters after hydration & broadcast live updates across open browser tabs
   useEffect(() => {
-    if (!selectedCounterId && counters.length > 0) {
-      setSelectedCounterId(counters[0].id)
-    }
-  }, [counters, selectedCounterId])
-
-  // Save counters to localStorage whenever they change
-  // This ensures ALL counter data is saved: name, value, settings (including colors and limits), and history
-  useEffect(() => {
+    if (!hydrated) return
+    const normalized = counters.map(ensureCounterStructure)
     try {
-      // Ensure all counters have proper structure before saving
-      const countersToSave = counters.map(ensureCounterStructure)
-      localStorage.setItem('counters', JSON.stringify(countersToSave))
+      localStorage.setItem(countersKey, JSON.stringify(normalized))
     } catch (error) {
       console.warn('Failed to save counters:', error)
     }
-  }, [counters])
+    if (ignoreNextBroadcastRef.current) {
+      ignoreNextBroadcastRef.current = false
+      return
+    }
+    try {
+      syncChannelRef.current?.postMessage({ type: 'counters_sync', counters: normalized })
+    } catch {
+      // ignore broadcast errors
+    }
+  }, [counters, hydrated, countersKey])
 
-  // Save selected counter ID
+  // Real-Time Cross-Tab Sync via BroadcastChannel + storage event fallback
   useEffect(() => {
-    if (selectedCounterId) {
-      try {
-        localStorage.setItem('selectedCounterId', selectedCounterId)
-      } catch (error) {
-        console.warn('Failed to save selected counter:', error)
+    if (typeof window === 'undefined') return
+
+    let channel = null
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel(`nc_live_sync_${countersKey}`)
+      syncChannelRef.current = channel
+      channel.onmessage = (event) => {
+        if (event.data?.type === 'counters_sync' && Array.isArray(event.data.counters)) {
+          ignoreNextBroadcastRef.current = true
+          setCounters(event.data.counters.map(ensureCounterStructure))
+        }
       }
     }
-  }, [selectedCounterId])
 
-  const createCounter = (name) => {
-    const newCounter = {
-      id: Date.now().toString(),
-      name: name.trim(),
-      value: 0,
-      settings: {
-        limitsEnabled: false,
-        minValue: 0,
-        maxValue: 100,
-        accentColor: '#6366f1',
-        backgroundColor: '#111827'
-      },
-      history: []
+    const onStorage = (e) => {
+      if (e.key === countersKey && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue)
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            ignoreNextBroadcastRef.current = true
+            setCounters(parsed.map(ensureCounterStructure))
+          }
+        } catch {
+          // ignore
+        }
+      }
     }
-    
-    setCounters(prev => [...prev, newCounter])
+    window.addEventListener('storage', onStorage)
+
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      channel?.close()
+      syncChannelRef.current = null
+    }
+  }, [countersKey])
+
+  // Persist selected counter ID
+  useEffect(() => {
+    if (!hydrated || !selectedCounterId) return
+    try {
+      localStorage.setItem(selectedKey, selectedCounterId)
+    } catch (error) {
+      console.warn('Failed to save selected counter:', error)
+    }
+  }, [selectedCounterId, hydrated, selectedKey])
+
+  const createCounter = useCallback((name, overrides = {}) => {
+    const startVal = Number.isFinite(Number(overrides.settings?.startValue))
+      ? Number(overrides.settings.startValue)
+      : 0
+    const newCounter = ensureCounterStructure({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: (name || 'New Counter').trim(),
+      value: typeof overrides.value === 'number' ? overrides.value : startVal,
+      settings: {
+        ...DEFAULT_SETTINGS,
+        ...(overrides.settings || {}),
+      },
+      history: [],
+      undoStack: [],
+      redoStack: [],
+    })
+    setCounters((prev) => [...prev, newCounter])
     setSelectedCounterId(newCounter.id)
     return newCounter
-  }
+  }, [])
 
-  const deleteCounter = (id) => {
-    if (counters.length === 1) {
-      return false // Cannot delete last counter
-    }
-    
-    const newCounters = counters.filter(c => c.id !== id)
-    setCounters(newCounters)
-    
-    // If deleted counter was selected, select another one
-    if (selectedCounterId === id) {
-      setSelectedCounterId(newCounters[0]?.id || null)
+  const deleteCounter = useCallback((id) => {
+    const prev = countersRef.current
+    if (prev.length <= 1) return false
+    const next = prev.filter((c) => c.id !== id)
+    if (next.length === prev.length) return false
+    setCounters(next)
+    if (selectedCounterIdRef.current === id) {
+      setSelectedCounterId(next[0]?.id || null)
     }
     return true
-  }
+  }, [])
 
-  const updateCounter = (id, updates) => {
-    setCounters(prev => prev.map(counter => {
-      if (counter.id === id) {
-        const updated = { ...counter, ...updates }
-        // Ensure settings are properly merged, not replaced
-        if (updates.settings) {
-          updated.settings = {
-            ...counter.settings,
-            ...updates.settings
-          }
+  const updateCounterValue = useCallback((id, newValue, action = 'set') => {
+    setCounters((prev) =>
+      prev.map((counter) => {
+        if (counter.id !== id) return counter
+        if (counter.value === newValue && action !== 'reset') return counter
+
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          action,
+          oldValue: counter.value,
+          newValue,
+          timestamp: new Date().toISOString(),
         }
-        return ensureCounterStructure(updated)
-      }
-      return counter
-    }))
-  }
 
-  const addHistoryEntry = (id, action, oldValue, newValue) => {
-    const entry = {
-      id: Date.now().toString(),
-      action, // 'increment', 'decrement', 'reset'
-      oldValue,
-      newValue,
-      timestamp: new Date().toISOString()
-    }
-    
-    setCounters(prev => prev.map(counter => 
-      counter.id === id 
-        ? { 
-            ...counter, 
-            history: [...(counter.history || []), entry].slice(-100) // Keep last 100 entries
-          } 
-        : counter
-    ))
-  }
+        const nextUndo = [...(counter.undoStack || []), counter.value].slice(-50)
 
-  const updateCounterValue = (id, value, action = null, oldValue = null) => {
-    const counter = counters.find(c => c.id === id)
-    if (counter && action && oldValue !== null) {
-      addHistoryEntry(id, action, oldValue, value)
-    }
-    updateCounter(id, { value })
-  }
+        return ensureCounterStructure({
+          ...counter,
+          value: newValue,
+          history: [...(counter.history || []), entry].slice(-500),
+          undoStack: nextUndo,
+          redoStack: [],
+        })
+      })
+    )
+  }, [])
 
-  const updateCounterSettings = (id, settings) => {
-    updateCounter(id, { settings })
-  }
+  const undoCounter = useCallback((id) => {
+    setCounters((prev) =>
+      prev.map((counter) => {
+        if (counter.id !== id) return counter
+        const undoStack = counter.undoStack || []
+        if (undoStack.length === 0) return counter
+        const previousValue = undoStack[undoStack.length - 1]
+        const nextUndo = undoStack.slice(0, -1)
+        const nextRedo = [...(counter.redoStack || []), counter.value].slice(-50)
 
-  const renameCounter = (id, newName) => {
-    if (!newName.trim()) {
-      return false
-    }
-    updateCounter(id, { name: newName.trim() })
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          action: 'undo',
+          oldValue: counter.value,
+          newValue: previousValue,
+          timestamp: new Date().toISOString(),
+        }
+
+        return ensureCounterStructure({
+          ...counter,
+          value: previousValue,
+          history: [...(counter.history || []), entry].slice(-500),
+          undoStack: nextUndo,
+          redoStack: nextRedo,
+        })
+      })
+    )
+  }, [])
+
+  const redoCounter = useCallback((id) => {
+    setCounters((prev) =>
+      prev.map((counter) => {
+        if (counter.id !== id) return counter
+        const redoStack = counter.redoStack || []
+        if (redoStack.length === 0) return counter
+        const nextValue = redoStack[redoStack.length - 1]
+        const nextRedo = redoStack.slice(0, -1)
+        const nextUndo = [...(counter.undoStack || []), counter.value].slice(-50)
+
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          action: 'redo',
+          oldValue: counter.value,
+          newValue: nextValue,
+          timestamp: new Date().toISOString(),
+        }
+
+        return ensureCounterStructure({
+          ...counter,
+          value: nextValue,
+          history: [...(counter.history || []), entry].slice(-500),
+          undoStack: nextUndo,
+          redoStack: nextRedo,
+        })
+      })
+    )
+  }, [])
+
+  const updateCounterSettings = useCallback((id, settingsUpdates) => {
+    setCounters((prev) =>
+      prev.map((counter) => {
+        if (counter.id !== id) return counter
+        return ensureCounterStructure({
+          ...counter,
+          settings: {
+            ...counter.settings,
+            ...settingsUpdates,
+          },
+        })
+      })
+    )
+  }, [])
+
+  const renameCounter = useCallback((id, newName) => {
+    if (!newName || !newName.trim()) return false
+    setCounters((prev) =>
+      prev.map((counter) =>
+        counter.id === id ? ensureCounterStructure({ ...counter, name: newName.trim() }) : counter
+      )
+    )
     return true
-  }
+  }, [])
 
-  const duplicateCounter = (id) => {
-    const counterToDuplicate = counters.find(c => c.id === id)
-    if (!counterToDuplicate) {
-      return null
-    }
-    
-    const duplicatedCounter = {
-      id: Date.now().toString(),
-      name: `${counterToDuplicate.name} (Copy)`,
-      value: counterToDuplicate.value,
-      settings: {
-        ...counterToDuplicate.settings
-      },
-      history: [] // Don't copy history
-    }
-    
-    setCounters(prev => [...prev, duplicatedCounter])
-    setSelectedCounterId(duplicatedCounter.id)
-    return duplicatedCounter
-  }
+  const duplicateCounter = useCallback((id) => {
+    const prev = countersRef.current
+    const target = prev.find((c) => c.id === id)
+    if (!target) return null
+    const created = ensureCounterStructure({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: `${target.name} (Copy)`,
+      value: target.value,
+      settings: { ...target.settings },
+      history: [],
+      undoStack: [],
+      redoStack: [],
+    })
+    setCounters((list) => [...list, created])
+    setSelectedCounterId(created.id)
+    return created
+  }, [])
 
-  const selectedCounter = counters.find(c => c.id === selectedCounterId) || counters[0]
+  const reorderCounters = useCallback((fromIndex, toIndex) => {
+    setCounters((prev) => {
+      if (
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= prev.length ||
+        toIndex >= prev.length ||
+        fromIndex === toIndex
+      ) {
+        return prev
+      }
+      const next = [...prev]
+      const [moved] = next.splice(fromIndex, 1)
+      next.splice(toIndex, 0, moved)
+      return next
+    })
+  }, [])
+
+  const addCheckpoint = useCallback((id, note = '') => {
+    setCounters((prev) =>
+      prev.map((counter) => {
+        if (counter.id !== id) return counter
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          action: 'checkpoint',
+          oldValue: counter.value,
+          newValue: counter.value,
+          note: String(note || '').trim().slice(0, 80) || 'Checkpoint',
+          timestamp: new Date().toISOString(),
+        }
+        return ensureCounterStructure({
+          ...counter,
+          history: [...(counter.history || []), entry].slice(-500),
+        })
+      })
+    )
+  }, [])
+
+  const clearHistory = useCallback((id) => {
+    setCounters((prev) =>
+      prev.map((c) => (c.id === id ? ensureCounterStructure({ ...c, history: [] }) : c))
+    )
+  }, [])
+
+  const importCounters = useCallback((rawList) => {
+    if (!Array.isArray(rawList) || rawList.length === 0) return false
+    const cleaned = rawList.slice(0, 100).map((item) =>
+      ensureCounterStructure({
+        ...item,
+        id: item.id || `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      })
+    )
+    setCounters(cleaned)
+    setSelectedCounterId(cleaned[0].id)
+    return true
+  }, [])
+
+  const selectedCounter = counters.find((c) => c.id === selectedCounterId) || counters[0]
 
   return {
     counters,
+    hydrated,
     selectedCounter,
     selectedCounterId,
     setSelectedCounterId,
@@ -223,8 +407,13 @@ export function useCounters() {
     deleteCounter,
     renameCounter,
     duplicateCounter,
+    reorderCounters,
     updateCounterValue,
-    updateCounterSettings
+    undoCounter,
+    redoCounter,
+    updateCounterSettings,
+    addCheckpoint,
+    clearHistory,
+    importCounters,
   }
 }
-

@@ -1,155 +1,102 @@
-import { useState, useEffect } from 'react'
-import Counter from './components/Counter'
-import CounterList from './components/CounterList'
-import CounterListButton from './components/CounterListButton'
-import CreateCounterModal from './components/CreateCounterModal'
-import RenameCounterModal from './components/RenameCounterModal'
-import CounterHistory from './components/CounterHistory'
-import { useCounters } from './hooks/useCounters'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { ThemeProvider } from './context/ThemeContext'
+import ErrorBoundary from './components/ErrorBoundary'
+import { trackPageView } from './utils/analytics'
+
+// Wave 1 Core Tool Pages
+import HomePage from './pages/HomePage'
+import TallyCounterPage from './pages/TallyCounterPage'
+import ClickCounterPage from './pages/ClickCounterPage'
+import TasbihCounterPage from './pages/TasbihCounterPage'
+
+// Wave 2 Advanced Tool Pages
+import AutoCounterPage from './pages/AutoCounterPage'
+import MultiCounterPage from './pages/MultiCounterPage'
+import PeopleCounterPage from './pages/PeopleCounterPage'
+import ScoreCounterPage from './pages/ScoreCounterPage'
+import CpsTestPage from './pages/CpsTestPage'
+
+// Wave 3 Niche Tools & Timers
+import SpacebarCounterPage from './pages/SpacebarCounterPage'
+import RepCounterPage from './pages/RepCounterPage'
+import HabitCounterPage from './pages/HabitCounterPage'
+import CountdownTimerPage from './pages/CountdownTimerPage'
+import StopwatchPage from './pages/StopwatchPage'
+import WordCounterPage from './pages/WordCounterPage'
+import RandomNumberPage from './pages/RandomNumberPage'
+
+// Embed & Trust Pages
+import EmbedPage from './pages/EmbedPage'
+import AboutPage from './pages/AboutPage'
+import PrivacyPage from './pages/PrivacyPage'
+import ContactPage from './pages/ContactPage'
+import NotFoundPage from './pages/NotFoundPage'
+
+function RouteEffects() {
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      trackPageView(`${pathname}${search}`)
+    }
+  }, [pathname, search])
+  return null
+}
 
 function App() {
-  const {
-    counters,
-    selectedCounter,
-    selectedCounterId,
-    setSelectedCounterId,
-    createCounter,
-    deleteCounter,
-    renameCounter,
-    duplicateCounter,
-    updateCounterValue,
-    updateCounterSettings
-  } = useCounters()
-
-  const [showCounterList, setShowCounterList] = useState(false)
-  const [showCreateModal, setShowCreateModal] = useState(false)
-  const [showRenameModal, setShowRenameModal] = useState(false)
-  const [counterToRename, setCounterToRename] = useState(null)
-  const [showHistory, setShowHistory] = useState(false)
-
-  // Show create modal if no counters exist
-  useEffect(() => {
-    if (counters.length === 0 && !showCreateModal) {
-      setShowCreateModal(true)
-    }
-  }, [counters.length, showCreateModal])
-
-  const handleCreateCounter = (name) => {
-    createCounter(name)
-    setShowCreateModal(false)
-  }
-
-  const handleDeleteCounter = (id) => {
-    const confirmed = window.confirm('Are you sure you want to delete this counter?')
-    if (confirmed) {
-      const success = deleteCounter(id)
-      if (!success) {
-        alert('You must have at least one counter')
-      }
-    }
-  }
-
-  const handleRenameCounter = (id) => {
-    const counter = counters.find(c => c.id === id)
-    if (counter) {
-      setCounterToRename(counter)
-      setShowRenameModal(true)
-      setShowCounterList(false)
-    }
-  }
-
-  const handleRenameSubmit = (newName) => {
-    if (counterToRename) {
-      renameCounter(counterToRename.id, newName)
-      setCounterToRename(null)
-    }
-  }
-
-  const handleDuplicateCounter = (id) => {
-    duplicateCounter(id)
-    setShowCounterList(false)
-  }
-
-  if (!selectedCounter || counters.length === 0) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: '#111827' }}>
-        <div className="text-center max-w-md">
-          <div className="mb-6 flex justify-center">
-            <svg className="w-24 h-24 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-light text-white mb-2 tracking-tight">Counter App</h1>
-          <h2 className="text-2xl font-light text-gray-400 mb-3">No Counters Yet</h2>
-          <p className="text-gray-400 mb-6 text-sm sm:text-base">
-            Get started by creating your first counter. Track anything you want!
-          </p>
-          <button
-            onClick={() => setShowCreateModal(true)}
-            className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-lg transition-colors text-sm sm:text-base font-light touch-manipulation min-h-[44px] shadow-lg hover:shadow-xl"
-          >
-            Create Your First Counter
-          </button>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen" style={{ backgroundColor: selectedCounter.settings?.backgroundColor || '#111827' }}>
-      <CounterListButton onClick={() => setShowCounterList(!showCounterList)} />
+    <ErrorBoundary>
+      <ThemeProvider>
+        <RouteEffects />
+        <Routes>
+        {/* Wave 1 — Core English Tools */}
+        <Route path="/" element={<HomePage routeId="home" />} />
+        <Route path="/tally-counter" element={<TallyCounterPage routeId="tally-counter" />} />
+        <Route path="/click-counter" element={<ClickCounterPage />} />
+        <Route path="/tasbih-counter" element={<TasbihCounterPage routeId="tasbih-counter" />} />
 
-      {showCounterList && (
-        <CounterList
-          counters={counters}
-          selectedCounterId={selectedCounterId}
-          onSelectCounter={setSelectedCounterId}
-          onDeleteCounter={handleDeleteCounter}
-          onRenameCounter={handleRenameCounter}
-          onDuplicateCounter={handleDuplicateCounter}
-          onCreateClick={() => {
-            setShowCreateModal(true)
-            setShowCounterList(false)
-          }}
-          onClose={() => setShowCounterList(false)}
-        />
-      )}
+        {/* Wave 2 — Smart & Speed Tools */}
+        <Route path="/auto-counter" element={<AutoCounterPage />} />
+        <Route path="/multi-counter" element={<MultiCounterPage />} />
+        <Route path="/people-counter" element={<PeopleCounterPage />} />
+        <Route path="/score-counter" element={<ScoreCounterPage />} />
+        <Route path="/cps-test" element={<CpsTestPage />} />
 
-      {showCreateModal && (
-        <CreateCounterModal
-          onClose={() => setShowCreateModal(false)}
-          onCreate={handleCreateCounter}
-        />
-      )}
+        {/* Wave 3 — Niche Tools & Timers */}
+        <Route path="/spacebar-counter" element={<SpacebarCounterPage />} />
+        <Route path="/rep-counter" element={<RepCounterPage />} />
+        <Route path="/habit-counter" element={<HabitCounterPage />} />
+        <Route path="/countdown-timer" element={<CountdownTimerPage />} />
+        <Route path="/stopwatch" element={<StopwatchPage />} />
+        <Route path="/word-counter" element={<WordCounterPage />} />
+        <Route path="/random-number" element={<RandomNumberPage />} />
 
-      {showRenameModal && counterToRename && (
-        <RenameCounterModal
-          counter={counterToRename}
-          onClose={() => {
-            setShowRenameModal(false)
-            setCounterToRename(null)
-          }}
-          onRename={handleRenameSubmit}
-        />
-      )}
+        {/* Phase 4 — Urdu (/ur/) RTL Routes */}
+        <Route path="/ur" element={<HomePage routeId="ur-home" />} />
+        <Route path="/ur/" element={<HomePage routeId="ur-home" />} />
+        <Route path="/ur/tasbih-counter" element={<TasbihCounterPage routeId="ur-tasbih" />} />
+        <Route path="/ur/tally-counter" element={<TallyCounterPage routeId="ur-tally" />} />
 
-      <Counter
-        counter={selectedCounter}
-        onValueChange={(value) => updateCounterValue(selectedCounter.id, value)}
-        onSettingsChange={(settings) => updateCounterSettings(selectedCounter.id, settings)}
-        onHistoryAction={(action, oldValue, newValue) => {
-          updateCounterValue(selectedCounter.id, newValue, action, oldValue)
-        }}
-        onShowHistory={() => setShowHistory(true)}
-      />
+        {/* Phase 4 — Arabic (/ar/) RTL Routes */}
+        <Route path="/ar" element={<HomePage routeId="ar-home" />} />
+        <Route path="/ar/" element={<HomePage routeId="ar-home" />} />
+        <Route path="/ar/tasbih-counter" element={<TasbihCounterPage routeId="ar-tasbih" />} />
+        <Route path="/ar/tally-counter" element={<TallyCounterPage routeId="ar-tally" />} />
 
-      {showHistory && (
-        <CounterHistory
-          counter={selectedCounter}
-          onClose={() => setShowHistory(false)}
-        />
-      )}
-    </div>
+        {/* Embed Widget */}
+        <Route path="/embed" element={<EmbedPage />} />
+
+        {/* Trust & AdSense Pages */}
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+
+        {/* 404 Fallback */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </ThemeProvider>
+    </ErrorBoundary>
   )
 }
 

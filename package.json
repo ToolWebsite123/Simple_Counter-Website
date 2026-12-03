@@ -1,16 +1,22 @@
 {
     "name": "simple-counter-website",
     "private": true,
-    "version": "0.0.0",
+    "version": "2.0.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build",
+        "lint": "node scripts/lint-check.mjs",
+        "test": "node --test tests/*.test.mjs",
+        "build:client": "vite build",
+        "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+        "prerender": "node scripts/prerender.mjs",
+        "build": "npm run build:client && npm run build:ssr && npm run prerender",
         "preview": "vite preview"
     },
     "dependencies": {
         "react": "^18.2.0",
-        "react-dom": "^18.2.0"
+        "react-dom": "^18.2.0",
+        "react-router-dom": "^7.18.7"
     },
     "devDependencies": {
         "@types/react": "^18.2.43",

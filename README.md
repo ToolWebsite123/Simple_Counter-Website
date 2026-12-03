@@ -1,50 +1,34 @@
-# Simple Counter Website
+# Number-Counter.com
 
-A simple, beginner-friendly counter application built with React and Vite.
+A fast, prerendered (SSG), offline-capable PWA multi-tool counting hub built with React 18, Vite 5, React Router, and Tailwind CSS.
 
-## Features
+## Tool Pages
 
-- Clean and modern UI with Tailwind CSS
-- Counter with increment, decrement, and reset functionality
-- Automatic saving to localStorage
-- Responsive design
+- **Wave 1 (Core):** `/` (Number Counter), `/tally-counter`, `/click-counter`, `/tasbih-counter`
+- **Wave 2 (Smart & Speed):** `/auto-counter`, `/multi-counter`, `/people-counter`, `/score-counter`, `/cps-test`
+- **Wave 3 (Fitness, Timers & Utilities):** `/spacebar-counter`, `/rep-counter`, `/habit-counter`, `/countdown-timer`, `/stopwatch`, `/word-counter`, `/random-number`
+- **Localized RTL Pages:** `/ur/`, `/ur/tasbih-counter`, `/ur/tally-counter`, `/ar/`, `/ar/tasbih-counter`, `/ar/tally-counter`
+- **Embed & Trust:** `/embed`, `/about`, `/privacy`, `/contact`
 
-## Getting Started
+## Key Features
 
-1. Navigate to the frontend folder:
+- Build-time SSG prerendering (`scripts/prerender.mjs`) with unique `<title>`, meta description, canonical, OG PNG images, `hreflang`, and JSON-LD (`Organization`, `WebSite`, `SoftwareApplication`, `BreadcrumbList`)
+- Auto-generated `sitemap.xml` with multilingual `xhtml:link` alternates
+- Keyboard shortcuts (`Space`/`↑`/`→`/`+`, `↓`/`←`/`−`, `U`/`Ctrl+Z`, `Ctrl+Y`, `F`, `R`) + `Ctrl+K` quick tool command palette
+- Custom Start Value, Step, Target/Limits alerts (Web Audio chime + vibration + flash + confetti), 50-step Undo/Redo, 10 color themes + persistent Light/Dark mode, Font Size control, Fullscreen Zen Mode
+- History & Stats with local-timezone Daily/Weekly activity charts, 24-hour heatmap, Counts Per Minute (CPM), and CSV / Excel / PDF exports
+- Zero-login URL Share Links (editable & read-only across `/` and `/tally-counter`), Embeddable `<iframe>` widget with limits & mute toggle, Screen Wake Lock, Web Speech API Voice Counting, and offline PWA + Install App prompt
+
+## Development, Quality & Build
+
 ```bash
 cd frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
+npm run dev       # Local development server
+npm run lint      # Static code quality, Tailwind class, import & i18n checks
+npm test          # Run unit & smoke tests (Node test runner)
+npm run build     # Client build + SSR bundle + SSG prerender + sitemap.xml
+npm run preview   # Preview prerendered production build locally
 ```
 
-3. Start the development server:
-```bash
-npm run dev
-```
-
-3. Open your browser and navigate to the URL shown in the terminal (usually `http://localhost:5173`)
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-## Project Structure
-
-```
-├── src/
-│   ├── App.jsx          # Main counter component
-│   ├── main.jsx         # React entry point
-│   └── index.css        # Tailwind CSS imports
-├── index.html           # HTML template
-├── package.json         # Dependencies and scripts
-├── vite.config.js       # Vite configuration
-├── tailwind.config.js   # Tailwind CSS configuration
-└── postcss.config.js    # PostCSS configuration
-```
-
+See [ROADMAP.md](./ROADMAP.md) for the full product roadmap.
