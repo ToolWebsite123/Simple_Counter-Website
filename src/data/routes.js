@@ -17,7 +17,7 @@ export const ROUTES = [
     title: 'Number Counter – Free Online Counter Tool',
     description: 'Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool.',
     h1: 'Number Counter',
-    subtitle: 'Use this free online number counter to keep track of anything with a simple click. Increase or decrease your count, adjust your counting step, and keep your total organized while you work.',
+    subtitle: 'Free online counter to count up & down with custom step, target alerts, keyboard shortcuts, and instant save.',
     ogImage: '/og/number-counter.png',
     alternates: {
       en: '/',

@@ -6,7 +6,6 @@ import CounterList from '../components/CounterList'
 import CreateCounterModal from '../components/CreateCounterModal'
 import RenameCounterModal from '../components/RenameCounterModal'
 import CounterHistory from '../components/CounterHistory'
-import HomeSeoContent from '../components/HomeSeoContent'
 import { useCounters } from '../hooks/useCounters'
 import { ROUTE_BY_ID } from '../data/routes'
 import { decodeCounterShare } from '../utils/shareState'
@@ -88,25 +87,10 @@ export default function HomePage({ routeId = 'home' }) {
   }
 
   const activeCounter = sharedCounter || selectedCounter
-  const isEnglishHome = route.id === 'home'
 
   return (
-    <ToolPageLayout route={route} hideRelatedTools={isEnglishHome}>
-      <section aria-labelledby={isEnglishHome ? 'online-number-counter-heading' : undefined}>
-        {isEnglishHome && (
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 px-1">
-            <h2
-              id="online-number-counter-heading"
-              className="text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100 tracking-tight"
-            >
-              Online Number Counter
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
-              Click the count to set a starting number, or use the +, −, step, and keyboard controls below to update your total.
-            </p>
-          </div>
-        )}
-        <Counter
+    <ToolPageLayout route={route}>
+      <Counter
         counter={activeCounter}
         readonly={Boolean(sharedCounter?.readonly)}
         isShared={Boolean(sharedCounter)}
@@ -178,9 +162,6 @@ export default function HomePage({ routeId = 'home' }) {
         onShowHistory={sharedCounter ? null : () => setShowHistory(true)}
         onAddCheckpoint={sharedCounter ? null : (note) => addCheckpoint(selectedCounter.id, note)}
       />
-      </section>
-
-      {isEnglishHome && <HomeSeoContent />}
 
       {showCounterList && (
         <CounterList

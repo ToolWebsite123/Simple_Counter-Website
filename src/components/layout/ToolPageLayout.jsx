@@ -6,7 +6,7 @@ import { I18nProvider } from '../../i18n/I18nContext'
 import { TRANSLATIONS, translateCategory } from '../../i18n/translations'
 import { useDocumentHead } from '../../seo/useDocumentHead'
 
-export default function ToolPageLayout({ route, children, showChrome = true, hideRelatedTools = false }) {
+export default function ToolPageLayout({ route, children, showChrome = true }) {
   useDocumentHead(route)
 
   const lang = route?.lang || 'en'
@@ -150,7 +150,7 @@ export default function ToolPageLayout({ route, children, showChrome = true, hid
           </div>
 
           {/* Related Tools Grid */}
-          {!hideRelatedTools && route?.related && <RelatedTools relatedIds={route.related} />}
+          {route?.related && <RelatedTools relatedIds={route.related} />}
         </main>
 
         {showChrome && <Footer />}
