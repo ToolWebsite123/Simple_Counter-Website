@@ -1,17 +1,37 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import RepContent from '../components/RepContent'
+import LocalizedRepContent from '../components/LocalizedRepContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, playTargetChime, triggerVibration } from '../utils/sound'
 import { fireConfetti } from '../utils/confetti'
 import { useWakeLock } from '../hooks/useWakeLock'
 
 const LOG_STORAGE_KEY = 'rep_counter_log_v1'
 const STATE_STORAGE_KEY = 'rep_counter_state_v1'
-const EXERCISE_PRESETS = ['Push-ups', 'Pull-ups', 'Squats', 'Sit-ups', 'Bench Press', 'Bicep Curls']
+const PRESET_KEYS = [
+  'rcExPushups',
+  'rcExPullups',
+  'rcExSquats',
+  'rcExSitups',
+  'rcExBenchPress',
+  'rcExBicepCurls',
+]
 
-export default function RepCounterPage() {
-  const route = ROUTE_BY_ID['rep-counter']
-  const [exercise, setExercise] = useState('Push-ups')
+export default function RepCounterPage({ routeId = 'rep-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['rep-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <RepCounterInner />
+    </ToolPageLayout>
+  )
+}
+
+function RepCounterInner() {
+  const { lang, t } = useI18n()
+  const exercisePresets = PRESET_KEYS.map((k) => t(k))
+  const [exercise, setExercise] = useState(() => t('rcExPushups'))
   const [reps, setReps] = useState(0)
   const [targetReps, setTargetReps] = useState(12)
   const [completedSets, setCompletedSets] = useState(0)
@@ -155,7 +175,7 @@ export default function RepCounterPage() {
     const next = repsRef.current + 1
     repsRef.current = next
     setReps(next)
-    setTotalReps((t) => t + 1)
+    setTotalReps((tot) => tot + 1)
 
     if (targetReps > 0 && next >= targetReps) {
       finishingRef.current = true
@@ -200,7 +220,7 @@ export default function RepCounterPage() {
 
   const exportWorkoutCsv = () => {
     const lines = [
-      'Exercise,Reps,Time',
+      t('rcCsvHeader'),
       ...[...sessionLog].reverse().map((l) => `"${l.exercise.replace(/"/g, '""')}",${l.reps},"${l.time}"`),
     ]
     const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
@@ -213,12 +233,12 @@ export default function RepCounterPage() {
   }
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-7 space-y-5">
         {/* Quick Exercise Presets */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            {EXERCISE_PRESETS.map((ex) => (
+            {exercisePresets.map((ex) => (
               <button
                 key={ex}
                 type="button"
@@ -237,16 +257,18 @@ export default function RepCounterPage() {
             type="button"
             onClick={() => setSoundOn((s) => !s)}
             className="h-8 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-            aria-label="Toggle Sound"
+            aria-label={t('swToggleSound')}
           >
-            {soundOn ? '🔊 Sound' : '🔇 Muted'}
+            {soundOn ? t('swSoundOn') : t('swMuted')}
           </button>
         </div>
 
         {/* Exercise & Config Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">Exercise Name</label>
+            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">
+              {t('rcExerciseName')}
+            </label>
             <input
               type="text"
               value={exercise}
@@ -255,7 +277,9 @@ export default function RepCounterPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">Target Reps</label>
+            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">
+              {t('rcTargetReps')}
+            </label>
             <input
               type="number"
               min="1"
@@ -265,7 +289,9 @@ export default function RepCounterPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">Rest Timer (s)</label>
+            <label className="block text-xs font-medium text-slate-500 dark:text-zinc-400 mb-1">
+              {t('rcRestTimer')}
+            </label>
             <input
               type="number"
               min="0"
@@ -280,8 +306,12 @@ export default function RepCounterPage() {
         {resting && (
           <div className="rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Rest Between Sets</div>
-              <div className="text-3xl font-extrabold text-amber-950 dark:text-amber-100 tabular-nums">{restLeft}s remaining</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                {t('rcRestBannerTitle')}
+              </div>
+              <div className="text-3xl font-extrabold text-amber-950 dark:text-amber-100 tabular-nums">
+                {t('rcRestRemaining', { s: restLeft })}
+              </div>
             </div>
             <button
               type="button"
@@ -292,7 +322,7 @@ export default function RepCounterPage() {
               }}
               className="h-10 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold"
             >
-              Skip Rest
+              {t('rcSkipRest')}
             </button>
           </div>
         )}
@@ -300,20 +330,34 @@ export default function RepCounterPage() {
         {/* Set Progress */}
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Current Reps</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('rcCurrentReps')}
+            </div>
+            <div
+              dir="ltr"
+              className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5"
+            >
               {reps} / {targetReps}
             </div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Sets Done</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('rcSetsDone')}
+            </div>
+            <div
+              dir="ltr"
+              className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5"
+            >
               {completedSets} / {targetSets}
             </div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Total Reps</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums mt-0.5">{totalReps}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('rcTotalReps')}
+            </div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums mt-0.5">
+              {totalReps}
+            </div>
           </div>
         </div>
 
@@ -324,7 +368,9 @@ export default function RepCounterPage() {
           className="w-full py-10 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white shadow-md shadow-blue-600/20 flex flex-col items-center justify-center gap-1 transition-all touch-manipulation"
         >
           <span className="text-7xl sm:text-8xl font-extrabold tabular-nums leading-none">{reps}</span>
-          <span className="text-sm sm:text-base font-semibold opacity-90">Tap or Space for +1 Rep ({exercise})</span>
+          <span className="text-sm sm:text-base font-semibold opacity-90">
+            {t('rcTapForRep', { exercise })}
+          </span>
         </button>
 
         {/* Actions */}
@@ -335,7 +381,7 @@ export default function RepCounterPage() {
               onClick={() => finishSet()}
               className="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm active:scale-95 transition-all"
             >
-              ✓ Finish Set (S)
+              {t('rcFinishSet')}
             </button>
             <div className="inline-flex items-center rounded-xl border border-[#E2E8F0] dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden text-xs sm:text-sm font-semibold">
               <button
@@ -343,16 +389,18 @@ export default function RepCounterPage() {
                 disabled={targetSets <= 1}
                 onClick={() => setTargetSets((s) => Math.max(1, s - 1))}
                 className="h-10 px-3 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-35 border-e border-[#E2E8F0] dark:border-zinc-800"
-                aria-label="Decrease target sets"
+                aria-label={t('rcDecreaseTargetSets')}
               >
                 −
               </button>
-              <span className="px-3 text-slate-600 dark:text-zinc-300 tabular-nums">Target: {targetSets} Sets</span>
+              <span className="px-3 text-slate-600 dark:text-zinc-300 tabular-nums">
+                {t('rcTargetSetsLabel', { n: targetSets })}
+              </span>
               <button
                 type="button"
                 onClick={() => setTargetSets((s) => s + 1)}
                 className="h-10 px-3 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 border-s border-[#E2E8F0] dark:border-zinc-800"
-                aria-label="Increase target sets"
+                aria-label={t('rcIncreaseTargetSets')}
               >
                 +
               </button>
@@ -369,7 +417,7 @@ export default function RepCounterPage() {
                     : 'bg-white dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200'
                 }`}
               >
-                ☀ {wakeLock.active ? 'Awake' : 'Wake Lock'}
+                ☀ {wakeLock.active ? t('rcAwake') : t('rcWakeLock')}
               </button>
             )}
             <button
@@ -377,7 +425,7 @@ export default function RepCounterPage() {
               onClick={resetAll}
               className="h-10 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 text-xs sm:text-sm font-semibold text-slate-700 dark:text-zinc-200 hover:text-rose-600"
             >
-              Reset (R)
+              {t('rcReset')}
             </button>
           </div>
         </div>
@@ -387,7 +435,7 @@ export default function RepCounterPage() {
           <div className="pt-4 border-t border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                Completed Sets Log ({sessionLog.length})
+                {t('rcCompletedLog', { n: sessionLog.length })}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -395,7 +443,7 @@ export default function RepCounterPage() {
                   onClick={exportWorkoutCsv}
                   className="h-8 px-3 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
                 >
-                  ↓ Export CSV
+                  {t('rcExportCsv')}
                 </button>
                 <button
                   type="button"
@@ -409,7 +457,7 @@ export default function RepCounterPage() {
                   }}
                   className="text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-zinc-400"
                 >
-                  Clear
+                  {t('rcClear')}
                 </button>
               </div>
             </div>
@@ -421,7 +469,9 @@ export default function RepCounterPage() {
                 >
                   <span className="font-semibold text-slate-900 dark:text-zinc-100">{item.exercise}</span>
                   <div className="flex items-center gap-4">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{item.reps} reps</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      {t('rcRepsUnit', { n: item.reps })}
+                    </span>
                     <span className="text-xs text-slate-400 dark:text-zinc-500">{item.time}</span>
                   </div>
                 </div>
@@ -430,6 +480,8 @@ export default function RepCounterPage() {
           </div>
         )}
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <RepContent /> : <LocalizedRepContent lang={lang} />}
+    </>
   )
 }

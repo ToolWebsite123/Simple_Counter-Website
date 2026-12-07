@@ -3,188 +3,1594 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.number-counter.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
   </url>
   <url>
     <loc>https://www.number-counter.com/tally-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/click-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/tasbih-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/auto-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/multi-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/people-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/score-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/cps-test</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
   </url>
   <url>
     <loc>https://www.number-counter.com/spacebar-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/rep-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/habit-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/countdown-timer</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
   </url>
   <url>
     <loc>https://www.number-counter.com/stopwatch</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
   </url>
   <url>
     <loc>https://www.number-counter.com/word-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/random-number</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
   </url>
   <url>
     <loc>https://www.number-counter.com/about</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.number-counter.com/privacy</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/terms</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.number-counter.com/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.number-counter.com/ur/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.number-counter.com/ar</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
   </url>
   <url>
-    <loc>https://www.number-counter.com/ur/tasbih-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.number-counter.com/es</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/tasbih-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
   </url>
   <url>
-    <loc>https://www.number-counter.com/ur/tally-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.number-counter.com/pt/tasbih-counter</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tally-counter" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
   </url>
   <url>
-    <loc>https://www.number-counter.com/ar/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.number-counter.com/tr/tasbih-counter</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/" />
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/tasbih-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/tasbih-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
   </url>
   <url>
     <loc>https://www.number-counter.com/ar/tasbih-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tasbih-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tasbih-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tasbih-counter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tasbih-counter" />
   </url>
   <url>
-    <loc>https://www.number-counter.com/ar/tally-counter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.number-counter.com/es/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/word-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/word-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/word-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/word-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/word-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/word-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/word-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/word-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/click-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/click-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/click-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/click-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/click-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/click-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/click-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/click-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://www.number-counter.com/ur/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/tally-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/tally-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/tally-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/stopwatch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/stopwatch" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/countdown-timer</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/countdown-timer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/countdown-timer" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/random-number</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/random-number" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/random-number" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/random-number" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/random-number" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/random-number" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/random-number" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/random-number" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/random-number" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/cps-test</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/cps-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/cps-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/cps-test" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/cps-test" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/cps-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/cps-test" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/cps-test" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/score-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/score-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/score-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/score-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/score-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/score-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/score-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/score-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/people-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/people-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/people-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/people-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/people-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/people-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/people-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/people-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/rep-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/rep-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/rep-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/habit-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/habit-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/habit-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/spacebar-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/spacebar-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/spacebar-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/auto-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/auto-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/auto-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/es/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/pt/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/tr/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/id/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ja/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
+  </url>
+  <url>
+    <loc>https://www.number-counter.com/ar/multi-counter</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.number-counter.com/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.number-counter.com/es/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.number-counter.com/pt/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.number-counter.com/ar/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.number-counter.com/tr/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.number-counter.com/id/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.number-counter.com/ja/multi-counter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.number-counter.com/multi-counter" />
   </url>
 </urlset>

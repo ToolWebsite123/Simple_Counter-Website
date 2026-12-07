@@ -1,12 +1,24 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import AutoContent from '../components/AutoContent'
+import LocalizedAutoContent from '../components/LocalizedAutoContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, playTargetChime, triggerVibration } from '../utils/sound'
 
 const STORAGE_KEY = 'auto_counter_state_v1'
 
-export default function AutoCounterPage() {
-  const route = ROUTE_BY_ID['auto-counter']
+export default function AutoCounterPage({ routeId = 'auto-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['auto-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <AutoCounterInner />
+    </ToolPageLayout>
+  )
+}
+
+function AutoCounterInner() {
+  const { lang, t } = useI18n()
   const [value, setValue] = useState(0)
   const [startValue, setStartValue] = useState(0)
   const [startDraft, setStartDraft] = useState('0')
@@ -126,7 +138,6 @@ export default function AutoCounterPage() {
 
   const handleToggle = useCallback(() => {
     if (!running) {
-      // If user already reached target and clicks Start again, reset back to startValue cleanly
       const alreadyHit =
         stopAtTarget &&
         ((direction === 'up' && valueRef.current >= targetValue) ||
@@ -167,7 +178,6 @@ export default function AutoCounterPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [handleToggle, handleReset])
 
-  // Live progress & ETA calculation
   const totalSpan = Math.abs(targetValue - startValue)
   const currentSpan = direction === 'up' ? value - startValue : startValue - value
   const progressPct = stopAtTarget && totalSpan > 0 ? Math.min(100, Math.max(0, Math.round((currentSpan / totalSpan) * 100))) : null
@@ -178,7 +188,7 @@ export default function AutoCounterPage() {
   const etaSeconds = remainingSteps !== null ? Math.round(remainingSteps * intervalSec) : null
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div
         className={`rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-7 space-y-6 ${
           reached ? 'ring-2 ring-emerald-500 animate-target-flash' : ''
@@ -186,24 +196,40 @@ export default function AutoCounterPage() {
       >
         {/* Main Value Display Stage */}
         <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border border-[#E2E8F0] dark:border-zinc-800 py-7 px-4 text-center space-y-4">
-          <div className="text-7xl sm:text-8xl md:text-[6.5rem] font-extrabold text-blue-600 dark:text-blue-400 tabular-nums leading-none">
-            {value.toLocaleString()}
+          <div
+            dir="ltr"
+            className="text-7xl sm:text-8xl md:text-[6.5rem] font-extrabold text-blue-600 dark:text-blue-400 tabular-nums leading-none"
+          >
+            <span
+              key={intervalSec >= 0.25 ? value : 'fast'}
+              className={`inline-block ${
+                intervalSec >= 0.25 && value !== startValue
+                  ? direction === 'down'
+                    ? 'animate-digit-down'
+                    : 'animate-digit-up'
+                  : ''
+              }`}
+            >
+              {value.toLocaleString()}
+            </span>
           </div>
 
           {stopAtTarget && progressPct !== null && (
             <div className="max-w-md mx-auto space-y-1.5">
               <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
-                <span>Start: {startValue}</span>
+                <span>{t('acStartLabel', { v: startValue })}</span>
                 <span className="font-semibold text-slate-700 dark:text-zinc-200">
                   {reached
-                    ? '✓ Target Reached'
-                    : `${progressPct}%${etaSeconds !== null && etaSeconds > 0 ? ` · ~${etaSeconds}s left` : ''}`}
+                    ? t('acTargetReached')
+                    : `${progressPct}%${etaSeconds !== null && etaSeconds > 0 ? ` · ${t('acEtaLeft', { s: etaSeconds })}` : ''}`}
                 </span>
-                <span>Target: {targetValue}</span>
+                <span>{t('acTargetLabel', { v: targetValue })}</span>
               </div>
               <div className="h-2 rounded-full bg-slate-200/80 dark:bg-zinc-800 overflow-hidden">
                 <div
-                  className="h-full rounded-full transition-all duration-200"
+                  className={`h-full rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    progressPct > 0 && !reached ? 'progress-bar-shimmer' : ''
+                  }`}
                   style={{
                     width: `${progressPct}%`,
                     backgroundColor: reached ? '#10b981' : '#2563eb',
@@ -215,7 +241,7 @@ export default function AutoCounterPage() {
 
           {loopMode && loopsCompleted > 0 && (
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-semibold tabular-nums">
-              ↻ Loops Completed: {loopsCompleted}
+              {t('acLoopsCompleted', { n: loopsCompleted })}
             </div>
           )}
         </div>
@@ -229,23 +255,27 @@ export default function AutoCounterPage() {
               running ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'
             }`}
           >
-            {running ? '⏸ Pause' : '▶ Start Auto Count'}
+            {running ? t('acPause') : t('acStartBtn')}
           </button>
           <button
             type="button"
             onClick={handleReset}
             className="min-h-[46px] px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 text-sm sm:text-base font-semibold border border-[#E2E8F0] dark:border-zinc-800 active:scale-95 transition-all"
           >
-            Reset
+            {t('acReset')}
           </button>
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-500 dark:text-zinc-400 ms-2">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">Space</kbd>
-              Start/Pause
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">
+                {t('acKeySpace')}
+              </kbd>
+              {t('acStartPauseHint')}
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">R</kbd>
-              Reset
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">
+                R
+              </kbd>
+              {t('acReset')}
             </span>
           </div>
         </div>
@@ -253,7 +283,9 @@ export default function AutoCounterPage() {
         {/* Configuration Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-5 border-t border-[#E2E8F0] dark:border-zinc-800">
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-4 border border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
-            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-400">Speed Interval (0.1s – 60s)</label>
+            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              {t('acSpeedInterval')}
+            </label>
             <input
               type="number"
               min="0.1"
@@ -269,7 +301,8 @@ export default function AutoCounterPage() {
                   key={sec}
                   type="button"
                   onClick={() => setIntervalSec(sec)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                  dir="ltr"
+                  className={`min-h-[34px] min-w-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                     intervalSec === sec
                       ? 'bg-blue-600 border-blue-600 text-white'
                       : 'bg-white dark:bg-zinc-950 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
@@ -282,7 +315,9 @@ export default function AutoCounterPage() {
           </div>
 
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-4 border border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
-            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-400">Direction &amp; Step</label>
+            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              {t('acDirectionStep')}
+            </label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -293,7 +328,7 @@ export default function AutoCounterPage() {
                     : 'bg-white dark:bg-zinc-950 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                 }`}
               >
-                ↑ Count Up
+                {t('acCountUp')}
               </button>
               <button
                 type="button"
@@ -304,12 +339,14 @@ export default function AutoCounterPage() {
                     : 'bg-white dark:bg-zinc-950 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                 }`}
               >
-                ↓ Count Down
+                {t('acCountDown')}
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Start</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+                  {t('acStartField')}
+                </span>
                 <input
                   type="number"
                   value={startDraft}
@@ -332,7 +369,9 @@ export default function AutoCounterPage() {
                 />
               </div>
               <div>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Step</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+                  {t('acStepField')}
+                </span>
                 <input
                   type="number"
                   min="1"
@@ -345,13 +384,13 @@ export default function AutoCounterPage() {
           </div>
 
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-4 border border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
-            <label className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-zinc-300 cursor-pointer">
-              <span>Target Limit</span>
+            <label className="flex items-center justify-between min-h-[32px] text-xs font-semibold text-slate-700 dark:text-zinc-300 cursor-pointer">
+              <span>{t('acTargetLimit')}</span>
               <input
                 type="checkbox"
                 checked={stopAtTarget}
                 onChange={(e) => setStopAtTarget(e.target.checked)}
-                className="w-4 h-4 accent-blue-600"
+                className="w-6 h-6 accent-blue-600 cursor-pointer"
               />
             </label>
             <input
@@ -370,28 +409,30 @@ export default function AutoCounterPage() {
               className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-sm disabled:opacity-40"
             />
             <div className="flex items-center justify-between gap-3 pt-0.5">
-              <label className={`flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400 cursor-pointer ${!stopAtTarget ? 'opacity-40 pointer-events-none' : ''}`}>
+              <label className={`flex items-center gap-2 min-h-[32px] text-xs font-medium text-slate-600 dark:text-zinc-400 cursor-pointer ${!stopAtTarget ? 'opacity-40 pointer-events-none' : ''}`}>
                 <input
                   type="checkbox"
                   checked={loopMode}
                   onChange={(e) => setLoopMode(e.target.checked)}
-                  className="w-4 h-4 accent-blue-600"
+                  className="w-6 h-6 accent-blue-600 cursor-pointer"
                 />
-                <span>Loop Repeat</span>
+                <span>{t('acLoopRepeat')}</span>
               </label>
-              <label className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400 cursor-pointer">
+              <label className="flex items-center gap-2 min-h-[32px] text-xs font-medium text-slate-600 dark:text-zinc-400 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={soundOn}
                   onChange={(e) => setSoundOn(e.target.checked)}
-                  className="w-4 h-4 accent-blue-600"
+                  className="w-6 h-6 accent-blue-600 cursor-pointer"
                 />
-                <span>Tick Sound</span>
+                <span>{t('acTickSound')}</span>
               </label>
             </div>
           </div>
         </div>
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <AutoContent /> : <LocalizedAutoContent lang={lang} />}
+    </>
   )
 }

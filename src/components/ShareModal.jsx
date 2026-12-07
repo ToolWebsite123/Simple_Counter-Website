@@ -3,9 +3,10 @@ import { buildShareUrl } from '../utils/shareState'
 import { trackEvent } from '../utils/analytics'
 import { copyToClipboard } from '../utils/helpers'
 import { useI18n } from '../i18n/I18nContext'
+import { NUMBER_LOCALES, localizeCounterName } from '../i18n/translations'
 
 export default function ShareModal({ counter, onClose }) {
-  const { t } = useI18n()
+  const { lang, t, formatNumber } = useI18n()
   const [readonly, setReadonly] = useState(false)
   const [cardTheme, setCardTheme] = useState('light') // 'light' | 'dark'
   const [copyStatus, setCopyStatus] = useState('idle') // 'idle' | 'copied' | 'failed'
@@ -39,8 +40,8 @@ export default function ShareModal({ counter, onClose }) {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: `${counter.name}: ${counter.value}`,
-          text: `Counter "${counter.name}" is currently at ${counter.value}`,
+          title: `${counter.name}: ${formatNumber(counter.value)}`,
+          text: `${counter.name}: ${formatNumber(counter.value)}`,
           url: shareUrl,
         })
         trackEvent('share', { mode: 'native' })
@@ -90,7 +91,7 @@ export default function ShareModal({ counter, onClose }) {
     ctx.fillText('NUMBER-COUNTER.COM', 84, 106)
 
     // Date on right
-    const dateStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    const dateStr = new Date().toLocaleDateString(NUMBER_LOCALES[lang] || undefined, { month: 'short', day: 'numeric', year: 'numeric' })
     ctx.textAlign = 'right'
     ctx.fillText(dateStr, 876, 106)
     ctx.textAlign = 'left'
@@ -98,10 +99,11 @@ export default function ShareModal({ counter, onClose }) {
     // Counter Name
     ctx.fillStyle = darkCard ? '#fafafa' : '#0f172a'
     ctx.font = '700 34px Inter, system-ui, sans-serif'
-    ctx.fillText(String(counter.name || 'Counter').slice(0, 32), 84, 162)
+    const displayName = localizeCounterName(counter.name || t('defaultCounterName'), lang)
+    ctx.fillText(String(displayName).slice(0, 32), 84, 162)
 
     // Giant Count Value (auto-scales down for long numbers so text never clips)
-    const formattedVal = Number(counter.value || 0).toLocaleString()
+    const formattedVal = formatNumber(counter.value || 0)
     const numFontSize = formattedVal.length >= 12 ? 78 : formattedVal.length >= 9 ? 104 : 144
     ctx.fillStyle = darkCard && accent.toLowerCase() === '#2563eb' ? '#60a5fa' : accent
     ctx.font = `800 ${numFontSize}px Inter, system-ui, sans-serif`
@@ -121,11 +123,11 @@ export default function ShareModal({ counter, onClose }) {
 
       ctx.fillStyle = darkCard ? '#d4d4d8' : '#475569'
       ctx.font = '600 20px Inter, system-ui, sans-serif'
-      ctx.fillText(`Target: ${maxVal.toLocaleString()} · ${pct}% Complete`, 84, 428)
+      ctx.fillText(`${t('target')}: ${formatNumber(maxVal)} · ${pct}% ${t('shareCompleteLabel')}`, 84, 428)
     } else {
       ctx.fillStyle = darkCard ? '#a1a1aa' : '#64748b'
       ctx.font = '500 20px Inter, system-ui, sans-serif'
-      ctx.fillText(`Step: +${counter.settings?.step || 1}  ·  Saved locally & offline-ready`, 84, 424)
+      ctx.fillText(`${t('step')}: +${counter.settings?.step || 1}  ·  ${t('shareCardFooter')}`, 84, 424)
     }
 
     // Footer URL
@@ -146,12 +148,12 @@ export default function ShareModal({ counter, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 p-6 sm:p-7 shadow-2xl space-y-5">
+      <div className="animate-modal-in w-full max-w-lg rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 p-6 sm:p-7 shadow-2xl space-y-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">{t('shareCounter')}</h2>
@@ -163,7 +165,7 @@ export default function ShareModal({ counter, onClose }) {
             type="button"
             onClick={onClose}
             className="w-9 h-9 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-50 flex items-center justify-center transition-colors"
-            aria-label="Close"
+            aria-label={t('close')}
           >
             ✕
           </button>
@@ -210,7 +212,7 @@ export default function ShareModal({ counter, onClose }) {
                 cardTheme === 'light' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm' : 'text-slate-500'
               }`}
             >
-              Light
+              {t('lightLabel')}
             </button>
             <button
               type="button"
@@ -219,7 +221,7 @@ export default function ShareModal({ counter, onClose }) {
                 cardTheme === 'dark' ? 'bg-zinc-900 text-white shadow-sm' : 'text-slate-500'
               }`}
             >
-              Dark
+              {t('darkLabel')}
             </button>
           </div>
         </div>
@@ -233,7 +235,7 @@ export default function ShareModal({ counter, onClose }) {
             {copyStatus === 'copied'
               ? t('linkCopied')
               : copyStatus === 'failed'
-              ? 'Copy failed — select URL above'
+              ? t('copyFailedUrl')
               : t('copyShareLink')}
           </button>
           <button
@@ -241,7 +243,7 @@ export default function ShareModal({ counter, onClose }) {
             onClick={handleDownloadPngCard}
             className="min-h-[44px] py-2.5 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 text-sm font-semibold active:scale-95 transition-all"
           >
-            {downloaded ? '✓ Saved PNG!' : '↓ PNG Card'}
+            {downloaded ? t('savedPng') : t('pngCardBtn')}
           </button>
           {typeof navigator !== 'undefined' && navigator.share && (
             <button
@@ -249,7 +251,7 @@ export default function ShareModal({ counter, onClose }) {
               onClick={handleNativeShare}
               className="min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 text-sm font-medium transition-colors"
             >
-              Share...
+              {t('nativeShareBtn')}
             </button>
           )}
         </div>

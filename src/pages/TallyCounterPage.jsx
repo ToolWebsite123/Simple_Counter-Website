@@ -6,8 +6,12 @@ import CounterList from '../components/CounterList'
 import CreateCounterModal from '../components/CreateCounterModal'
 import RenameCounterModal from '../components/RenameCounterModal'
 import CounterHistory from '../components/CounterHistory'
+import TallyContent from '../components/TallyContent'
+import LocalizedTallyContent from '../components/LocalizedTallyContent'
+import { hasContent } from '../data/contentStore'
 import { useCounters } from '../hooks/useCounters'
 import { ROUTE_BY_ID } from '../data/routes'
+import { TRANSLATIONS, localizeCounterName, formatLocaleNumber } from '../i18n/translations'
 import { decodeCounterShare } from '../utils/shareState'
 
 export default function TallyCounterPage({ routeId = 'tally-counter' }) {
@@ -79,16 +83,23 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
     setSearchParams(nextParams, { replace: true })
   }
 
-  const activeCounter = sharedCounter || selectedCounter
+  const dict = TRANSLATIONS[route.lang] || TRANSLATIONS.en
+  const rawActiveCounter = sharedCounter || selectedCounter
+  const activeCounter =
+    rawActiveCounter && route.lang !== 'en'
+      ? { ...rawActiveCounter, name: localizeCounterName(rawActiveCounter.name, route.lang) }
+      : rawActiveCounter
+  const isEnglishTally = route.id === 'tally-counter'
+  const hasLocalizedTally = hasContent('tallyContent', route.lang)
 
   const multiTallyTabs = !sharedCounter ? (
-    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-fade pb-1">
       {counters.map((c) => (
         <button
           key={c.id}
           type="button"
           onClick={() => setSelectedCounterId(c.id)}
-          className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border shrink-0 flex items-center gap-2 transition-all ${
+          className={`min-h-[44px] sm:min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border shrink-0 flex items-center gap-2 transition-all ${
             c.id === selectedCounter.id
               ? 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-500/20'
               : 'bg-[#F8FAFC] dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800'
@@ -98,7 +109,7 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
             className="w-2.5 h-2.5 rounded-full ring-1 ring-white/50"
             style={{ backgroundColor: c.settings?.accentColor || '#2563eb' }}
           />
-          <span className="max-w-[110px] truncate">{c.name}</span>
+          <span className="max-w-[110px] truncate">{localizeCounterName(c.name, route.lang)}</span>
           <span
             className={`px-1.5 py-0.5 rounded-md text-[11px] tabular-nums ${
               c.id === selectedCounter.id
@@ -106,22 +117,22 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
                 : 'bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300'
             }`}
           >
-            {c.value}
+            {formatLocaleNumber(c.value, route.lang)}
           </span>
         </button>
       ))}
       <button
         type="button"
         onClick={() => setShowCreate(true)}
-        className="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 hover:bg-blue-50 dark:hover:bg-zinc-800 border border-dashed border-slate-300 dark:border-zinc-700 hover:border-blue-400 text-slate-600 dark:text-zinc-300 hover:text-blue-700 dark:hover:text-blue-400 shrink-0 transition-colors"
+        className="min-h-[44px] sm:min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 hover:bg-blue-50 dark:hover:bg-zinc-800 border border-dashed border-slate-300 dark:border-zinc-700 hover:border-blue-400 text-slate-600 dark:text-zinc-300 hover:text-blue-700 dark:hover:text-blue-400 shrink-0 transition-colors"
       >
-        + New Tally
+        {isEnglishTally ? '+ New Tally' : dict.newCounterBtn}
       </button>
     </div>
   ) : null
 
   return (
-    <ToolPageLayout route={route}>
+    <ToolPageLayout route={route} hideRelatedTools={isEnglishTally || hasLocalizedTally}>
       <Counter
         counter={activeCounter}
         readonly={Boolean(sharedCounter?.readonly)}
@@ -194,8 +205,10 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
         }}
         onOpenList={sharedCounter ? null : () => setShowList(true)}
         onShowHistory={sharedCounter ? null : () => setShowHistory(true)}
-        onAddCheckpoint={sharedCounter ? null : (note) => addCheckpoint(selectedCounter.id, note)}
+        onAddCheckpoint={sharedCounter ? null : (note) => addCheckpoint(selectedCounter.id, note, dict.checkpointLabel)}
       />
+
+      {isEnglishTally ? <TallyContent /> : hasLocalizedTally ? <LocalizedTallyContent lang={route.lang} /> : null}
 
       {showList && (
         <CounterList
@@ -203,7 +216,7 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
           selectedCounterId={selectedCounterId}
           onSelectCounter={setSelectedCounterId}
           onDeleteCounter={(id) => {
-            if (counters.length > 1 && window.confirm('Delete this tally?')) deleteCounter(id)
+            if (counters.length > 1 && window.confirm(isEnglishTally ? 'Delete this tally?' : dict.confirmDeleteCounter)) deleteCounter(id)
           }}
           onRenameCounter={(id) => {
             const c = counters.find((x) => x.id === id)
@@ -213,7 +226,7 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
             }
           }}
           onDuplicateCounter={(id) => {
-            duplicateCounter(id)
+            duplicateCounter(id, dict.copySuffix)
             setShowList(false)
           }}
           onReorderCounters={reorderCounters}
@@ -229,7 +242,7 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
       {showCreate && (
         <CreateCounterModal
           onClose={() => setShowCreate(false)}
-          onCreate={(name, overrides) => createCounter(name, overrides)}
+          onCreate={(name, overrides) => createCounter(name, overrides, dict.defaultCounterName)}
         />
       )}
 
@@ -243,7 +256,7 @@ export default function TallyCounterPage({ routeId = 'tally-counter' }) {
 
       {showHistory && (
         <CounterHistory
-          counter={selectedCounter}
+          counter={activeCounter}
           onClose={() => setShowHistory(false)}
           onClearHistory={clearHistory}
         />

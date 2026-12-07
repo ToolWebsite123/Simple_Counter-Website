@@ -10,36 +10,39 @@
 
   <!-- Dynamic Head Injection Slot (populated per route at build time by prerender.mjs) -->
   <!--app-head-start-->
-  <title>Number Counter – Free Online Counter Tool</title>
-  <meta name="title" content="Number Counter – Free Online Counter Tool" />
-  <meta name="description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
+  <title>Number Counter Online: Free Counter Tool, Count Up &amp; Reset</title>
+  <meta name="title" content="Number Counter Online: Free Counter Tool, Count Up &amp; Reset" />
+  <meta name="description" content="Number counter: free online counter to count up or down, set steps and targets, reset, and save every count." />
   <link rel="canonical" href="https://www.number-counter.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Number-Counter.com" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://www.number-counter.com/" />
-  <meta property="og:title" content="Number Counter – Free Online Counter Tool" />
-  <meta property="og:description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
+  <meta property="og:title" content="Number Counter Online: Free Counter Tool, Count Up &amp; Reset" />
+  <meta property="og:description" content="Number counter: free online counter to count up or down, set steps and targets, reset, and save every count." />
   <meta property="og:image" content="https://www.number-counter.com/og/number-counter.png" />
-  <meta property="og:image:alt" content="Number Counter – Free Online Counter Tool" />
+  <meta property="og:image:alt" content="Number Counter Online: Free Counter Tool, Count Up &amp; Reset" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://www.number-counter.com/" />
-  <meta name="twitter:title" content="Number Counter – Free Online Counter Tool" />
-  <meta name="twitter:description" content="Use this free online number counter to keep track of tasks, items, repetitions, and more. Count with a simple, easy-to-use tool." />
+  <meta name="twitter:title" content="Number Counter Online: Free Counter Tool, Count Up &amp; Reset" />
+  <meta name="twitter:description" content="Number counter: free online counter to count up or down, set steps and targets, reset, and save every count." />
   <meta name="twitter:image" content="https://www.number-counter.com/og/number-counter.png" />
   <!--app-head-end-->
 
-  <!-- Fonts for crisp Latin, Arabic & Urdu typography -->
+  <!-- Fonts (Inter loaded non-blocking; Noto Naskh Arabic added only on Tasbih & Arabic routes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- PWA & Icons -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script>

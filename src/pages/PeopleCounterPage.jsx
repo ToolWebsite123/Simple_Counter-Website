@@ -1,13 +1,25 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import PeopleContent from '../components/PeopleContent'
+import LocalizedPeopleContent from '../components/LocalizedPeopleContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, playTargetChime, triggerVibration } from '../utils/sound'
 import { useWakeLock } from '../hooks/useWakeLock'
 
 const STORAGE_KEY = 'people_counter_v1'
 
-export default function PeopleCounterPage() {
-  const route = ROUTE_BY_ID['people-counter']
+export default function PeopleCounterPage({ routeId = 'people-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['people-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <PeopleCounterInner />
+    </ToolPageLayout>
+  )
+}
+
+function PeopleCounterInner() {
+  const { lang, t } = useI18n()
   const [occupancy, setOccupancy] = useState(0)
   const [capacity, setCapacity] = useState(100)
   const [totalIn, setTotalIn] = useState(0)
@@ -79,7 +91,7 @@ export default function PeopleCounterPage() {
   }, [soundOn])
 
   const handleReset = () => {
-    if (!window.confirm('Reset occupancy and entry/exit logs to 0?')) return
+    if (!window.confirm(t('pcResetConfirm'))) return
     occupancyRef.current = 0
     setOccupancy(0)
     setTotalIn(0)
@@ -108,8 +120,10 @@ export default function PeopleCounterPage() {
   const isNearFull = capacity > 0 && occupancy >= capacity * 0.85 && !isFull
   const remaining = Math.max(0, capacity - occupancy)
 
+  const remainingParts = t('pcSpotsRemaining', { pct }).split('{rem}')
+
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div
         className={`rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-8 space-y-6 ${
           isFull ? 'ring-2 ring-rose-500 border-rose-300 dark:border-rose-500/60' : ''
@@ -118,7 +132,7 @@ export default function PeopleCounterPage() {
         {/* Top Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-400">Max Capacity:</label>
+            <label className="text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-400">{t('pcMaxCapacity')}</label>
             <input
               type="number"
               min="1"
@@ -132,9 +146,9 @@ export default function PeopleCounterPage() {
               type="button"
               onClick={() => setSoundOn((s) => !s)}
               className="h-10 px-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-              aria-label="Toggle Sound"
+              aria-label={t('swToggleSound')}
             >
-              {soundOn ? '🔊 Sound' : '🔇 Muted'}
+              {soundOn ? t('swSoundOn') : t('swMuted')}
             </button>
             {wakeLock.supported && (
               <button
@@ -146,7 +160,7 @@ export default function PeopleCounterPage() {
                     : 'bg-white dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800'
                 }`}
               >
-                ☀ {wakeLock.active ? 'Screen Awake' : 'Keep Awake'}
+                ☀ {wakeLock.active ? t('pcScreenAwake') : t('pcKeepAwake')}
               </button>
             )}
             <button
@@ -154,7 +168,7 @@ export default function PeopleCounterPage() {
               onClick={handleReset}
               className="h-10 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 text-xs font-semibold text-rose-600 dark:text-rose-400"
             >
-              Reset
+              {t('pcReset')}
             </button>
           </div>
         </div>
@@ -162,7 +176,7 @@ export default function PeopleCounterPage() {
         {/* Occupancy Display + Capacity Bar */}
         <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border border-[#E2E8F0] dark:border-zinc-800 py-6 px-4 text-center space-y-3">
           <div
-            className={`text-8xl sm:text-9xl font-extrabold tabular-nums leading-none ${
+            className={`text-8xl sm:text-9xl font-extrabold tabular-nums leading-none transition-colors duration-200 ${
               isFull
                 ? 'text-rose-600 dark:text-rose-400'
                 : isNearFull
@@ -170,16 +184,20 @@ export default function PeopleCounterPage() {
                 : 'text-slate-900 dark:text-zinc-50'
             }`}
           >
-            {occupancy.toLocaleString()}
+            <span key={occupancy} className={`inline-block ${occupancy > 0 ? 'animate-digit-up' : ''}`}>
+              {occupancy.toLocaleString()}
+            </span>
           </div>
           <div className="text-sm font-medium">
             {isFull ? (
               <span className="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 font-semibold">
-                ⚠ AT CAPACITY ({occupancy} / {capacity})
+                {t('pcAtCapacity', { occ: occupancy, cap: capacity })}
               </span>
             ) : (
               <span className="text-slate-500 dark:text-zinc-400">
-                <strong className="text-slate-800 dark:text-zinc-100">{remaining}</strong> spots remaining · {pct}% full
+                {remainingParts[0]}
+                <strong className="text-slate-800 dark:text-zinc-100">{remaining}</strong>
+                {remainingParts[1]}
               </span>
             )}
           </div>
@@ -199,8 +217,8 @@ export default function PeopleCounterPage() {
             disabled={occupancy === 0}
             className="py-8 sm:py-10 rounded-2xl bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 active:scale-[0.98] border-2 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-35 touch-manipulation"
           >
-            <span className="text-4xl sm:text-5xl font-extrabold">− 1</span>
-            <span className="text-sm font-bold uppercase tracking-wider">OUT / EXIT</span>
+            <span dir="ltr" className="text-4xl sm:text-5xl font-extrabold">− 1</span>
+            <span className="text-sm font-bold uppercase tracking-wider">{t('pcOutLabel')}</span>
           </button>
 
           <button
@@ -208,27 +226,29 @@ export default function PeopleCounterPage() {
             onClick={handleIn}
             className="py-8 sm:py-10 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] border-2 border-emerald-600 text-white flex flex-col items-center justify-center gap-1 shadow-lg shadow-emerald-600/20 transition-all touch-manipulation"
           >
-            <span className="text-4xl sm:text-5xl font-extrabold">+ 1</span>
-            <span className="text-sm font-bold uppercase tracking-wider">IN / ENTRY</span>
+            <span dir="ltr" className="text-4xl sm:text-5xl font-extrabold">+ 1</span>
+            <span className="text-sm font-bold uppercase tracking-wider">{t('pcInLabel')}</span>
           </button>
         </div>
 
         {/* Session Stats */}
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">Total Entered</div>
+            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">{t('pcTotalEntered')}</div>
             <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">{totalIn}</div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">Total Exited</div>
+            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">{t('pcTotalExited')}</div>
             <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">{totalOut}</div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">Peak Occupancy</div>
+            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">{t('pcPeakOccupancy')}</div>
             <div className="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">{peak}</div>
           </div>
         </div>
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <PeopleContent /> : <LocalizedPeopleContent lang={lang} />}
+    </>
   )
 }

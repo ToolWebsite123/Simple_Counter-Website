@@ -177,13 +177,13 @@ export function useCounters(storagePrefix = '') {
     }
   }, [selectedCounterId, hydrated, selectedKey])
 
-  const createCounter = useCallback((name, overrides = {}) => {
+  const createCounter = useCallback((name, overrides = {}, defaultName = 'New Counter') => {
     const startVal = Number.isFinite(Number(overrides.settings?.startValue))
       ? Number(overrides.settings.startValue)
       : 0
     const newCounter = ensureCounterStructure({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      name: (name || 'New Counter').trim(),
+      name: (name || defaultName).trim(),
       value: typeof overrides.value === 'number' ? overrides.value : startVal,
       settings: {
         ...DEFAULT_SETTINGS,
@@ -320,13 +320,13 @@ export function useCounters(storagePrefix = '') {
     return true
   }, [])
 
-  const duplicateCounter = useCallback((id) => {
+  const duplicateCounter = useCallback((id, copySuffix = '(Copy)') => {
     const prev = countersRef.current
     const target = prev.find((c) => c.id === id)
     if (!target) return null
     const created = ensureCounterStructure({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      name: `${target.name} (Copy)`,
+      name: `${target.name} ${copySuffix}`,
       value: target.value,
       settings: { ...target.settings },
       history: [],
@@ -356,7 +356,7 @@ export function useCounters(storagePrefix = '') {
     })
   }, [])
 
-  const addCheckpoint = useCallback((id, note = '') => {
+  const addCheckpoint = useCallback((id, note = '', defaultNote = 'Checkpoint') => {
     setCounters((prev) =>
       prev.map((counter) => {
         if (counter.id !== id) return counter
@@ -365,7 +365,7 @@ export function useCounters(storagePrefix = '') {
           action: 'checkpoint',
           oldValue: counter.value,
           newValue: counter.value,
-          note: String(note || '').trim().slice(0, 80) || 'Checkpoint',
+          note: String(note || '').trim().slice(0, 80) || defaultNote,
           timestamp: new Date().toISOString(),
         }
         return ensureCounterStructure({

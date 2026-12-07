@@ -1,19 +1,22 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import CountdownContent from '../components/CountdownContent'
+import LocalizedCountdownContent from '../components/LocalizedCountdownContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, playTargetChime, triggerVibration } from '../utils/sound'
 import { useWakeLock } from '../hooks/useWakeLock'
 
 const STORAGE_KEY = 'countdown_timer_v1'
 
 const PRESETS = [
-  { label: '1m', sec: 60 },
-  { label: '3m', sec: 180 },
-  { label: '5m Break', sec: 300 },
-  { label: '10m', sec: 600 },
-  { label: '15m', sec: 900 },
-  { label: '25m Focus', sec: 1500 },
-  { label: '45m', sec: 2700 },
+  { key: 'cdPreset1m', sec: 60 },
+  { key: 'cdPreset3m', sec: 180 },
+  { key: 'cdPreset5m', sec: 300 },
+  { key: 'cdPreset10m', sec: 600 },
+  { key: 'cdPreset15m', sec: 900 },
+  { key: 'cdPreset25m', sec: 1500 },
+  { key: 'cdPreset45m', sec: 2700 },
 ]
 
 function formatClock(totalSeconds) {
@@ -27,8 +30,17 @@ function formatClock(totalSeconds) {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
-export default function CountdownTimerPage() {
-  const route = ROUTE_BY_ID['countdown-timer']
+export default function CountdownTimerPage({ routeId = 'countdown-timer' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['countdown-timer']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <CountdownTimerInner />
+    </ToolPageLayout>
+  )
+}
+
+function CountdownTimerInner() {
+  const { lang, t } = useI18n()
   const [initialSeconds, setInitialSeconds] = useState(300)
   const [remainingSeconds, setRemainingSeconds] = useState(300)
   const [running, setRunning] = useState(false)
@@ -168,7 +180,7 @@ export default function CountdownTimerPage() {
   const circ = 2 * Math.PI * r
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div
         ref={containerRef}
         className={`rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm ${
@@ -184,7 +196,7 @@ export default function CountdownTimerPage() {
           <div className="flex flex-wrap items-center gap-1.5">
             {PRESETS.map((p) => (
               <button
-                key={p.label}
+                key={p.key}
                 type="button"
                 onClick={() => applyDuration(p.sec)}
                 className={`h-9 px-3 rounded-lg text-xs font-semibold border transition-colors ${
@@ -193,7 +205,7 @@ export default function CountdownTimerPage() {
                     : 'bg-[#F8FAFC] dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                 }`}
               >
-                {p.label}
+                {t(p.key)}
               </button>
             ))}
           </div>
@@ -204,7 +216,7 @@ export default function CountdownTimerPage() {
               onClick={() => setSoundOn((s) => !s)}
               className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
             >
-              {soundOn ? '🔊 Alarm On' : '🔇 Muted'}
+              {soundOn ? t('cdAlarmOn') : t('cdMuted')}
             </button>
             {wakeLock.supported && (
               <button
@@ -215,17 +227,17 @@ export default function CountdownTimerPage() {
                     ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300 text-amber-700 dark:text-amber-300'
                     : 'bg-white dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200'
                 }`}
-                title="Keep screen awake"
+                title={t('cdWakeTitle')}
               >
-                ☀ {wakeLock.active ? 'Awake' : 'Wake'}
+                ☀ {wakeLock.active ? t('cdAwake') : t('cdWake')}
               </button>
             )}
             <button
               type="button"
               onClick={toggleFullscreen}
               className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 flex items-center justify-center text-slate-700 dark:text-zinc-200"
-              title="Fullscreen (F)"
-              aria-label="Toggle Fullscreen"
+              title={t('cdFullscreenTitle')}
+              aria-label={t('cdFullscreenAria')}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {isFullscreen ? (
@@ -257,10 +269,10 @@ export default function CountdownTimerPage() {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums">
+              <span dir="ltr" className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums">
                 {formatClock(remainingSeconds)}
               </span>
-              {finished && <span className="text-sm text-emerald-600 dark:text-emerald-400 font-bold mt-2">Time&apos;s Up!</span>}
+              {finished && <span className="text-sm text-emerald-600 dark:text-emerald-400 font-bold mt-2">{t('cdTimesUp')}</span>}
             </div>
           </div>
         </div>
@@ -275,37 +287,37 @@ export default function CountdownTimerPage() {
                 running ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'
               }`}
             >
-              {running ? '⏸ Pause' : '▶ Start Timer'}
+              {running ? t('cdPause') : t('cdStartTimer')}
             </button>
             <button
               type="button"
               onClick={handleAddMinute}
               className="min-h-[46px] px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-blue-50 dark:hover:bg-blue-500/15 border border-[#E2E8F0] dark:border-zinc-800 hover:border-blue-300 text-blue-600 dark:text-blue-400 text-sm font-semibold active:scale-95 transition-all"
-              title="Add 1 minute live"
+              title={t('cdAddMinTitle')}
             >
-              +1 Min
+              {t('cdAddMin')}
             </button>
             <button
               type="button"
               onClick={() => applyDuration(initialSeconds)}
               className="min-h-[46px] px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 text-sm sm:text-base font-semibold active:scale-95 transition-all"
             >
-              Reset
+              {t('cdReset')}
             </button>
           </div>
 
           <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-500 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">Space</kbd>
-              Start/Pause
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">{t('spaceKey')}</kbd>
+              {t('cdStartPauseHint')}
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">R</kbd>
-              Reset
+              {t('cdReset')}
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">F</kbd>
-              Fullscreen
+              {t('cdFullscreenHint')}
             </span>
           </div>
         </div>
@@ -324,7 +336,7 @@ export default function CountdownTimerPage() {
             className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-[#E2E8F0] dark:border-zinc-800 text-sm"
           >
             <label className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-medium">
-              <span>Hr:</span>
+              <span>{t('cdHrLabel')}</span>
               <input
                 type="number"
                 min="0"
@@ -335,7 +347,7 @@ export default function CountdownTimerPage() {
               />
             </label>
             <label className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-medium">
-              <span>Min:</span>
+              <span>{t('cdMinLabel')}</span>
               <input
                 type="number"
                 min="0"
@@ -346,7 +358,7 @@ export default function CountdownTimerPage() {
               />
             </label>
             <label className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-medium">
-              <span>Sec:</span>
+              <span>{t('cdSecLabel')}</span>
               <input
                 type="number"
                 min="0"
@@ -360,11 +372,13 @@ export default function CountdownTimerPage() {
               type="submit"
               className="h-10 px-4 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 font-semibold text-xs sm:text-sm"
             >
-              Set Custom Time
+              {t('cdSetCustom')}
             </button>
           </form>
         )}
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <CountdownContent /> : <LocalizedCountdownContent lang={lang} />}
+    </>
   )
 }

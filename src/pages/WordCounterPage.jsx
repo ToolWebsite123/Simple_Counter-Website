@@ -1,16 +1,20 @@
 import { useState, useMemo, useEffect } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import WordContent from '../components/WordContent'
+import LocalizedWordContent from '../components/LocalizedWordContent'
+import { hasContent } from '../data/contentStore'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound } from '../utils/sound'
 import { copyToClipboard } from '../utils/helpers'
 
 const STORAGE_KEY = 'word_counter_draft_v1'
 
 const LIMIT_PRESETS = [
-  { id: 'none', label: 'No Limit', max: 0, unit: 'chars' },
-  { id: 'meta', label: 'Meta Desc (160)', max: 160, unit: 'chars' },
-  { id: 'x', label: 'X / Tweet (280)', max: 280, unit: 'chars' },
-  { id: 'essay', label: 'Essay (500 words)', max: 500, unit: 'words' },
+  { id: 'none', labelKey: 'wordLimitNone', max: 0, unit: 'chars' },
+  { id: 'meta', labelKey: 'wordLimitMeta', max: 160, unit: 'chars' },
+  { id: 'x', labelKey: 'wordLimitX', max: 280, unit: 'chars' },
+  { id: 'essay', labelKey: 'wordLimitEssay', max: 500, unit: 'words' },
 ]
 
 const STOP_WORDS = new Set([
@@ -20,17 +24,19 @@ const STOP_WORDS = new Set([
   'them', 'their', 'what', 'when', 'where', 'which', 'who', 'how', 'more',
 ])
 
-function formatDuration(minutesFloat) {
-  if (minutesFloat <= 0) return '0s'
+function formatDuration(minutesFloat, secUnit, minUnit) {
+  if (minutesFloat <= 0) return `0${secUnit}`
   const totalSeconds = Math.round(minutesFloat * 60)
-  if (totalSeconds < 60) return `${totalSeconds}s`
+  if (totalSeconds < 60) return `${totalSeconds}${secUnit}`
   const mins = Math.floor(totalSeconds / 60)
   const secs = totalSeconds % 60
-  return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`
+  return secs > 0 ? `${mins}${minUnit} ${secs}${secUnit}` : `${mins}${minUnit}`
 }
 
-export default function WordCounterPage() {
-  const route = ROUTE_BY_ID['word-counter']
+function WordCounterInner() {
+  const { lang, t } = useI18n()
+  const secUnit = t('wordSecUnit')
+  const minUnit = t('wordMinUnit')
   const [text, setText] = useState('')
   const [limitId, setLimitId] = useState('none')
   const [copied, setCopied] = useState(false)
@@ -64,12 +70,17 @@ export default function WordCounterPage() {
     const words = wordsList.length
     const chars = text.length
     const charsNoSpaces = text.replace(/\s/g, '').length
+    const isJa = lang === 'ja'
+    const sentenceRegex = isJa ? /[.!?؟۔。！？]+/ : /[.!?؟۔]+/
     const sentences = trimmed
-      ? trimmed.split(/[.!?؟۔]+/).map((s) => s.trim()).filter(Boolean).length
+      ? trimmed.split(sentenceRegex).map((s) => s.trim()).filter(Boolean).length
       : 0
     const paragraphs = trimmed
       ? trimmed.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).length
       : 0
+    const hasJapanese = isJa && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(trimmed)
+    const readingMinutes = hasJapanese ? charsNoSpaces / 500 : words / 225
+    const speakingMinutes = hasJapanese ? charsNoSpaces / 300 : words / 135
 
     // Top keyword frequency (words >= 3 chars excluding stop words)
     const freq = {}
@@ -93,11 +104,11 @@ export default function WordCounterPage() {
       charsNoSpaces,
       sentences,
       paragraphs,
-      readingTime: formatDuration(words / 225),
-      speakingTime: formatDuration(words / 135),
+      readingTime: formatDuration(readingMinutes, secUnit, minUnit),
+      speakingTime: formatDuration(speakingMinutes, secUnit, minUnit),
       topKeywords,
     }
-  }, [text])
+  }, [text, lang, secUnit, minUnit])
 
   const activeLimit = LIMIT_PRESETS.find((l) => l.id === limitId) || LIMIT_PRESETS[0]
   const currentForLimit = activeLimit.unit === 'words' ? stats.words : stats.chars
@@ -132,22 +143,21 @@ export default function WordCounterPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `text-${stats.words}-words.txt`
+    a.download = t('wordExportFile').replace('{n}', stats.words)
     a.click()
     URL.revokeObjectURL(url)
   }
 
   return (
-    <ToolPageLayout route={route}>
-      <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-4 sm:p-6 space-y-5">
-        {/* Live Primary Metrics Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[
-            { label: 'Words', value: stats.words.toLocaleString(), accent: 'text-blue-600 dark:text-blue-400' },
-            { label: 'Characters', value: stats.chars.toLocaleString(), accent: 'text-slate-900 dark:text-zinc-50' },
-            { label: 'No Spaces', value: stats.charsNoSpaces.toLocaleString(), accent: 'text-slate-900 dark:text-zinc-50' },
-            { label: 'Sentences', value: stats.sentences.toLocaleString(), accent: 'text-emerald-600 dark:text-emerald-400' },
-          ].map((item) => (
+    <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-4 sm:p-6 space-y-5">
+      {/* Live Primary Metrics Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { label: t('wordWords'), value: stats.words.toLocaleString(), accent: 'text-blue-600 dark:text-blue-400' },
+          { label: t('wordChars'), value: stats.chars.toLocaleString(), accent: 'text-slate-900 dark:text-zinc-50' },
+          { label: t('wordNoSpaces'), value: stats.charsNoSpaces.toLocaleString(), accent: 'text-slate-900 dark:text-zinc-50' },
+          { label: t('wordSentences'), value: stats.sentences.toLocaleString(), accent: 'text-emerald-600 dark:text-emerald-400' },
+        ].map((item) => (
             <div
               key={item.label}
               className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 px-4 py-3 text-center"
@@ -176,7 +186,7 @@ export default function WordCounterPage() {
                     : 'bg-white dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800'
                 }`}
               >
-                {preset.label}
+                {t(preset.labelKey)}
               </button>
             ))}
           </div>
@@ -187,7 +197,7 @@ export default function WordCounterPage() {
               onClick={() => transformText('upper')}
               disabled={!text}
               className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 disabled:opacity-40 active:scale-95 transition-all"
-              title="Convert to UPPERCASE"
+              title={t('wordUpperTitle')}
             >
               AA
             </button>
@@ -196,7 +206,7 @@ export default function WordCounterPage() {
               onClick={() => transformText('lower')}
               disabled={!text}
               className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 disabled:opacity-40 active:scale-95 transition-all"
-              title="Convert to lowercase"
+              title={t('wordLowerTitle')}
             >
               aa
             </button>
@@ -205,7 +215,7 @@ export default function WordCounterPage() {
               onClick={() => transformText('title')}
               disabled={!text}
               className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 disabled:opacity-40 active:scale-95 transition-all"
-              title="Convert to Title Case"
+              title={t('wordTitleCaseTitle')}
             >
               Aa
             </button>
@@ -215,14 +225,14 @@ export default function WordCounterPage() {
               disabled={!text}
               className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 disabled:opacity-40 active:scale-95 transition-all"
             >
-              Trim Spaces
+              {t('wordTrimSpaces')}
             </button>
             <button
               type="button"
               onClick={() => setSoundOn((s) => !s)}
               className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300"
-              aria-label="Toggle Sound"
-              title="Toggle Sound"
+              aria-label={t('wordToggleSound')}
+              title={t('wordToggleSound')}
             >
               {soundOn ? '🔊' : '🔇'}
             </button>
@@ -232,7 +242,7 @@ export default function WordCounterPage() {
         {/* Undo Clear Banner */}
         {clearedBackup && !text && (
           <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
-            <span>Text cleared.</span>
+            <span>{t('wordTextCleared')}</span>
             <button
               type="button"
               onClick={() => {
@@ -241,7 +251,7 @@ export default function WordCounterPage() {
               }}
               className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold"
             >
-              ↶ Undo Clear
+              ↶ {t('wordUndoClear')}
             </button>
           </div>
         )}
@@ -250,9 +260,9 @@ export default function WordCounterPage() {
         {activeLimit.max > 0 && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-medium tabular-nums">
-              <span className="text-slate-500 dark:text-zinc-400">{activeLimit.label}</span>
+              <span className="text-slate-500 dark:text-zinc-400">{t(activeLimit.labelKey)}</span>
               <span className={overLimit ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-700 dark:text-zinc-300'}>
-                {currentForLimit.toLocaleString()} / {activeLimit.max.toLocaleString()} ({overLimit ? `+${currentForLimit - activeLimit.max} over` : `${activeLimit.max - currentForLimit} left`})
+                {currentForLimit.toLocaleString()} / {activeLimit.max.toLocaleString()} ({overLimit ? t('wordOverLimit').replace('{n}', currentForLimit - activeLimit.max) : t('wordLeftLimit').replace('{n}', activeLimit.max - currentForLimit)})
               </span>
             </div>
             <div className="h-2 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
@@ -271,16 +281,16 @@ export default function WordCounterPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={9}
-          placeholder="Start typing or paste your text here to count words, characters, sentences, reading time, and top keywords..."
+          placeholder={t('wordPlaceholder')}
           className="w-full rounded-xl bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 p-4 text-sm sm:text-base text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 resize-y leading-relaxed"
         />
 
         {/* Bottom Stats, Actions & Top Keywords */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
-            <span>Paragraphs: <strong className="text-slate-800 dark:text-zinc-200">{stats.paragraphs}</strong></span>
-            <span>Reading: <strong className="text-slate-800 dark:text-zinc-200">{stats.readingTime}</strong></span>
-            <span>Speaking: <strong className="text-slate-800 dark:text-zinc-200">{stats.speakingTime}</strong></span>
+            <span>{t('wordParagraphs')}: <strong className="text-slate-800 dark:text-zinc-200">{stats.paragraphs}</strong></span>
+            <span>{t('wordReading')}: <strong className="text-slate-800 dark:text-zinc-200">{stats.readingTime}</strong></span>
+            <span>{t('wordSpeaking')}: <strong className="text-slate-800 dark:text-zinc-200">{stats.speakingTime}</strong></span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -290,7 +300,7 @@ export default function WordCounterPage() {
               disabled={!text}
               className="h-9 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-semibold active:scale-95 transition-all"
             >
-              {copied ? '✓ Copied' : 'Copy Text'}
+              {copied ? t('wordCopied') : t('wordCopyText')}
             </button>
             <button
               type="button"
@@ -298,7 +308,7 @@ export default function WordCounterPage() {
               disabled={!text}
               className="h-9 px-3.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold disabled:opacity-40 active:scale-95 transition-all"
             >
-              ↓ Export .TXT
+              {t('wordExportTxt')}
             </button>
             <button
               type="button"
@@ -310,7 +320,7 @@ export default function WordCounterPage() {
               disabled={!text}
               className="h-9 px-3.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 dark:hover:border-rose-500/30 text-slate-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold disabled:opacity-40 active:scale-95 transition-all"
             >
-              Clear
+              {t('wordClear')}
             </button>
           </div>
         </div>
@@ -319,7 +329,7 @@ export default function WordCounterPage() {
         {stats.topKeywords.length > 0 && (
           <div className="pt-4 border-t border-[#E2E8F0] dark:border-zinc-800">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-2">
-              Top Keywords
+              {t('wordTopKeywords')}
             </div>
             <div className="flex flex-wrap gap-2">
               {stats.topKeywords.map((kw) => (
@@ -336,7 +346,18 @@ export default function WordCounterPage() {
             </div>
           </div>
         )}
-      </div>
+    </div>
+  )
+}
+
+export default function WordCounterPage({ routeId = 'word-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['word-counter']
+  const isEnglish = route.id === 'word-counter'
+  const hasLocalized = hasContent('wordContent', route.lang)
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <WordCounterInner />
+      {isEnglish ? <WordContent /> : hasLocalized ? <LocalizedWordContent lang={route.lang} /> : null}
     </ToolPageLayout>
   )
 }

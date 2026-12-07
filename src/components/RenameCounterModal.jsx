@@ -1,18 +1,20 @@
 import { useState, useEffect } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { localizeCounterName } from '../i18n/translations'
 
 function RenameCounterModal({ counter, onClose, onRename }) {
-  const { t } = useI18n()
-  const [counterName, setCounterName] = useState(counter?.name || '')
+  const { lang, t } = useI18n()
+  const displayName = counter ? localizeCounterName(counter.name, lang) : ''
+  const [counterName, setCounterName] = useState(displayName)
 
   useEffect(() => {
-    if (counter) setCounterName(counter.name)
-  }, [counter])
+    if (counter) setCounterName(localizeCounterName(counter.name, lang))
+  }, [counter, lang])
 
   const handleRename = (e) => {
     e?.preventDefault()
     if (!counterName.trim()) return
-    if (counterName.trim() !== counter.name) {
+    if (counterName.trim() !== displayName) {
       onRename(counterName.trim())
     }
     onClose()
@@ -34,14 +36,14 @@ function RenameCounterModal({ counter, onClose, onRename }) {
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+      className="animate-backdrop-in fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       <form
         onSubmit={handleRename}
-        className="bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-6 max-w-md w-full shadow-2xl space-y-4"
+        className="animate-modal-in bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-6 max-w-md w-full shadow-2xl space-y-4"
       >
         <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">{t('renameCounter')}</h2>
         <input

@@ -1,15 +1,26 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Link } from 'react-router-dom'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import ClickContent from '../components/ClickContent'
+import LocalizedClickContent from '../components/LocalizedClickContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, triggerVibration } from '../utils/sound'
 import { trackEvent } from '../utils/analytics'
 
 const STORAGE_KEY = 'click_counter_state_v1'
 const SPARKLINE_POINTS = 28
 
-export default function ClickCounterPage() {
-  const route = ROUTE_BY_ID['click-counter']
+export default function ClickCounterPage({ routeId = 'click-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['click-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <ClickCounterInner />
+    </ToolPageLayout>
+  )
+}
+
+function ClickCounterInner() {
+  const { lang, t } = useI18n()
   const [clicks, setClicks] = useState(0)
   const [peakCps, setPeakCps] = useState(0)
   const [liveCps, setLiveCps] = useState(0)
@@ -17,6 +28,7 @@ export default function ClickCounterPage() {
   const [cpsSeries, setCpsSeries] = useState(() => Array(SPARKLINE_POINTS).fill(0))
   const [soundOn, setSoundOn] = useState(true)
   const [ripples, setRipples] = useState([])
+  const [countAnim, setCountAnim] = useState({ dir: '', key: 0 })
   const [sessionHistory, setSessionHistory] = useState([])
   const [hydrated, setHydrated] = useState(false)
 
@@ -87,6 +99,7 @@ export default function ClickCounterPage() {
       const nextAvg = Number((nextClicks / elapsedSec).toFixed(1))
 
       setClicks(nextClicks)
+      setCountAnim((prev) => ({ dir: 'up', key: prev.key + 1 }))
       setAvgCps(nextAvg)
       setLiveCps(currentCps)
       setPeakCps((prev) => Math.max(prev, currentCps))
@@ -100,7 +113,7 @@ export default function ClickCounterPage() {
         setRipples((prev) => [...prev.slice(-6), { id, x: clientX - rect.left, y: clientY - rect.top }])
         setTimeout(() => {
           setRipples((prev) => prev.filter((r) => r.id !== id))
-        }, 450)
+        }, 560)
       }
     },
     [soundOn]
@@ -137,11 +150,11 @@ export default function ClickCounterPage() {
               peakCps,
               avgCps,
               timestamp: new Date().toISOString(),
-              status: 'Current Session',
+              status: t('clickCurrentSession'),
             },
           ]
         : []),
-      ...sessionHistory.map((s) => ({ ...s, status: 'Saved Session' })),
+      ...sessionHistory.map((s) => ({ ...s, status: t('clickSavedSession') })),
     ]
     const lines = [
       'Session,Total Clicks,Peak CPS,Avg CPS,Timestamp',
@@ -187,26 +200,26 @@ export default function ClickCounterPage() {
   const areaPath = `${linePath} L ${sparkW},${sparkH} L 0,${sparkH} Z`
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-6 space-y-5">
         {/* Live Metrics + Real-Time CPS Sparkline */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5 text-center">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Live CPS</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">{t('clickLiveCps')}</div>
             <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5">{liveCps}</div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5 text-center">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Peak CPS</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">{t('clickPeakCps')}</div>
             <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">{peakCps}</div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5 text-center">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Avg CPS</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">{t('clickAvgCps')}</div>
             <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums mt-0.5">{avgCps}</div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3 flex flex-col justify-between">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 flex justify-between">
-              <span>Speed Graph</span>
-              <span className="tabular-nums">max {sparkMax}</span>
+              <span>{t('clickSpeedGraph')}</span>
+              <span className="tabular-nums">{t('clickMax').replace('{n}', sparkMax)}</span>
             </div>
             <svg viewBox={`0 0 ${sparkW} ${sparkH}`} className="w-full h-10 overflow-visible" preserveAspectRatio="none">
               <defs>
@@ -225,20 +238,38 @@ export default function ClickCounterPage() {
         <button
           type="button"
           onClick={(e) => registerClick(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect())}
-          className="relative w-full min-h-[240px] sm:min-h-[280px] rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border-2 border-dashed border-blue-200 dark:border-zinc-700 hover:border-blue-400 dark:hover:border-blue-500/60 active:scale-[0.995] transition-all flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none touch-manipulation"
+          className="relative w-full min-h-[240px] sm:min-h-[280px] rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border-2 border-dashed border-blue-200 dark:border-zinc-700 hover:border-blue-400 dark:hover:border-blue-500/60 active:scale-[0.992] transition-all duration-150 flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none touch-manipulation"
         >
           {ripples.map((r) => (
-            <span
-              key={r.id}
-              style={{ left: r.x, top: r.y }}
-              className="pointer-events-none absolute w-24 h-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/20 animate-ping"
-            />
+            <span key={r.id} className="pointer-events-none" aria-hidden="true">
+              <span
+                style={{ left: r.x, top: r.y }}
+                className="absolute w-24 h-24 rounded-full bg-blue-500/20 animate-tap-ripple"
+              />
+              <span
+                style={{ left: r.x, top: r.y }}
+                className="absolute text-sm font-extrabold text-blue-600 dark:text-blue-400 tabular-nums animate-float-delta-up"
+              >
+                +1
+              </span>
+            </span>
           ))}
           <span className="text-7xl sm:text-8xl md:text-[6.75rem] font-extrabold text-blue-600 dark:text-blue-400 tabular-nums tracking-tight leading-none relative z-10">
-            {clicks.toLocaleString()}
+            <span
+              key={countAnim.key}
+              className={`inline-block ${
+                countAnim.dir === 'up'
+                  ? 'animate-digit-up'
+                  : countAnim.dir === 'down'
+                  ? 'animate-digit-down'
+                  : ''
+              }`}
+            >
+              {clicks.toLocaleString()}
+            </span>
           </span>
           <span className="mt-3 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 relative z-10">
-            Click anywhere here or press Spacebar
+            {t('clickHint')}
           </span>
         </button>
 
@@ -247,7 +278,13 @@ export default function ClickCounterPage() {
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
-              onClick={() => setClicks((c) => Math.max(0, c - 1))}
+              onClick={() => {
+                setClicks((c) => {
+                  const next = Math.max(0, c - 1)
+                  if (next !== c) setCountAnim((prev) => ({ dir: 'down', key: prev.key + 1 }))
+                  return next
+                })
+              }}
               className="h-10 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-sm font-semibold text-slate-800 dark:text-zinc-200 active:scale-95 transition-all"
             >
               − 1
@@ -257,14 +294,14 @@ export default function ClickCounterPage() {
               onClick={handleReset}
               className="h-10 px-4 rounded-xl bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 text-sm text-rose-600 dark:text-rose-400 font-semibold active:scale-95 transition-all"
             >
-              Reset &amp; Save (R)
+              {t('clickResetSave')}
             </button>
             <button
               type="button"
               onClick={() => setSoundOn((s) => !s)}
               className="h-10 px-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-sm font-medium text-slate-700 dark:text-zinc-200"
             >
-              {soundOn ? '🔊 Click Sound' : '🔇 Muted'}
+              {soundOn ? t('clickSoundOn') : t('clickMuted')}
             </button>
             <button
               type="button"
@@ -272,16 +309,9 @@ export default function ClickCounterPage() {
               disabled={clicks === 0 && sessionHistory.length === 0}
               className="h-10 px-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-sm font-semibold text-slate-700 dark:text-zinc-200 disabled:opacity-40"
             >
-              ↓ Export CSV
+              {t('clickExportCsv')}
             </button>
           </div>
-
-          <Link
-            to="/cps-test"
-            className="h-10 inline-flex items-center px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm active:scale-95 transition-all"
-          >
-            Try Timed CPS Test →
-          </Link>
         </div>
 
         {/* Saved Session History */}
@@ -289,14 +319,14 @@ export default function ClickCounterPage() {
           <div className="pt-4 border-t border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                Saved Click Sessions ({sessionHistory.length})
+                {t('clickSavedSessions').replace('{n}', sessionHistory.length)}
               </span>
               <button
                 type="button"
                 onClick={() => setSessionHistory([])}
                 className="text-xs font-medium text-slate-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400"
               >
-                Clear History
+                {t('clickClearHistory')}
               </button>
             </div>
             <div className="max-h-44 overflow-y-auto space-y-1.5">
@@ -306,10 +336,12 @@ export default function ClickCounterPage() {
                   className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 text-xs tabular-nums"
                 >
                   <span className="font-bold text-slate-900 dark:text-zinc-100">
-                    {s.clicks.toLocaleString()} clicks
+                    {t('clickClicksUnit').replace('{n}', s.clicks.toLocaleString())}
                   </span>
                   <span className="text-slate-500 dark:text-zinc-400">
-                    Peak: <strong className="text-emerald-600 dark:text-emerald-400">{s.peakCps} CPS</strong> · Avg: {s.avgCps} CPS
+                    {t('clickPeakLabel')}{' '}
+                    <strong className="text-emerald-600 dark:text-emerald-400">{s.peakCps} CPS</strong> ·{' '}
+                    {t('clickAvgLabel')} {s.avgCps} CPS
                   </span>
                   <span className="text-slate-400 dark:text-zinc-500">
                     {new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -320,6 +352,8 @@ export default function ClickCounterPage() {
           </div>
         )}
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <ClickContent /> : <LocalizedClickContent lang={lang} />}
+    </>
   )
 }

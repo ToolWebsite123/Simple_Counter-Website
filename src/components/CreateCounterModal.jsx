@@ -1,18 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { getCreateTemplates } from '../i18n/translations'
 
 const COLOR_CHOICES = ['#2563eb', '#059669', '#4f46e5', '#db2777', '#d97706', '#dc2626', '#7c3aed', '#0891b2']
 
-const QUICK_TEMPLATES = [
-  { label: 'Water · Goal 8', name: 'Water Glasses', step: 1, maxValue: 8, limitsEnabled: true, color: '#0891b2' },
-  { label: 'Tasbih · 33', name: 'Tasbih Zikr', step: 1, maxValue: 33, limitsEnabled: true, color: '#059669' },
-  { label: 'Workout · 30', name: 'Workout Reps', step: 1, maxValue: 30, limitsEnabled: true, color: '#dc2626' },
-  { label: 'Inventory · +5', name: 'Stock Boxes', step: 5, maxValue: 100, limitsEnabled: false, color: '#2563eb' },
-  { label: 'Reading · 20', name: 'Pages Read', step: 1, maxValue: 20, limitsEnabled: true, color: '#7c3aed' },
-]
-
 function CreateCounterModal({ onClose, onCreate }) {
-  const { t } = useI18n()
+  const { lang, t } = useI18n()
+  const quickTemplates = getCreateTemplates(lang)
   const [counterName, setCounterName] = useState('')
   const [step, setStep] = useState(1)
   const [targetGoal, setTargetGoal] = useState('')
@@ -57,14 +51,14 @@ function CreateCounterModal({ onClose, onCreate }) {
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+      className="animate-backdrop-in fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       <form
         onSubmit={handleCreate}
-        className="bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-6 max-w-md w-full shadow-2xl space-y-4"
+        className="animate-modal-in bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-6 max-w-md w-full shadow-2xl space-y-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">{t('createNewCounter')}</h2>
@@ -72,7 +66,7 @@ function CreateCounterModal({ onClose, onCreate }) {
             type="button"
             onClick={onClose}
             className="w-9 h-9 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center"
-            aria-label="Close"
+            aria-label={t('close')}
           >
             ✕
           </button>
@@ -84,7 +78,7 @@ function CreateCounterModal({ onClose, onCreate }) {
             {t('quickTemplates')}
           </label>
           <div className="flex flex-wrap gap-1.5">
-            {QUICK_TEMPLATES.map((tpl) => (
+            {quickTemplates.map((tpl) => (
               <button
                 key={tpl.label}
                 type="button"
@@ -103,7 +97,7 @@ function CreateCounterModal({ onClose, onCreate }) {
             type="text"
             value={counterName}
             onChange={(e) => setCounterName(e.target.value)}
-            placeholder="e.g., Daily Steps, Inventory, Score"
+            placeholder={t('counterNamePlaceholder')}
             className="w-full px-3.5 py-2.5 bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 rounded-xl text-slate-900 dark:text-zinc-100 text-sm focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500"
             autoFocus
             required
@@ -128,7 +122,7 @@ function CreateCounterModal({ onClose, onCreate }) {
               min="1"
               value={targetGoal}
               onChange={(e) => setTargetGoal(e.target.value)}
-              placeholder="e.g., 100"
+              placeholder={t('targetGoalPlaceholder')}
               className="w-full px-3 py-2 bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 rounded-xl text-slate-900 dark:text-zinc-100 text-sm focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
             />
           </div>
@@ -148,7 +142,7 @@ function CreateCounterModal({ onClose, onCreate }) {
                     ? 'border-slate-900 dark:border-white scale-110 ring-2 ring-slate-200 dark:ring-zinc-700'
                     : 'border-white dark:border-zinc-900 opacity-85 hover:opacity-100 shadow-sm'
                 }`}
-                aria-label={`Color ${color}`}
+                aria-label={`${t('colorLabel')} ${color}`}
               />
             ))}
           </div>

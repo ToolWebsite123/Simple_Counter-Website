@@ -4,6 +4,7 @@ import { SOUND_PACKS, playClickSound, playTargetChime, triggerVibration } from '
 import { fireConfetti } from '../utils/confetti'
 import { trackEvent } from '../utils/analytics'
 import { useI18n } from '../i18n/I18nContext'
+import { getThemeName, getSoundPackLabel, getFontSizeLabel, getVoiceWords } from '../i18n/translations'
 import { useTheme } from '../context/ThemeContext'
 import { useWakeLock } from '../hooks/useWakeLock'
 import { useVoiceCounter } from '../hooks/useVoiceCounter'
@@ -31,8 +32,9 @@ function Counter({
   tapPadMode = false,
   extraHeaderSlot = null,
 }) {
-  const { lang, t } = useI18n()
+  const { lang, t, formatNumber } = useI18n()
   const { isDark, toggleDark, setDark } = useTheme()
+  const voiceWords = getVoiceWords(lang)
 
   const [showSettings, setShowSettings] = useState(false)
   const [showResetConfirm, setShowResetConfirm] = useState(false)
@@ -40,7 +42,9 @@ function Counter({
   const [showEmbed, setShowEmbed] = useState(false)
   const [isEditingName, setIsEditingName] = useState(false)
   const [nameDraft, setNameDraft] = useState(counter.name)
-  const [valueAnimation, setValueAnimation] = useState('')
+  const [countAnim, setCountAnim] = useState({ dir: '', key: 0 })
+  const [floatDeltas, setFloatDeltas] = useState([])
+  const [stageRipples, setStageRipples] = useState([])
   const [targetFlash, setTargetFlash] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
@@ -116,12 +120,31 @@ function Counter({
   useEffect(() => {
     if (prevValueRef.current !== counter.value) {
       const diff = counter.value - prevValueRef.current
-      setValueAnimation(diff >= 0 ? 'animate-pulse-scale-up' : 'animate-pulse-scale-down')
+      const isReset = counter.value === startValue && Math.abs(diff) > step
+      const dir = isReset ? 'reset' : diff >= 0 ? 'up' : 'down'
+      setCountAnim((prev) => ({ dir, key: prev.key + 1 }))
       prevValueRef.current = counter.value
-      const timer = setTimeout(() => setValueAnimation(''), 220)
-      return () => clearTimeout(timer)
     }
-  }, [counter.value])
+  }, [counter.value, startValue, step])
+
+  const spawnDelta = useCallback((deltaVal, dir) => {
+    const id = `${Date.now()}-${Math.random()}`
+    const xPct = 46 + Math.random() * 8
+    const label = dir === 'up' ? `+${deltaVal}` : `−${deltaVal}`
+    setFloatDeltas((prev) => [...prev.slice(-5), { id, label, dir, xPct }])
+    setTimeout(() => {
+      setFloatDeltas((prev) => prev.filter((item) => item.id !== id))
+    }, 580)
+  }, [])
+
+  const spawnStageRipple = useCallback((clientX, clientY, rect) => {
+    if (!rect || typeof clientX !== 'number') return
+    const id = `${Date.now()}-${Math.random()}`
+    setStageRipples((prev) => [...prev.slice(-4), { id, x: clientX - rect.left, y: clientY - rect.top }])
+    setTimeout(() => {
+      setStageRipples((prev) => prev.filter((r) => r.id !== id))
+    }, 540)
+  }, [])
 
   useEffect(() => {
     const onFsChange = () => {
@@ -167,7 +190,8 @@ function Counter({
         window.speechSynthesis.cancel()
         const u = new SpeechSynthesisUtterance(String(text))
         u.rate = 1.15
-        u.lang = lang === 'ur' ? 'ur-PK' : lang === 'ar' ? 'ar-SA' : 'en-US'
+        const ttsLocales = { en: 'en-US', ar: 'ar-SA', es: 'es-MX', pt: 'pt-BR', tr: 'tr-TR', id: 'id-ID', ja: 'ja-JP' }
+    u.lang = ttsLocales[lang] || 'en-US'
         window.speechSynthesis.speak(u)
       } catch {
         // ignore speech synthesis errors
@@ -192,7 +216,9 @@ function Counter({
     if (limitsEnabled && counter.value >= maxValue) return
     const clamped = limitsEnabled && nextVal >= maxValue ? maxValue : nextVal
 
+    const actualDelta = clamped - counter.value
     onValueChange(clamped, 'increment')
+    if (actualDelta > 0) spawnDelta(actualDelta, 'up')
     trackEvent('count', { action: 'increment' })
 
     if (limitsEnabled && clamped === maxValue && counter.value < maxValue) {
@@ -202,7 +228,7 @@ function Counter({
       if (vibrationEnabled) triggerVibration(14)
       speakNumber(clamped)
     }
-  }, [readonly, counter.value, step, limitsEnabled, maxValue, onValueChange, soundEnabled, soundPack, vibrationEnabled, triggerTargetFeedback, speakNumber])
+  }, [readonly, counter.value, step, limitsEnabled, maxValue, onValueChange, spawnDelta, soundEnabled, soundPack, vibrationEnabled, triggerTargetFeedback, speakNumber])
 
   const handleDecrement = useCallback(() => {
     if (readonly) return
@@ -210,12 +236,14 @@ function Counter({
     if (limitsEnabled && counter.value <= minValue) return
     const clamped = limitsEnabled && nextVal <= minValue ? minValue : nextVal
 
+    const actualDelta = counter.value - clamped
     onValueChange(clamped, 'decrement')
+    if (actualDelta > 0) spawnDelta(actualDelta, 'down')
     trackEvent('count', { action: 'decrement' })
     if (soundEnabled) playClickSound('down', soundPack)
     if (vibrationEnabled) triggerVibration(10)
     speakNumber(clamped)
-  }, [readonly, counter.value, step, limitsEnabled, minValue, onValueChange, soundEnabled, soundPack, vibrationEnabled, speakNumber])
+  }, [readonly, counter.value, step, limitsEnabled, minValue, onValueChange, spawnDelta, soundEnabled, soundPack, vibrationEnabled, speakNumber])
 
   const executeReset = useCallback(() => {
     if (readonly) return
@@ -428,7 +456,7 @@ function Counter({
     >
       {/* Shared Banner (both Read-Only and Editable share links) */}
       {(readonly || isShared) && (
-        <div className="mb-4 px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/25 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-blue-900 dark:text-blue-200">
+        <div className="animate-toast-in mb-4 px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/25 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-blue-900 dark:text-blue-200">
           <span>{readonly ? t('readOnlyBanner') : t('sharedEditableBanner')}</span>
           {onCloneReadonly && (
             <button
@@ -453,8 +481,8 @@ function Counter({
             <button
               type="button"
               onClick={onOpenList}
-              className={`h-9 px-3 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${iconBtn}`}
-              aria-label="Open Counter List"
+              className={`h-11 sm:h-9 px-3 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${iconBtn}`}
+              aria-label={t('openCounterListAria')}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M4 6h16M4 12h16M4 18h16" />
@@ -493,12 +521,12 @@ function Counter({
             <button
               type="button"
               onClick={() => !readonly && onRename && setIsEditingName(true)}
-              className={`group h-9 px-2 rounded-lg text-sm sm:text-[15px] font-semibold truncate max-w-[200px] sm:max-w-[240px] inline-flex items-center gap-2 transition-colors ${
+              className={`group h-11 sm:h-9 px-2 rounded-lg text-sm sm:text-[15px] font-semibold truncate max-w-[200px] sm:max-w-[240px] inline-flex items-center gap-2 transition-colors ${
                 lightBg
                   ? 'text-slate-900 hover:bg-slate-100/80'
                   : 'text-zinc-100 hover:bg-zinc-800/70'
               }`}
-              title={readonly ? counter.name : 'Click to rename'}
+              title={readonly ? counter.name : t('clickToRename')}
             >
               <span
                 className="w-2 h-2 rounded-full shrink-0"
@@ -522,15 +550,15 @@ function Counter({
         </div>
 
         {/* Right: Grouped Primary Quick-Toggles | Subtle Divider | Secondary Actions */}
-        <div className="flex items-center justify-between md:justify-end gap-2 overflow-x-auto no-scrollbar sm:overflow-visible">
+        <div className="flex items-center justify-between md:justify-end gap-2 overflow-x-auto no-scrollbar scroll-fade sm:overflow-visible">
           {/* Group 1: Primary Quick-Toggles (Sound, Voice Mic, Dark Mode, Fullscreen) — 36px x 36px */}
           <div className="flex items-center gap-1.5 shrink-0">
             {/* Sound */}
             <button
               type="button"
               onClick={() => updateSetting('soundEnabled', !soundEnabled)}
-              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
-              title={`${t('sound')}: ${soundEnabled ? 'On' : 'Off'}`}
+              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
+              title={`${t('sound')}: ${soundEnabled ? t('onLabel') : t('offLabel')}`}
               aria-label={t('sound')}
               aria-pressed={soundEnabled}
             >
@@ -550,12 +578,12 @@ function Counter({
               <button
                 type="button"
                 onClick={voice.toggle}
-                className={`h-9 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 ${
+                className={`h-11 sm:h-9 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 ${
                   voice.listening
                     ? 'px-2.5 bg-rose-50 dark:bg-rose-500/15 border-rose-300 dark:border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse'
-                    : `w-9 ${iconBtn}`
+                    : `w-11 sm:w-9 ${iconBtn}`
                 }`}
-                title="Voice Counting: say plus, next, minus, or reset"
+                title={t('voiceTooltip')}
                 aria-label={t('voice')}
                 aria-pressed={voice.listening}
               >
@@ -570,17 +598,17 @@ function Counter({
             <button
               type="button"
               onClick={toggleDark}
-              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`group w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
+              title={isDark ? t('switchToLight') : t('switchToDark')}
+              aria-label={isDark ? t('switchToLight') : t('switchToDark')}
               aria-pressed={isDark}
             >
               {isDark ? (
-                <svg className="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-4 h-4 shrink-0 text-amber-400 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                 </svg>
               )}
@@ -590,7 +618,7 @@ function Counter({
             <button
               type="button"
               onClick={toggleFullscreen}
-              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
+              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
               title={`${isFullscreen ? t('exitFullscreen') : t('fullscreen')} (F)`}
               aria-label={t('fullscreen')}
             >
@@ -620,7 +648,7 @@ function Counter({
                   type="button"
                   onClick={onUndo}
                   disabled={!canUndo}
-                  className={`w-9 h-9 flex items-center justify-center transition-colors disabled:opacity-30 border-e ${
+                  className={`w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center transition-colors disabled:opacity-30 border-e ${
                     lightBg
                       ? 'border-[#E2E8F0] text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       : 'border-zinc-800 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
@@ -636,7 +664,7 @@ function Counter({
                   type="button"
                   onClick={onRedo}
                   disabled={!canRedo}
-                  className={`w-9 h-9 flex items-center justify-center transition-colors disabled:opacity-30 ${
+                  className={`w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center transition-colors disabled:opacity-30 ${
                     lightBg
                       ? 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
@@ -655,7 +683,7 @@ function Counter({
               <button
                 type="button"
                 onClick={onShowHistory}
-                className={`h-9 px-2.5 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all ${iconBtn}`}
+                className={`min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-2.5 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all ${iconBtn}`}
                 title={t('history')}
                 aria-label={t('history')}
               >
@@ -671,7 +699,7 @@ function Counter({
                 <button
                   type="button"
                   onClick={() => setShowShare(true)}
-                  className={`h-9 px-2.5 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all ${iconBtn}`}
+                  className={`min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-2.5 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all ${iconBtn}`}
                   title={t('share')}
                   aria-label={t('share')}
                 >
@@ -684,7 +712,7 @@ function Counter({
                 <button
                   type="button"
                   onClick={() => setShowEmbed(true)}
-                  className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
+                  className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
                   title={t('embed')}
                   aria-label={t('embed')}
                 >
@@ -699,11 +727,11 @@ function Counter({
               <button
                 type="button"
                 onClick={() => setShowSettings(true)}
-                className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
+                className={`group w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition-all ${iconBtn}`}
                 title={t('settings')}
                 aria-label={t('settings')}
               >
-                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -715,28 +743,31 @@ function Counter({
 
       {/* Voice Listening Live Pill / Error Notice */}
       {voice.listening && (
-        <div className="mt-3 text-center text-xs text-rose-600 dark:text-rose-400 font-medium">
-          🎙 Say <strong>&ldquo;plus&rdquo;</strong> / <strong>&ldquo;next&rdquo;</strong>,{' '}
-          <strong>&ldquo;minus&rdquo;</strong>, or <strong>&ldquo;reset&rdquo;</strong>
-          {voice.lastHeard ? ` · Last heard: "${voice.lastHeard}"` : ''}
+        <div className="animate-toast-in mt-3 text-center text-xs text-rose-600 dark:text-rose-400 font-medium">
+          🎙 {t('voiceSayPrefix')} <strong>&ldquo;{voiceWords.add1}&rdquo;</strong> / <strong>&ldquo;{voiceWords.add2}&rdquo;</strong>,{' '}
+          <strong>&ldquo;{voiceWords.sub}&rdquo;</strong>, {t('voiceSayOr')} <strong>&ldquo;{voiceWords.reset}&rdquo;</strong>
+          {voice.lastHeard ? ` · ${t('voiceLastHeard')} "${voice.lastHeard}"` : ''}
         </div>
       )}
       {!voice.listening && voice.error && (
-        <div className="mt-3 text-center text-xs text-amber-700 dark:text-amber-300 font-medium">
+        <div className="animate-toast-in mt-3 text-center text-xs text-amber-700 dark:text-amber-300 font-medium">
           ⚠ {voice.error}
         </div>
       )}
 
       {/* Core Counter Display Stage */}
       <div
-        onClick={() => {
-          if (isFullscreen || tapPadMode) handleIncrement()
+        onClick={(e) => {
+          if (isFullscreen || tapPadMode) {
+            spawnStageRipple(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect())
+            handleIncrement()
+          }
         }}
-        className={`relative mt-4 rounded-xl select-none transition-all flex flex-col items-center justify-center text-center ${
+        className={`relative mt-4 rounded-xl select-none transition-all duration-200 flex flex-col items-center justify-center text-center ${
           isFullscreen
             ? `flex-1 my-4 cursor-pointer px-4 sm:px-8 border ${lightBg ? 'bg-slate-50/70 border-[#E2E8F0]' : 'bg-zinc-900/40 border-zinc-800'}`
             : tapPadMode
-            ? `py-5 sm:py-6 px-4 sm:px-8 border-2 border-dashed cursor-pointer active:scale-[0.995] ${
+            ? `py-5 sm:py-6 px-4 sm:px-8 border-2 border-dashed cursor-pointer active:scale-[0.994] ${
                 lightBg
                   ? 'bg-[#F8FAFC] border-blue-200 hover:border-blue-400'
                   : 'bg-zinc-900/40 border-zinc-700 hover:border-blue-500/60'
@@ -748,6 +779,18 @@ function Counter({
               }`
         }`}
       >
+        {/* Expanding Tap Ripples (clipped inside stage without clipping popovers) */}
+        {stageRipples.length > 0 && (
+          <div className="pointer-events-none absolute inset-0 rounded-xl overflow-hidden" aria-hidden="true">
+            {stageRipples.map((r) => (
+              <span
+                key={r.id}
+                style={{ left: r.x, top: r.y, backgroundColor: `${accentColor}26` }}
+                className="absolute w-24 h-24 rounded-full animate-tap-ripple"
+              />
+            ))}
+          </div>
+        )}
         {/* Top Metadata & Interactive Target Preset Pill */}
         {!isFullscreen && (
           <div className="relative z-20 flex flex-wrap items-center justify-center gap-2 mb-3">
@@ -771,7 +814,7 @@ function Counter({
                     setShowTargetMenu((prev) => !prev)
                     setShowCustomStep(false)
                   }}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border tabular-nums transition-all active:scale-95 ${
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-1 rounded-full text-[11px] font-semibold border tabular-nums transition-all active:scale-95 ${
                     atMax
                       ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                       : limitsEnabled
@@ -784,12 +827,12 @@ function Counter({
                   }`}
                   aria-haspopup="dialog"
                   aria-expanded={showTargetMenu}
-                  title="Click to change Target preset"
+                  title={t('clickTargetPreset')}
                 >
                   <svg className="w-3 h-3 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span>{limitsEnabled ? `${t('target')}: ${maxValue.toLocaleString()}` : `${t('target')}: Off`}</span>
+                  <span>{limitsEnabled ? `${t('target')}: ${formatNumber(maxValue)}` : `${t('target')}: ${t('offLabel')}`}</span>
                   <svg
                     className={`w-3 h-3 opacity-60 transition-transform duration-150 ${showTargetMenu ? 'rotate-180' : ''}`}
                     fill="none"
@@ -805,7 +848,7 @@ function Counter({
                 {showTargetMenu && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className={`absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl border p-3 z-30 text-start shadow-xl ${
+                    className={`animate-popover-center-in absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl border p-3 z-30 text-start shadow-xl ${
                       lightBg
                         ? 'bg-white border-[#E2E8F0] shadow-slate-900/10'
                         : 'bg-[#18181B] border-zinc-800 shadow-black/50'
@@ -858,7 +901,7 @@ function Counter({
                         min={minValue + 1}
                         value={customTargetInput}
                         onChange={(e) => setCustomTargetInput(e.target.value)}
-                        placeholder="Custom target..."
+                        placeholder={t('customTargetPlaceholder')}
                         className={`flex-1 min-w-0 h-8 px-2.5 rounded-lg border text-xs font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           lightBg
                             ? 'bg-slate-50 border-[#E2E8F0] text-slate-900 focus:bg-white'
@@ -870,7 +913,7 @@ function Counter({
                         style={{ backgroundColor: accentColor }}
                         className="h-8 px-3 rounded-lg text-xs font-semibold text-white hover:brightness-110 active:scale-95 transition-all shrink-0"
                       >
-                        Set
+                        {t('setBtn')}
                       </button>
                     </form>
                   </div>
@@ -889,14 +932,14 @@ function Counter({
                     setShowTargetMenu(false)
                     setShowCustomStep(false)
                   }}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all active:scale-95 ${
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 px-3 sm:px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all active:scale-95 ${
                     checkpointSaved
                       ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                       : lightBg
                       ? 'bg-white hover:bg-slate-100 border-[#E2E8F0] text-slate-600 hover:text-slate-900'
                       : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-300'
                   }`}
-                  title="Save a timestamped checkpoint note to History"
+                  title={t('checkpointTooltip')}
                 >
                   <span>{checkpointSaved ? t('pinned') : `📌 ${t('pinCheckpoint')}`}</span>
                 </button>
@@ -913,14 +956,14 @@ function Counter({
                       if (soundEnabled) playClickSound('up', soundPack)
                       setTimeout(() => setCheckpointSaved(false), 1800)
                     }}
-                    className={`absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl border p-3 z-30 shadow-xl space-y-2 text-start ${
+                    className={`animate-popover-center-in absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl border p-3 z-30 shadow-xl space-y-2 text-start ${
                       lightBg
                         ? 'bg-white border-[#E2E8F0] shadow-slate-900/10'
                         : 'bg-[#18181B] border-zinc-800 shadow-black/50'
                     }`}
                   >
                     <div className={`text-[11px] font-semibold uppercase tracking-wider ${mutedText}`}>
-                      Pin Checkpoint at {counter.value.toLocaleString()}
+                      {t('pinCheckpointAt')} {formatNumber(counter.value)}
                     </div>
                     <div className="flex items-center gap-1.5">
                       <input
@@ -928,7 +971,7 @@ function Counter({
                         autoFocus
                         value={checkpointNote}
                         onChange={(e) => setCheckpointNote(e.target.value)}
-                        placeholder="Note (e.g. Batch #2)..."
+                        placeholder={t('checkpointPlaceholder')}
                         className={`flex-1 min-w-0 h-8 px-2.5 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           lightBg
                             ? 'bg-slate-50 border-[#E2E8F0] text-slate-900 focus:bg-white'
@@ -940,7 +983,7 @@ function Counter({
                         style={{ backgroundColor: accentColor }}
                         className="h-8 px-3 rounded-lg text-xs font-semibold text-white hover:brightness-110 active:scale-95 transition-all shrink-0"
                       >
-                        Pin
+                        {t('pinCheckpoint')}
                       </button>
                     </div>
                   </form>
@@ -964,7 +1007,7 @@ function Counter({
                 handleDecrement()
               }}
               disabled={atMin}
-              className={`hidden sm:flex w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-[1.5px] items-center justify-center shrink-0 shadow-sm transition-all active:scale-95 disabled:cursor-not-allowed touch-manipulation ${
+              className={`group hidden sm:flex w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-[1.5px] items-center justify-center shrink-0 shadow-sm transition-all duration-200 hover:scale-[1.04] active:scale-[0.92] disabled:hover:scale-100 disabled:cursor-not-allowed touch-manipulation ${
                 lightBg
                   ? 'bg-white border-slate-300 text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 hover:shadow-md disabled:opacity-55 disabled:bg-slate-50 disabled:border-slate-200 disabled:text-slate-400 disabled:hover:shadow-sm'
                   : 'bg-zinc-900 border-zinc-700 text-zinc-200 hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-400 disabled:opacity-45 disabled:border-zinc-800 disabled:text-zinc-500'
@@ -972,7 +1015,7 @@ function Counter({
               aria-label={t('decrement')}
               title={`${t('decrement')} (↓)`}
             >
-              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-7 h-7 transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14" />
               </svg>
             </button>
@@ -981,7 +1024,27 @@ function Counter({
           )}
 
           {/* Hero Numeral — Large, Bold, Tabular-Nums (Click to jump directly to any number) */}
-          <div className="flex-1 min-w-0 flex justify-center py-1">
+          <div className="relative flex-1 min-w-0 flex justify-center py-1">
+            {/* Floating +step / -step delta particles */}
+            {floatDeltas.length > 0 && (
+              <div className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
+                {floatDeltas.map((d) => (
+                  <span
+                    key={d.id}
+                    style={{
+                      left: `${d.xPct}%`,
+                      color: d.dir === 'up' ? accentColor : '#e11d48',
+                    }}
+                    className={`absolute top-1/2 text-base sm:text-lg font-extrabold tabular-nums drop-shadow-sm select-none ${
+                      d.dir === 'up' ? 'animate-float-delta-up' : 'animate-float-delta-down'
+                    }`}
+                  >
+                    {d.label}
+                  </span>
+                ))}
+              </div>
+            )}
+
             {isEditingValue && !readonly ? (
               <form
                 onClick={(e) => e.stopPropagation()}
@@ -1024,7 +1087,7 @@ function Counter({
                     lightBg ? 'bg-white' : 'bg-zinc-900'
                   }`}
                 />
-                <span className={`text-[11px] font-medium ${mutedText}`}>Press Enter to jump</span>
+                <span className={`text-[11px] font-medium ${mutedText}`}>{t('pressEnterToJump')}</span>
               </form>
             ) : (
               <div
@@ -1044,14 +1107,27 @@ function Counter({
                     setIsEditingValue(true)
                   }
                 }}
-                title={!readonly && !tapPadMode && !isFullscreen ? 'Click number to edit directly' : undefined}
-                className={`font-extrabold tracking-tight leading-none tabular-nums transition-transform ${getNumberSizeClass()} ${valueAnimation} ${
-                  !readonly && !tapPadMode && !isFullscreen ? 'cursor-text hover:opacity-85 rounded-xl px-2' : ''
+                title={!readonly && !tapPadMode && !isFullscreen ? t('clickNumberToEdit') : undefined}
+                className={`font-extrabold tracking-tight leading-none tabular-nums ${getNumberSizeClass()} ${
+                  !readonly && !tapPadMode && !isFullscreen ? 'cursor-text hover:opacity-85 transition-opacity rounded-xl px-2' : ''
                 }`}
                 style={{ color: accentColor }}
                 aria-live="polite"
               >
-                {counter.value.toLocaleString()}
+                <span
+                  key={countAnim.key}
+                  className={`inline-block ${
+                    countAnim.dir === 'up'
+                      ? 'animate-digit-up'
+                      : countAnim.dir === 'down'
+                      ? 'animate-digit-down'
+                      : countAnim.dir === 'reset'
+                      ? 'animate-digit-reset'
+                      : ''
+                  }`}
+                >
+                  {formatNumber(counter.value)}
+                </span>
               </div>
             )}
           </div>
@@ -1069,15 +1145,15 @@ function Counter({
                 backgroundColor: accentColor,
                 boxShadow: `0 10px 24px -6px ${accentColor}55, inset 0 1px 0 rgba(255,255,255,0.22)`,
               }}
-              className="relative hidden sm:flex w-[76px] h-[76px] md:w-[88px] md:h-[88px] rounded-full text-white items-center justify-center shrink-0 hover:brightness-110 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed touch-manipulation overflow-hidden"
+              className="group btn-primary-sheen relative hidden sm:flex w-[76px] h-[76px] md:w-[88px] md:h-[88px] rounded-full text-white items-center justify-center shrink-0 hover:brightness-110 hover:scale-[1.05] active:scale-[0.92] disabled:hover:scale-100 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed touch-manipulation overflow-hidden"
               aria-label={t('increment')}
-              title={`${t('increment')} (Space)`}
+              title={`${t('increment')} (${t('spaceKey')})`}
             >
               <span
                 className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-black/10"
                 aria-hidden="true"
               />
-              <svg className="relative z-10 w-9 h-9 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="relative z-10 w-9 h-9 md:w-10 md:h-10 transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.6} d="M12 5v14m-7-7h14" />
               </svg>
             </button>
@@ -1090,7 +1166,7 @@ function Counter({
         {limitsEnabled && (
           <div className="relative z-10 w-full max-w-md mt-4 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-medium tabular-nums">
-              <span className={mutedText}>Min: {minValue.toLocaleString()}</span>
+              <span className={mutedText}>{t('minShort')}: {formatNumber(minValue)}</span>
               <span
                 className={
                   atMax
@@ -1102,11 +1178,13 @@ function Counter({
               >
                 {atMax ? `✓ ${t('targetReached')}` : atMin ? `0% · ${t('minReached')}` : `${progressPct}%`}
               </span>
-              <span className={mutedText}>Target: {maxValue.toLocaleString()}</span>
+              <span className={mutedText}>{t('target')}: {formatNumber(maxValue)}</span>
             </div>
             <div className={`h-2 w-full rounded-full overflow-hidden ${lightBg ? 'bg-slate-200/80' : 'bg-zinc-800'}`}>
               <div
-                className="h-full rounded-full transition-all duration-300 ease-out"
+                className={`h-full rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  progressPct > 0 && !atMax ? 'progress-bar-shimmer' : ''
+                }`}
                 style={{
                   width: `${progressPct}%`,
                   backgroundColor: atMax ? '#10b981' : accentColor,
@@ -1156,7 +1234,7 @@ function Counter({
               backgroundColor: accentColor,
               boxShadow: `0 10px 24px -6px ${accentColor}55, inset 0 1px 0 rgba(255,255,255,0.22)`,
             }}
-            className="relative w-20 h-20 rounded-full text-white flex items-center justify-center active:scale-95 transition-all disabled:opacity-40 touch-manipulation overflow-hidden"
+            className="btn-primary-sheen relative w-20 h-20 rounded-full text-white flex items-center justify-center active:scale-[0.91] transition-all duration-150 disabled:opacity-40 touch-manipulation overflow-hidden"
             aria-label={t('increment')}
           >
             <span
@@ -1184,7 +1262,7 @@ function Counter({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span className="text-[10px] font-semibold leading-none">{t('reset')}</span>
+            <span className="text-[10px] font-semibold leading-tight text-center px-1">{t('reset')}</span>
           </button>
         </div>
       )}
@@ -1194,10 +1272,10 @@ function Counter({
         {!readonly ? (
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
             {/* Segmented Step Selector */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <span className={`text-xs font-medium ${mutedText}`}>{t('step')}</span>
               <div
-                className={`inline-flex items-center p-0.5 rounded-xl border ${
+                className={`inline-flex flex-wrap items-center justify-center p-0.5 rounded-xl border ${
                   lightBg ? 'bg-slate-100/90 border-[#E2E8F0]' : 'bg-zinc-900 border-zinc-800'
                 }`}
               >
@@ -1212,7 +1290,7 @@ function Counter({
                         updateSetting('step', s)
                       }}
                       style={active ? { backgroundColor: accentColor } : undefined}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums transition-all active:scale-95 ${
+                      className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums transition-all active:scale-95 ${
                         active
                           ? 'text-white shadow-sm'
                           : lightBg
@@ -1235,7 +1313,7 @@ function Counter({
                       setShowTargetMenu(false)
                     }}
                     style={isCustomStepActive ? { backgroundColor: accentColor } : undefined}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums transition-all active:scale-95 ${
+                    className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums transition-all active:scale-95 ${
                       isCustomStepActive
                         ? 'text-white shadow-sm'
                         : lightBg
@@ -1245,14 +1323,14 @@ function Counter({
                     aria-haspopup="dialog"
                     aria-expanded={showCustomStep}
                   >
-                    {isCustomStepActive ? `+${step}` : '+ Custom'}
+                    {isCustomStepActive ? `+${step}` : t('customStepBtn')}
                   </button>
 
                   {showCustomStep && (
                     <form
                       onSubmit={handleCustomStepSubmit}
                       onClick={(e) => e.stopPropagation()}
-                      className={`absolute bottom-full mb-2 end-0 w-48 rounded-xl border p-2.5 z-30 shadow-xl flex items-center gap-1.5 ${
+                      className={`animate-popover-up absolute bottom-full mb-2 end-0 w-48 rounded-xl border p-2.5 z-30 shadow-xl flex items-center gap-1.5 ${
                         lightBg
                           ? 'bg-white border-[#E2E8F0] shadow-slate-900/10'
                           : 'bg-[#18181B] border-zinc-800 shadow-black/50'
@@ -1264,7 +1342,7 @@ function Counter({
                         autoFocus
                         value={customStepInput}
                         onChange={(e) => setCustomStepInput(e.target.value)}
-                        placeholder="Step..."
+                        placeholder={t('stepPlaceholder')}
                         className={`flex-1 min-w-0 h-8 px-2 rounded-lg border text-xs font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           lightBg
                             ? 'bg-slate-50 border-[#E2E8F0] text-slate-900 focus:bg-white'
@@ -1276,7 +1354,7 @@ function Counter({
                         style={{ backgroundColor: accentColor }}
                         className="h-8 px-2.5 rounded-lg text-xs font-semibold text-white hover:brightness-110 active:scale-95 transition-all shrink-0"
                       >
-                        Set
+                        {t('setBtn')}
                       </button>
                     </form>
                   )}
@@ -1291,7 +1369,7 @@ function Counter({
                 e.stopPropagation()
                 requestReset()
               }}
-              className={`hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-semibold transition-all active:scale-95 ${
+              className={`group hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-semibold transition-all active:scale-95 ${
                 lightBg
                   ? 'bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 border-[#E2E8F0] text-slate-600'
                   : 'bg-zinc-900 hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-400 border-zinc-800 text-zinc-300'
@@ -1299,7 +1377,7 @@ function Counter({
               aria-label={t('reset')}
               title={`${t('reset')} (R)`}
             >
-              <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:-rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span>{t('reset')}</span>
@@ -1312,7 +1390,7 @@ function Counter({
         {/* Clean Minimal <kbd> Shortcut Badges */}
         <div className={`hidden sm:flex flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-1 text-[11px] ${mutedText}`}>
           <span className="inline-flex items-center gap-1">
-            <kbd className={kbdClass}>Space</kbd>
+            <kbd className={kbdClass}>{t('spaceKey')}</kbd>
             <span>{t('increment')}</span>
           </span>
           <span className="inline-flex items-center gap-1">
@@ -1337,19 +1415,19 @@ function Counter({
       {/* Settings Modal (Light + Dark Aware) */}
       {showSettings && (
         <div
-          className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 overscroll-contain"
+          className="animate-backdrop-in fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 overscroll-contain"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowSettings(false)
           }}
         >
-          <div className="bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto text-slate-900 dark:text-zinc-50 shadow-2xl space-y-5">
+          <div className="animate-modal-in bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto text-slate-900 dark:text-zinc-50 shadow-2xl space-y-5">
             <div className="flex justify-between items-center">
               <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-50">{t('counterSettings')}</h2>
               <button
                 type="button"
                 onClick={() => setShowSettings(false)}
                 className="w-9 h-9 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-50 flex items-center justify-center transition-colors"
-                aria-label="Close"
+                aria-label={t('close')}
               >
                 ✕
               </button>
@@ -1506,7 +1584,7 @@ function Counter({
                           : 'bg-white dark:bg-zinc-950 border-[#E2E8F0] dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                       }`}
                     >
-                      {pk.label}
+                      {getSoundPackLabel(pk, lang)}
                     </button>
                   ))}
                 </div>
@@ -1566,7 +1644,7 @@ function Counter({
                         : 'bg-white dark:bg-zinc-950 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                     }`}
                   >
-                    {fs.label}
+                    {getFontSizeLabel(fs, lang)}
                   </button>
                 ))}
               </div>
@@ -1581,7 +1659,7 @@ function Counter({
                     key={theme.id}
                     type="button"
                     onClick={() => applyTheme(theme)}
-                    className={`px-3 py-2 rounded-lg border flex items-center gap-2.5 text-left text-xs font-medium transition-all ${
+                    className={`px-3 py-2 rounded-lg border flex items-center gap-2.5 text-start text-xs font-medium transition-all ${
                       settings.themeId === theme.id
                         ? 'border-blue-500 ring-2 ring-blue-500/20 bg-white dark:bg-zinc-950 text-blue-600 dark:text-blue-400'
                         : 'border-[#E2E8F0] dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300'
@@ -1593,7 +1671,7 @@ function Counter({
                     >
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: theme.accentColor }} />
                     </span>
-                    <span className="truncate">{theme.name}</span>
+                    <span className="truncate">{getThemeName(theme, lang)}</span>
                   </button>
                 ))}
               </div>

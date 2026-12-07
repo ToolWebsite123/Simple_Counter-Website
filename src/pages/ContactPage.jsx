@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
 import { ROUTE_BY_ID } from '../data/routes'
 import { copyToClipboard } from '../utils/helpers'
@@ -61,7 +62,7 @@ export default function ContactPage() {
     <ToolPageLayout route={route}>
       <div className="max-w-2xl mt-4 space-y-6">
         <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-6 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
             <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">Send Us a Message</h2>
             <button
               type="button"
@@ -71,13 +72,28 @@ export default function ContactPage() {
               {copiedEmail ? '✓ Email Copied' : `Copy ${CONTACT_EMAIL}`}
             </button>
           </div>
-          <p className="text-sm text-slate-500 dark:text-zinc-400 mb-6">
-            Have a suggestion for a new counter tool, spotted a bug, or want to help translate into another language? Email us directly at{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
-              {CONTACT_EMAIL}
-            </a>{' '}
-            or use the quick form below.
-          </p>
+
+          <div className="text-sm text-slate-600 dark:text-zinc-400 space-y-2.5 mb-6 leading-relaxed">
+            <p>
+              We can help with bug reports, new tool ideas, language translations, and privacy requests. Email us directly at{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                {CONTACT_EMAIL}
+              </a>{' '}
+              or use the quick form below. We usually reply [e.g. within 3 business days].
+            </p>
+            {!endpoint && (
+              <p>
+                This form opens a pre-filled draft in your email app. Nothing is sent until you press send there.
+              </p>
+            )}
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              Please do not send passwords or sensitive personal information. To see how we handle emails you send us, read our{' '}
+              <Link to="/privacy" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </div>
 
           {status === 'sent' ? (
             <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-sm font-medium space-y-2">
@@ -141,7 +157,7 @@ export default function ContactPage() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us how we can make Number-Counter.com even better..."
+                  placeholder="Tell us about a bug, tool idea, translation suggestion, or privacy request..."
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-zinc-950 border border-[#E2E8F0] dark:border-zinc-800 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
                 />
               </div>
@@ -158,6 +174,18 @@ export default function ContactPage() {
               </button>
             </form>
           )}
+
+          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link to="/privacy" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              Terms of Use
+            </Link>
+            <Link to="/about" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              About
+            </Link>
+          </div>
         </div>
       </div>
     </ToolPageLayout>

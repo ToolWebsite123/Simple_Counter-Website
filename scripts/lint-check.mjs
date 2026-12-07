@@ -64,11 +64,13 @@ for (const file of files) {
   }
 }
 
-// Verify every translation key in en exists in ur/ar and is referenced in src
+// Verify every translation key in en exists in all other enabled locales and is referenced in src
 const enKeys = Object.keys(TRANSLATIONS.en)
+const otherLangs = Object.keys(TRANSLATIONS).filter((l) => l !== 'en')
 for (const key of enKeys) {
-  if (!(key in TRANSLATIONS.ur)) errors.push(`translations.js — Missing "ur" key: ${key}`)
-  if (!(key in TRANSLATIONS.ar)) errors.push(`translations.js — Missing "ar" key: ${key}`)
+  for (const lang of otherLangs) {
+    if (!(key in TRANSLATIONS[lang])) errors.push(`translations.js — Missing "${lang}" key: ${key}`)
+  }
   const usedRe = new RegExp(`['"]${key}['"]|\\.${key}\\b`)
   if (!usedRe.test(allNonTranslationSource)) {
     errors.push(`translations.js — Unused translation key: ${key}`)

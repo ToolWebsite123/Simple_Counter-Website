@@ -9,6 +9,7 @@ import { getLocalDateKey, getLocalDateKeyOffset } from '../src/utils/helpers.js'
 import { isLightColor, THEMES } from '../src/data/themes.js'
 import { TRANSLATIONS, translateCategory } from '../src/i18n/translations.js'
 import { DHIKR_PRESETS, DHIKR_CATEGORIES } from '../src/data/dhikrPresets.js'
+import { DHIKR_MEANINGS, getDhikrMeaning } from '../src/data/dhikrMeanings.js'
 import { ensureCounterStructure } from '../src/hooks/useCounters.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -82,13 +83,13 @@ test('ensureCounterStructure normalizes corrupted or partial counter payloads', 
   assert.equal(c.undoStack.length, 50)
 })
 
-test('i18n translations have exact key parity across en, ur, and ar', () => {
+test('i18n translations have exact key parity across all locales', () => {
   const enKeys = Object.keys(TRANSLATIONS.en).sort()
-  const urKeys = Object.keys(TRANSLATIONS.ur).sort()
-  const arKeys = Object.keys(TRANSLATIONS.ar).sort()
-  assert.deepEqual(urKeys, enKeys)
-  assert.deepEqual(arKeys, enKeys)
-  assert.equal(translateCategory('Core Counters', (k) => TRANSLATIONS.ur[k]), TRANSLATIONS.ur.categoryCore)
+  for (const lang of Object.keys(TRANSLATIONS)) {
+    if (lang === 'en') continue
+    const langKeys = Object.keys(TRANSLATIONS[lang]).sort()
+    assert.deepEqual(langKeys, enKeys, `Key mismatch for locale "${lang}"`)
+  }
   assert.equal(translateCategory('Core Counters', (k) => TRANSLATIONS.ar[k]), TRANSLATIONS.ar.categoryCore)
 })
 
@@ -102,6 +103,11 @@ test('DHIKR_PRESETS contains valid unique presets matching declared categories',
     assert.ok(validCategories.has(item.category), `Invalid category for ${item.id}: ${item.category}`)
     assert.ok(item.arabic && item.transliteration && item.urdu, `Missing text for ${item.id}`)
     assert.ok(item.defaultTarget > 0, `Invalid defaultTarget for ${item.id}`)
+    assert.ok(getDhikrMeaning(item, 'en'), `Missing English meaning for ${item.id}`)
+    assert.equal(getDhikrMeaning(item, 'ar'), '', `Arabic preset should not render a separate Urdu/translation line for ${item.id}`)
+    for (const loc of ['es', 'pt', 'tr', 'id', 'ja']) {
+      assert.ok(DHIKR_MEANINGS[item.id]?.[loc], `Missing ${loc} meaning for ${item.id}`)
+    }
   }
 })
 

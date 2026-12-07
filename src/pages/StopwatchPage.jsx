@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import StopwatchContent from '../components/StopwatchContent'
+import LocalizedStopwatchContent from '../components/LocalizedStopwatchContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound } from '../utils/sound'
 import { useWakeLock } from '../hooks/useWakeLock'
 
@@ -13,8 +16,17 @@ function formatMs(ms) {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(centis).padStart(2, '0')}`
 }
 
-export default function StopwatchPage() {
-  const route = ROUTE_BY_ID.stopwatch
+export default function StopwatchPage({ routeId = 'stopwatch' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID.stopwatch
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <StopwatchInner />
+    </ToolPageLayout>
+  )
+}
+
+function StopwatchInner() {
+  const { lang, t } = useI18n()
   const [elapsedMs, setElapsedMs] = useState(0)
   const [running, setRunning] = useState(false)
   const [laps, setLaps] = useState([])
@@ -138,7 +150,7 @@ export default function StopwatchPage() {
   const averageSplit = splits.length >= 2 ? Math.round(splits.reduce((a, b) => a + b, 0) / splits.length) : null
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-7 space-y-6">
         {/* Top Utility Toggles */}
         <div className="flex items-center justify-end gap-2">
@@ -146,9 +158,9 @@ export default function StopwatchPage() {
             type="button"
             onClick={() => setSoundOn((s) => !s)}
             className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-            aria-label="Toggle Sound"
+            aria-label={t('swToggleSound')}
           >
-            {soundOn ? '🔊 Sound' : '🔇 Muted'}
+            {soundOn ? t('swSoundOn') : t('swMuted')}
           </button>
           {wakeLock.supported && (
             <button
@@ -160,13 +172,13 @@ export default function StopwatchPage() {
                   : 'bg-white dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-700 dark:text-zinc-200'
               }`}
             >
-              ☀ {wakeLock.active ? 'Awake' : 'Keep Awake'}
+              ☀ {wakeLock.active ? t('swAwake') : t('swKeepAwake')}
             </button>
           )}
         </div>
 
         {/* Main Time Display Stage */}
-        <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border border-[#E2E8F0] dark:border-zinc-800 py-8 px-4 text-center">
+        <div dir="ltr" className="rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border border-[#E2E8F0] dark:border-zinc-800 py-8 px-4 text-center">
           <div className="text-6xl sm:text-8xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums tracking-tight leading-none">
             {formatMs(elapsedMs)}
           </div>
@@ -182,7 +194,7 @@ export default function StopwatchPage() {
                 running ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700'
               }`}
             >
-              {running ? '⏸ Stop' : elapsedMs > 0 ? '▶ Resume' : '▶ Start'}
+              {running ? t('swStop') : elapsedMs > 0 ? t('swResume') : t('swStart')}
             </button>
             <button
               type="button"
@@ -190,29 +202,29 @@ export default function StopwatchPage() {
               disabled={!running}
               className="min-h-[46px] px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-35 text-white text-sm sm:text-base font-semibold shadow-sm active:scale-95 transition-all"
             >
-              🏁 Lap
+              {t('swLapBtn')}
             </button>
             <button
               type="button"
               onClick={handleReset}
               className="min-h-[46px] px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 text-sm sm:text-base font-semibold active:scale-95 transition-all"
             >
-              Reset
+              {t('swReset')}
             </button>
           </div>
 
           <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-500 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">Space</kbd>
-              Start/Stop
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">{t('spaceKey')}</kbd>
+              {t('swStartStopHint')}
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">L</kbd>
-              Lap
+              {t('swLapHint')}
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 font-mono text-[10px]">R</kbd>
-              Reset
+              {t('swReset')}
             </span>
           </div>
         </div>
@@ -223,20 +235,20 @@ export default function StopwatchPage() {
             {averageSplit !== null && (
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Fastest Lap</div>
-                  <div className="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">{t('swFastestLap')}</div>
+                  <div dir="ltr" className="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">
                     {formatMs(fastest)}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Average Lap</div>
-                  <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums mt-0.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">{t('swAverageLap')}</div>
+                  <div dir="ltr" className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums mt-0.5">
                     {formatMs(averageSplit)}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Slowest Lap</div>
-                  <div className="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">{t('swSlowestLap')}</div>
+                  <div dir="ltr" className="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">
                     {formatMs(slowest)}
                   </div>
                 </div>
@@ -244,13 +256,13 @@ export default function StopwatchPage() {
             )}
 
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100">Laps ({laps.length})</h2>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100">{t('swLapsHeading').replace('{n}', laps.length)}</h2>
               <button
                 type="button"
                 onClick={exportLapsCsv}
                 className="h-9 px-3.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
               >
-                ↓ Export CSV
+                {t('swExportCsv')}
               </button>
             </div>
             <div className="max-h-64 overflow-y-auto space-y-1.5">
@@ -260,19 +272,19 @@ export default function StopwatchPage() {
                   className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 text-sm tabular-nums"
                 >
                   <span className="text-slate-600 dark:text-zinc-300 font-semibold">
-                    Lap {lap.id}
+                    {t('swLapRow').replace('{n}', lap.id)}
                     {hasDistinctExtremes && fastest === lap.splitMs && (
                       <span className="ms-2 px-2 py-0.5 rounded-full text-[11px] bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
-                        Fastest
+                        {t('swFastestBadge')}
                       </span>
                     )}
                     {hasDistinctExtremes && slowest === lap.splitMs && (
                       <span className="ms-2 px-2 py-0.5 rounded-full text-[11px] bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
-                        Slowest
+                        {t('swSlowestBadge')}
                       </span>
                     )}
                   </span>
-                  <div className="flex items-center gap-6">
+                  <div dir="ltr" className="flex items-center gap-6">
                     <span className="text-slate-500 dark:text-zinc-400">+{formatMs(lap.splitMs)}</span>
                     <span className="text-slate-900 dark:text-zinc-100 font-bold">{formatMs(lap.totalMs)}</span>
                   </div>
@@ -282,6 +294,8 @@ export default function StopwatchPage() {
           </div>
         )}
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <StopwatchContent /> : <LocalizedStopwatchContent lang={lang} />}
+    </>
   )
 }

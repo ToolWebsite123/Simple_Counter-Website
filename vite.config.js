@@ -12,6 +12,22 @@ function prerenderPreviewPlugin() {
         if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next()
 
         const urlPath = decodeURIComponent(req.url.split('?')[0])
+
+        // Mirror hosting 301 redirects for retired Urdu routes
+        if (/^\/ur(?:\/.*)?$/.test(urlPath)) {
+          const normalized = urlPath.replace(/\/+$/, '')
+          const target =
+            normalized === '/ur/tally-counter'
+              ? '/tally-counter'
+              : normalized === '/ur/tasbih-counter'
+              ? '/tasbih-counter'
+              : '/'
+          res.statusCode = 301
+          res.setHeader('Location', target)
+          res.end()
+          return
+        }
+
         // Let exact existing static assets (JS, CSS, PNG, XML, JSON, SVG, etc.) pass through
         const exactFile = path.join(distDir, urlPath)
         if (urlPath !== '/' && fs.existsSync(exactFile) && fs.statSync(exactFile).isFile()) {
@@ -54,6 +70,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: isSsrBuild
     ? undefined
     : {
+        manifest: true,
         rollupOptions: {
           output: {
             manualChunks(id) {

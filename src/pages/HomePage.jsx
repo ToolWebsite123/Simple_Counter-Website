@@ -6,8 +6,12 @@ import CounterList from '../components/CounterList'
 import CreateCounterModal from '../components/CreateCounterModal'
 import RenameCounterModal from '../components/RenameCounterModal'
 import CounterHistory from '../components/CounterHistory'
+import HomeContent from '../components/HomeContent'
+import LocalizedHomeContent from '../components/LocalizedHomeContent'
+import { hasContent } from '../data/contentStore'
 import { useCounters } from '../hooks/useCounters'
 import { ROUTE_BY_ID } from '../data/routes'
+import { TRANSLATIONS, localizeCounterName } from '../i18n/translations'
 import { decodeCounterShare } from '../utils/shareState'
 
 export default function HomePage({ routeId = 'home' }) {
@@ -79,17 +83,24 @@ export default function HomePage({ routeId = 'home' }) {
     setSearchParams(searchParams, { replace: true })
   }
 
+  const dict = TRANSLATIONS[route.lang] || TRANSLATIONS.en
   const handleDeleteCounter = (id) => {
     if (counters.length <= 1) return
-    if (window.confirm('Delete this counter?')) {
+    if (window.confirm(dict.confirmDeleteCounter || 'Delete this counter?')) {
       deleteCounter(id)
     }
   }
 
-  const activeCounter = sharedCounter || selectedCounter
+  const rawActiveCounter = sharedCounter || selectedCounter
+  const activeCounter =
+    rawActiveCounter && route.lang !== 'en'
+      ? { ...rawActiveCounter, name: localizeCounterName(rawActiveCounter.name, route.lang) }
+      : rawActiveCounter
+  const isEnglishHome = route.id === 'home'
+  const hasLocalizedContent = hasContent('homeContent', route.lang)
 
   return (
-    <ToolPageLayout route={route}>
+    <ToolPageLayout route={route} hideRelatedTools={isEnglishHome || hasLocalizedContent}>
       <Counter
         counter={activeCounter}
         readonly={Boolean(sharedCounter?.readonly)}
@@ -160,8 +171,10 @@ export default function HomePage({ routeId = 'home' }) {
         }}
         onOpenList={sharedCounter ? null : () => setShowCounterList(true)}
         onShowHistory={sharedCounter ? null : () => setShowHistory(true)}
-        onAddCheckpoint={sharedCounter ? null : (note) => addCheckpoint(selectedCounter.id, note)}
+        onAddCheckpoint={sharedCounter ? null : (note) => addCheckpoint(selectedCounter.id, note, dict.checkpointLabel)}
       />
+
+      {isEnglishHome ? <HomeContent /> : hasLocalizedContent ? <LocalizedHomeContent lang={route.lang} /> : null}
 
       {showCounterList && (
         <CounterList
@@ -178,7 +191,7 @@ export default function HomePage({ routeId = 'home' }) {
             }
           }}
           onDuplicateCounter={(id) => {
-            duplicateCounter(id)
+            duplicateCounter(id, dict.copySuffix)
             setShowCounterList(false)
           }}
           onReorderCounters={reorderCounters}
@@ -194,7 +207,7 @@ export default function HomePage({ routeId = 'home' }) {
       {showCreateModal && (
         <CreateCounterModal
           onClose={() => setShowCreateModal(false)}
-          onCreate={(name, overrides) => createCounter(name, overrides)}
+          onCreate={(name, overrides) => createCounter(name, overrides, dict.defaultCounterName)}
         />
       )}
 
@@ -211,7 +224,7 @@ export default function HomePage({ routeId = 'home' }) {
 
       {showHistory && (
         <CounterHistory
-          counter={selectedCounter}
+          counter={activeCounter}
           onClose={() => setShowHistory(false)}
           onClearHistory={clearHistory}
         />

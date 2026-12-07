@@ -55,20 +55,24 @@ export function useDocumentHead(route) {
       removeMeta('name', 'robots')
     }
 
+    const ogLocales = { en: 'en_US', ar: 'ar_SA', es: 'es_US', pt: 'pt_BR', tr: 'tr_TR', id: 'id_ID', ja: 'ja_JP' }
+    const ogLocale = ogLocales[route.lang] || 'en_US'
     setMeta('property', 'og:type', 'website')
     setMeta('property', 'og:site_name', SITE_NAME)
-    if (route.path === '/') {
-      setMeta('property', 'og:locale', 'en_US')
-    } else {
-      removeMeta('property', 'og:locale')
-    }
+    setMeta('property', 'og:locale', ogLocale)
     setMeta('property', 'og:title', route.title)
     if (route.description) setMeta('property', 'og:description', route.description)
     setMeta('property', 'og:image', ogImg)
-    if (route.path === '/') {
-      setMeta('property', 'og:image:alt', route.title)
-    } else {
-      removeMeta('property', 'og:image:alt')
+    setMeta('property', 'og:image:alt', route.title)
+
+    // Load Noto Naskh Arabic only when visiting Arabic or Tasbih routes
+    const needsArabicFont = route.lang === 'ar' || route.id === 'tasbih-counter' || (route.path || '').endsWith('/tasbih-counter')
+    if (needsArabicFont && !document.head.querySelector('link[data-arabic-font="true"]')) {
+      const fontLink = document.createElement('link')
+      fontLink.rel = 'stylesheet'
+      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap'
+      fontLink.setAttribute('data-arabic-font', 'true')
+      document.head.appendChild(fontLink)
     }
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', route.title)

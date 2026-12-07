@@ -3,19 +3,20 @@ import { exportHistoryCSV, exportHistoryExcel, exportHistoryPDF } from '../utils
 import { trackEvent } from '../utils/analytics'
 import { getLocalDateKey, getLocalDateKeyOffset } from '../utils/helpers'
 import { useI18n } from '../i18n/I18nContext'
-
-const LOG_FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'increment', label: '+ Add' },
-  { id: 'decrement', label: '− Sub' },
-  { id: 'checkpoint', label: '📌 Pins' },
-  { id: 'reset', label: 'Reset' },
-]
+import { NUMBER_LOCALES, localizeCounterName } from '../i18n/translations'
 
 function CounterHistory({ counter, onClose, onClearHistory }) {
-  const { t } = useI18n()
+  const { lang, t, formatNumber } = useI18n()
   const [chartRange, setChartRange] = useState('7d') // '7d' | '4w'
   const [logFilter, setLogFilter] = useState('all')
+
+  const logFilters = [
+    { id: 'all', label: t('filterAll') },
+    { id: 'increment', label: t('filterAdd') },
+    { id: 'decrement', label: t('filterSub') },
+    { id: 'checkpoint', label: t('filterPins') },
+    { id: 'reset', label: t('reset') },
+  ]
 
   const stats = useMemo(() => {
     const history = counter.history || []
@@ -95,7 +96,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
         d.setHours(0, 0, 0, 0)
         d.setDate(d.getDate() - i)
         const key = getLocalDateKeyOffset(i, now)
-        const label = d.toLocaleDateString(undefined, { weekday: 'short' })
+        const label = d.toLocaleDateString(NUMBER_LOCALES[lang] || undefined, { weekday: 'short' })
         days.push({ key, label, count: 0 })
       }
       history.forEach((h) => {
@@ -114,7 +115,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
       const end = new Date(start)
       end.setDate(start.getDate() + 7)
       weeks.push({
-        label: w === 0 ? 'This Wk' : `${w}w ago`,
+        label: w === 0 ? t('thisWeek') : `${w}${t('weeksAgoSuffix')}`,
         startMs: start.getTime(),
         endMs: end.getTime(),
         count: 0,
@@ -126,7 +127,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
       if (bucket) bucket.count += 1
     })
     return weeks
-  }, [counter.history, chartRange])
+  }, [counter.history, chartRange, lang, t])
 
   const maxBucket = Math.max(1, ...chartBuckets.map((b) => b.count))
 
@@ -136,11 +137,11 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
     const diffSecs = Math.floor(diffMs / 1000)
     const diffMins = Math.floor(diffMs / 60000)
     const diffHours = Math.floor(diffMs / 3600000)
-    if (diffSecs < 30) return 'Just now'
-    if (diffMins < 1) return `${diffSecs}s ago`
-    if (diffMins < 60) return `${diffMins}m ago`
-    if (diffHours < 24) return `${diffHours}h ago`
-    return date.toLocaleString()
+    if (diffSecs < 30) return t('justNow')
+    if (diffMins < 1) return `${diffSecs}${t('secsAgoSuffix')}`
+    if (diffMins < 60) return `${diffMins}${t('minsAgoSuffix')}`
+    if (diffHours < 24) return `${diffHours}${t('hoursAgoSuffix')}`
+    return date.toLocaleString(NUMBER_LOCALES[lang] || undefined)
   }
 
   const filteredHistory = useMemo(() => {
@@ -163,24 +164,26 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6 overscroll-contain"
+      className="animate-backdrop-in fixed inset-0 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6 overscroll-contain"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-5">
+      <div className="animate-modal-in bg-white dark:bg-[#111113] rounded-2xl border border-[#E2E8F0] dark:border-zinc-800 p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-5">
         <div className="flex flex-wrap justify-between items-center gap-3">
           <div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">
               {t('analyticsHistory')}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">{counter.name}</p>
+            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+              {localizeCounterName(counter.name, lang)}
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-50 w-9 h-9 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors"
-            aria-label="Close"
+            aria-label={t('close')}
           >
             ✕
           </button>
@@ -191,7 +194,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
           <button
             type="button"
             onClick={() => {
-              exportHistoryCSV(counter, stats)
+              exportHistoryCSV(counter, stats, { lang })
               trackEvent('export', { format: 'csv' })
             }}
             className="h-9 px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-semibold border border-[#E2E8F0] dark:border-zinc-800 transition-colors"
@@ -201,7 +204,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
           <button
             type="button"
             onClick={() => {
-              exportHistoryExcel(counter, stats)
+              exportHistoryExcel(counter, stats, { lang })
               trackEvent('export', { format: 'excel' })
             }}
             className="h-9 px-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-500/30 transition-colors"
@@ -211,12 +214,12 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
           <button
             type="button"
             onClick={() => {
-              exportHistoryPDF(counter, stats)
+              exportHistoryPDF(counter, stats, { lang })
               trackEvent('export', { format: 'pdf' })
             }}
             className="h-9 px-3.5 rounded-lg bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-semibold border border-blue-200 dark:border-blue-500/30 transition-colors"
           >
-            ↓ PDF Report
+            {t('pdfReportBtn')}
           </button>
           {onClearHistory && (counter.history || []).length > 0 && (
             <button
@@ -232,29 +235,29 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
         {/* 6-Card Pro Telemetry Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Increments</div>
-            <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">{stats.totalIncrements}</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statIncrements')}</div>
+            <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">{formatNumber(stats.totalIncrements)}</div>
           </div>
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Decrements</div>
-            <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">{stats.totalDecrements}</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statDecrements')}</div>
+            <div className="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-0.5">{formatNumber(stats.totalDecrements)}</div>
           </div>
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Peak Value</div>
-            <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5">{stats.peakValue.toLocaleString()}</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statPeakValue')}</div>
+            <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5">{formatNumber(stats.peakValue)}</div>
           </div>
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Net Change</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statNetChange')}</div>
             <div className="text-xl font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums mt-0.5">
-              {stats.netDelta > 0 ? `+${stats.netDelta.toLocaleString()}` : stats.netDelta.toLocaleString()}
+              {stats.netDelta > 0 ? `+${formatNumber(stats.netDelta)}` : formatNumber(stats.netDelta)}
             </div>
           </div>
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Pace (CPM)</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statPaceCpm')}</div>
             <div className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums mt-0.5">{stats.cpm}</div>
           </div>
           <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-3.5 border border-[#E2E8F0] dark:border-zinc-800">
-            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">Pins / Resets</div>
+            <div className="text-slate-500 dark:text-zinc-400 text-[11px] font-medium">{t('statPinsResets')}</div>
             <div className="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">
               {stats.totalCheckpoints} / {stats.totalResets}
             </div>
@@ -265,9 +268,9 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
         <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-4 border border-[#E2E8F0] dark:border-zinc-800 space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-              24-Hour Activity Heatmap
+              {t('heatmapTitle')}
             </h3>
-            <span className="text-[11px] text-slate-400 dark:text-zinc-500">00:00 → 23:00</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400">00:00 → 23:00</span>
           </div>
           <div className="grid grid-cols-12 sm:grid-cols-[repeat(24,minmax(0,1fr))] gap-1">
             {hourlyHeatmap.hours.map((item) => {
@@ -285,13 +288,13 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
               return (
                 <div
                   key={item.hour}
-                  title={`${String(item.hour).padStart(2, '0')}:00 — ${item.count} count(s)`}
+                  title={`${String(item.hour).padStart(2, '0')}:00: ${item.count} ${t('heatmapCountsSuffix')}`}
                   className="flex flex-col items-center gap-1"
                 >
                   <div className={`w-full h-5 rounded ${bgClass} transition-colors`} />
                   {item.hour % 4 === 0 && (
-                    <span className="text-[9px] text-slate-400 dark:text-zinc-500 tabular-nums">
-                      {item.hour}h
+                    <span className="text-[9px] text-slate-500 dark:text-zinc-400 tabular-nums">
+                      {item.hour}:00
                     </span>
                   )}
                 </div>
@@ -303,7 +306,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
         {/* Activity Bar Chart */}
         <div className="bg-[#F8FAFC] dark:bg-zinc-900/70 rounded-xl p-4 border border-[#E2E8F0] dark:border-zinc-800">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Activity Trend</h3>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{t('activityTrendTitle')}</h3>
             <div className="flex gap-1 bg-slate-200/70 dark:bg-zinc-800 p-0.5 rounded-lg text-xs">
               <button
                 type="button"
@@ -314,7 +317,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
                     : 'text-slate-600 dark:text-zinc-400'
                 }`}
               >
-                Daily (7d)
+                {t('daily7d')}
               </button>
               <button
                 type="button"
@@ -325,7 +328,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
                     : 'text-slate-600 dark:text-zinc-400'
                 }`}
               >
-                Weekly (4w)
+                {t('weekly4w')}
               </button>
             </div>
           </div>
@@ -356,7 +359,7 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
               {t('activityLog')} ({filteredHistory.length})
             </h3>
             <div className="flex flex-wrap gap-1">
-              {LOG_FILTERS.map((f) => (
+              {logFilters.map((f) => (
                 <button
                   key={f.id}
                   type="button"
@@ -402,28 +405,31 @@ function CounterHistory({ counter, onClose, onClearHistory }) {
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className={`font-semibold tabular-nums w-14 shrink-0 text-xs ${badgeColor}`}>
+                      <span className={`font-semibold tabular-nums w-16 shrink-0 text-xs ${badgeColor}`}>
                         {isCheckpoint
-                          ? '📌 Pin'
+                          ? `📌 ${t('pinCheckpoint')}`
                           : entry.action === 'reset'
-                          ? 'Reset'
+                          ? t('reset')
                           : entry.action === 'undo'
-                          ? 'Undo'
+                          ? t('undo')
                           : entry.action === 'redo'
-                          ? 'Redo'
+                          ? t('redo')
                           : delta > 0
-                          ? `+${delta}`
-                          : `${delta}`}
+                          ? `+${formatNumber(delta)}`
+                          : `${formatNumber(delta)}`}
                       </span>
                       <span className="text-slate-600 dark:text-zinc-400 tabular-nums truncate text-xs sm:text-sm">
                         {isCheckpoint ? (
                           <>
-                            <strong className="text-slate-900 dark:text-zinc-100">{entry.note || 'Checkpoint'}</strong>
-                            {' · '}at <strong className="text-blue-600 dark:text-blue-400">{entry.newValue}</strong>
+                            <strong className="text-slate-900 dark:text-zinc-100">
+                              {!entry.note || entry.note === 'Checkpoint' ? t('checkpointLabel') : entry.note}
+                            </strong>
+                            {' · '}{t('atValueLabel')}{' '}
+                            <strong className="text-blue-600 dark:text-blue-400">{formatNumber(entry.newValue)}</strong>
                           </>
                         ) : (
                           <>
-                            {entry.oldValue} → <strong className="text-slate-900 dark:text-zinc-100">{entry.newValue}</strong>
+                            {formatNumber(entry.oldValue)} → <strong className="text-slate-900 dark:text-zinc-100">{formatNumber(entry.newValue)}</strong>
                           </>
                         )}
                       </span>

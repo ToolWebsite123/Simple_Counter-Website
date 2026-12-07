@@ -1,21 +1,27 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import RelatedTools from './RelatedTools'
 import { I18nProvider } from '../../i18n/I18nContext'
-import { TRANSLATIONS, translateCategory } from '../../i18n/translations'
+import { TRANSLATIONS } from '../../i18n/translations'
 import { useDocumentHead } from '../../seo/useDocumentHead'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
 
-export default function ToolPageLayout({ route, children, showChrome = true }) {
+export default function ToolPageLayout({ route, children, showChrome = true, hideRelatedTools = false }) {
   useDocumentHead(route)
+  const mainRef = useRef(null)
+  useScrollReveal(mainRef, route?.id || route?.path || 'page')
 
   const lang = route?.lang || 'en'
   const dir = route?.dir || 'ltr'
-  const homePath = lang === 'ur' ? '/ur/' : lang === 'ar' ? '/ar/' : '/'
-  const homeLabel = lang === 'ur' ? 'ہوم' : lang === 'ar' ? 'الرئيسية' : 'Home'
-  const isHome = route?.path === '/' || route?.path === '/ur/' || route?.path === '/ar/'
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.en
+  const homePath = lang === 'en' ? '/' : `/${lang}`
+  const homeLabel = dict.home || 'Home'
+  const isHome = route?.path === '/' || /^\/[a-z]{2}\/$/.test(route?.path || '')
   const isToolPage = route?.type === 'tool'
-  const heroBadge = (TRANSLATIONS[lang] || TRANSLATIONS.en).heroBadge
+  const heroBadge = dict.heroBadge
+  const breadcrumbAria = dict.breadcrumbAria || 'Breadcrumb'
 
   // Split LTR multi-word headings so the primary accent word gets a crisp Linear/Apple gradient highlight
   const renderStyledHeading = (text) => {
@@ -28,7 +34,7 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
       return (
         <>
           <span>{mainPart} </span>
-          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent font-extrabold">
+          <span className="hero-gradient-word bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-600 dark:from-blue-400 dark:via-indigo-300 dark:to-blue-400 bg-clip-text text-transparent font-extrabold">
             {subPart}
           </span>
         </>
@@ -37,7 +43,7 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
     const parts = trimmed.split(/\s+/)
     if (parts.length < 2) {
       return (
-        <span className="bg-gradient-to-r from-slate-950 via-blue-700 to-indigo-600 dark:from-white dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+        <span className="hero-gradient-word bg-gradient-to-r from-slate-950 via-blue-700 to-indigo-600 dark:from-white dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
           {trimmed}
         </span>
       )
@@ -46,7 +52,7 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
     return (
       <>
         <span>{parts.join(' ')} </span>
-        <span className="bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 dark:from-blue-400 dark:via-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+        <span className="hero-gradient-word bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-600 dark:from-blue-400 dark:via-indigo-300 dark:to-blue-400 bg-clip-text text-transparent">
           {lastWord}
         </span>
       </>
@@ -61,11 +67,19 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
       >
         {showChrome && <Navbar />}
 
-        <main className="flex-1">
+        <main ref={mainRef} className="flex-1 relative">
+          {/* Subtle Ambient Hero Aura (purely decorative, zero layout impact) */}
+          {isToolPage && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-72 overflow-hidden" aria-hidden="true">
+              <div className="hero-ambient-aura absolute left-1/2 -top-12 w-[min(920px,130vw)] h-64 rounded-full blur-2xl" />
+            </div>
+          )}
+
           {/* Bold Editorial Hero Header */}
           {route && (
             <section
-              className={`max-w-5xl mx-auto px-4 sm:px-6 ${
+              key={route.id || route.path}
+              className={`relative z-10 max-w-5xl mx-auto px-4 sm:px-6 ${
                 isToolPage
                   ? 'pt-3.5 sm:pt-4 pb-3 sm:pb-3.5 text-center'
                   : 'pt-6 sm:pt-8 pb-4 text-start'
@@ -75,7 +89,7 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
                 <div className="max-w-3xl mx-auto flex flex-col items-center">
                   {/* Compact Eyebrow Pill */}
                   {isHome ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 border border-[#E2E8F0] dark:border-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[11px] font-semibold tracking-wide text-slate-600 dark:text-zinc-300 mb-1.5">
+                    <span className="animate-hero-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm border border-[#E2E8F0] dark:border-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[11px] font-semibold tracking-wide text-slate-600 dark:text-zinc-300 mb-1.5">
                       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
@@ -84,8 +98,8 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
                     </span>
                   ) : (
                     <nav
-                      aria-label="Breadcrumb"
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 border border-[#E2E8F0] dark:border-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[11px] text-slate-500 dark:text-zinc-400 mb-1.5"
+                      aria-label={breadcrumbAria}
+                      className="animate-hero-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm border border-[#E2E8F0] dark:border-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-[11px] text-slate-500 dark:text-zinc-400 mb-1.5"
                     >
                       <Link to={homePath} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                         {homeLabel}
@@ -100,14 +114,14 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 5l7 7-7 7" />
                       </svg>
                       <span className="text-slate-900 dark:text-zinc-200 font-semibold">
-                        {route.category ? translateCategory(route.category, (k) => (TRANSLATIONS[lang] || TRANSLATIONS.en)[k] ?? TRANSLATIONS.en[k] ?? k) : route.h1}
+                        {route.h1}
                       </span>
                     </nav>
                   )}
 
                   {/* Bold Display Heading */}
                   <h1
-                    className={`text-3xl sm:text-4xl md:text-[42px] font-black text-slate-950 dark:text-white ${
+                    className={`animate-hero-title text-3xl sm:text-4xl md:text-[42px] font-black text-slate-950 dark:text-white ${
                       dir === 'rtl'
                         ? 'leading-snug tracking-normal'
                         : 'leading-[1.08] tracking-[-0.035em]'
@@ -117,25 +131,25 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
                   </h1>
 
                   {route.subtitle && (
-                    <p className="mt-1.5 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 max-w-2xl leading-snug">
+                    <p className="animate-hero-sub mt-1.5 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 max-w-2xl leading-snug">
                       {route.subtitle}
                     </p>
                   )}
                 </div>
               ) : (
                 <div className="max-w-3xl">
-                  <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
+                  <nav aria-label={breadcrumbAria} className="animate-hero-badge text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
                     <Link to={homePath} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium">
                       {homeLabel}
                     </Link>
                     <span aria-hidden="true" className="text-slate-300 dark:text-zinc-700">/</span>
                     <span className="text-slate-800 dark:text-zinc-200 font-medium">{route.h1}</span>
                   </nav>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">
+                  <h1 className="animate-hero-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">
                     {route.h1}
                   </h1>
                   {route.subtitle && (
-                    <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                    <p className="animate-hero-sub mt-2 text-sm text-slate-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
                       {route.subtitle}
                     </p>
                   )}
@@ -145,12 +159,12 @@ export default function ToolPageLayout({ route, children, showChrome = true }) {
           )}
 
           {/* Primary Interactive Tool Slot */}
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 motion-content-scope">
             {children}
           </div>
 
           {/* Related Tools Grid */}
-          {route?.related && <RelatedTools relatedIds={route.related} />}
+          {!hideRelatedTools && route?.related && <RelatedTools relatedIds={route.related} />}
         </main>
 
         {showChrome && <Footer />}

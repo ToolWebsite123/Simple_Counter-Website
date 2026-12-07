@@ -1,27 +1,32 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import SpacebarContent from '../components/SpacebarContent'
+import LocalizedSpacebarContent from '../components/LocalizedSpacebarContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, playTargetChime } from '../utils/sound'
 import { fireConfetti } from '../utils/confetti'
 
 const STORAGE_KEY = 'spacebar_best_v1'
-const MODES = [
-  { id: 0, label: 'Free' },
-  { id: 1, label: '1s' },
-  { id: 5, label: '5s' },
-  { id: 10, label: '10s' },
-  { id: 30, label: '30s' },
-]
 
-function getSpacebarRank(hps) {
-  if (hps >= 10) return { title: 'Keyboard Legend', emoji: '⚡', color: '#d97706' }
-  if (hps >= 7.5) return { title: 'Turbo Typer', emoji: '🚀', color: '#059669' }
-  if (hps >= 5.5) return { title: 'Speed Striker', emoji: '🔥', color: '#2563eb' }
-  return { title: 'Steady Tapper', emoji: '⌨️', color: '#64748b' }
+export default function SpacebarCounterPage({ routeId = 'spacebar-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['spacebar-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <SpacebarCounterInner routePath={route.path} />
+    </ToolPageLayout>
+  )
 }
 
-export default function SpacebarCounterPage() {
-  const route = ROUTE_BY_ID['spacebar-counter']
+function SpacebarCounterInner({ routePath }) {
+  const { lang, t } = useI18n()
+  const modes = [
+    { id: 0, label: t('sbModeFree') },
+    { id: 1, label: '1s' },
+    { id: 5, label: '5s' },
+    { id: 10, label: '10s' },
+    { id: 30, label: '30s' },
+  ]
   const [mode, setMode] = useState(5)
   const [hits, setHits] = useState(0)
   const [status, setStatus] = useState('idle')
@@ -121,7 +126,14 @@ export default function SpacebarCounterPage() {
       : mode > 0 && status === 'running'
       ? Number((hits / Math.max(0.1, mode - timeLeft)).toFixed(2))
       : 0
-  const rank = getSpacebarRank(rateNum)
+  const rank =
+    rateNum >= 10
+      ? { title: t('sbRankLegend'), emoji: '⚡', color: '#d97706' }
+      : rateNum >= 7.5
+      ? { title: t('sbRankTurbo'), emoji: '🚀', color: '#059669' }
+      : rateNum >= 5.5
+      ? { title: t('sbRankStriker'), emoji: '🔥', color: '#2563eb' }
+      : { title: t('sbRankSteady'), emoji: '⌨️', color: '#64748b' }
 
   const downloadScoreCard = () => {
     const canvas = document.createElement('canvas')
@@ -137,23 +149,23 @@ export default function SpacebarCounterPage() {
 
     ctx.fillStyle = '#64748b'
     ctx.font = 'bold 22px Inter, sans-serif'
-    ctx.fillText('NUMBER-COUNTER.COM · SPACEBAR SPEED TEST', 60, 78)
+    ctx.fillText(t('sbCardHeader'), 60, 78)
 
     ctx.fillStyle = '#0f172a'
     ctx.font = '800 116px Inter, sans-serif'
-    ctx.fillText(`${hits} HITS`, 60, 224)
+    ctx.fillText(t('sbCardHits', { n: hits }), 60, 224)
 
     ctx.fillStyle = rank.color
     ctx.font = 'bold 36px Inter, sans-serif'
-    ctx.fillText(`${rank.emoji} ${rank.title} (${rateNum}/sec)`, 60, 300)
+    ctx.fillText(`${rank.emoji} ${rank.title} (${rateNum}/s)`, 60, 300)
 
     ctx.fillStyle = '#334155'
     ctx.font = '24px Inter, sans-serif'
-    ctx.fillText(`Mode: ${mode}s Sprint   ·   Personal Best: ${best[mode] || hits} hits`, 60, 376)
+    ctx.fillText(t('sbCardMode', { mode, best: best[mode] || hits }), 60, 376)
 
     ctx.fillStyle = '#64748b'
     ctx.font = '20px Inter, sans-serif'
-    ctx.fillText('Beat my score at https://www.number-counter.com/spacebar-counter', 60, 444)
+    ctx.fillText(t('sbCardFooter', { path: routePath || '/spacebar-counter' }), 60, 444)
 
     const a = document.createElement('a')
     a.download = `spacebar-${hits}-hits-${mode}s.png`
@@ -162,11 +174,11 @@ export default function SpacebarCounterPage() {
   }
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-5 sm:p-7 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
-            {MODES.map((m) => (
+            {modes.map((m) => (
               <button
                 key={m.id}
                 type="button"
@@ -186,13 +198,16 @@ export default function SpacebarCounterPage() {
               type="button"
               onClick={() => setSoundOn((s) => !s)}
               className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-              aria-label="Toggle Sound"
+              aria-label={t('swToggleSound')}
             >
-              {soundOn ? '🔊 Sound' : '🔇 Muted'}
+              {soundOn ? t('swSoundOn') : t('swMuted')}
             </button>
             {mode > 0 && (
               <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 tabular-nums">
-                Best ({mode}s): <strong className="text-blue-600 dark:text-blue-400">{best[mode] || 0} hits</strong>
+                {t('sbBestPrefix', { mode })}{' '}
+                <strong className="text-blue-600 dark:text-blue-400">
+                  {t('sbHitsUnit', { n: best[mode] || 0 })}
+                </strong>
               </div>
             )}
           </div>
@@ -200,17 +215,28 @@ export default function SpacebarCounterPage() {
 
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Hits</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums mt-0.5">{hits}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('sbHitsLabel')}
+            </div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-50 tabular-nums mt-0.5">
+              {hits}
+            </div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Time Left</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('sbTimeLeft')}
+            </div>
+            <div
+              dir="ltr"
+              className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5"
+            >
               {mode === 0 ? '∞' : `${timeLeft.toFixed(2)}s`}
             </div>
           </div>
           <div className="rounded-xl bg-[#F8FAFC] dark:bg-zinc-900/70 border border-[#E2E8F0] dark:border-zinc-800 p-3.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Hits / Sec</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              {t('sbHitsPerSec')}
+            </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums mt-0.5">
               {mode > 0 ? rateNum : '—'}
             </div>
@@ -219,20 +245,22 @@ export default function SpacebarCounterPage() {
 
         <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#09090B]/70 border border-[#E2E8F0] dark:border-zinc-800 py-7 px-4 flex flex-col items-center gap-5">
           {status === 'done' && (
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="animate-result-pop flex flex-wrap items-center justify-center gap-2">
               <span className="px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-bold text-slate-800 dark:text-zinc-100">
                 {rank.emoji} {rank.title}
               </span>
               {isNewBest && (
                 <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                  ★ New Personal Best!
+                  {t('sbNewBest')}
                 </span>
               )}
             </div>
           )}
 
           <div className="text-7xl sm:text-8xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums leading-none">
-            {hits}
+            <span key={hits} className={`inline-block ${hits > 0 ? 'animate-digit-up' : ''}`}>
+              {hits}
+            </span>
           </div>
 
           <button
@@ -245,7 +273,7 @@ export default function SpacebarCounterPage() {
                 : 'bg-white dark:bg-zinc-900 hover:bg-blue-50/50 dark:hover:bg-zinc-800 border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-100 shadow-[0_5px_0_#cbd5e1] dark:shadow-[0_5px_0_#27272a]'
             } disabled:opacity-40`}
           >
-            {status === 'done' ? `Finished! ${hits} Hits (${rateNum}/s)` : 'SPACEBAR'}
+            {status === 'done' ? t('sbFinished', { hits, rate: rateNum }) : t('sbKeyLabel')}
           </button>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -254,7 +282,7 @@ export default function SpacebarCounterPage() {
               onClick={() => resetMode(mode)}
               className="h-10 px-5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 text-sm font-semibold border border-[#E2E8F0] dark:border-zinc-800 active:scale-95 transition-all"
             >
-              ↻ Restart (R)
+              {t('sbRestart')}
             </button>
             {status === 'done' && mode > 0 && (
               <button
@@ -262,12 +290,14 @@ export default function SpacebarCounterPage() {
                 onClick={downloadScoreCard}
                 className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm active:scale-95 transition-all"
               >
-                ↓ Download PNG Card
+                {t('sbDownloadPng')}
               </button>
             )}
           </div>
         </div>
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <SpacebarContent /> : <LocalizedSpacebarContent lang={lang} />}
+    </>
   )
 }

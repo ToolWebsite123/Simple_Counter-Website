@@ -1,19 +1,18 @@
 import { useState, useEffect, useRef } from 'react'
 import ToolPageLayout from '../components/layout/ToolPageLayout'
+import ScoreContent from '../components/ScoreContent'
+import LocalizedScoreContent from '../components/LocalizedScoreContent'
 import { ROUTE_BY_ID } from '../data/routes'
+import { useI18n } from '../i18n/I18nContext'
 import { playClickSound, triggerVibration } from '../utils/sound'
 
 const STORAGE_KEY = 'score_counter_v1'
-const DEFAULT_TEAMS = [
-  { id: 't1', name: 'Home Team', score: 0, color: '#2563eb' },
-  { id: 't2', name: 'Away Team', score: 0, color: '#dc2626' },
-]
 const EXTRA_COLORS = ['#059669', '#d97706', '#7c3aed', '#0891b2']
 
 const SPORT_PRESETS = [
-  { id: 'basketball', label: 'Basketball', increments: [1, 2, 3] },
-  { id: 'cricket', label: 'Cricket', increments: [1, 4, 6] },
-  { id: 'classic', label: 'Volleyball / Racket', increments: [1, 5, 10] },
+  { id: 'basketball', labelKey: 'scPresetBasketball', increments: [1, 2, 3] },
+  { id: 'cricket', labelKey: 'scPresetCricket', increments: [1, 4, 6] },
+  { id: 'classic', labelKey: 'scPresetClassic', increments: [1, 5, 10] },
 ]
 
 function formatMatchClock(sec) {
@@ -22,9 +21,21 @@ function formatMatchClock(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-export default function ScoreCounterPage() {
-  const route = ROUTE_BY_ID['score-counter']
-  const [teams, setTeams] = useState(DEFAULT_TEAMS)
+export default function ScoreCounterPage({ routeId = 'score-counter' }) {
+  const route = ROUTE_BY_ID[routeId] || ROUTE_BY_ID['score-counter']
+  return (
+    <ToolPageLayout route={route} hideRelatedTools>
+      <ScoreCounterInner />
+    </ToolPageLayout>
+  )
+}
+
+function ScoreCounterInner() {
+  const { lang, t } = useI18n()
+  const [teams, setTeams] = useState(() => [
+    { id: 't1', name: t('scHomeTeam'), score: 0, color: '#2563eb' },
+    { id: 't2', name: t('scAwayTeam'), score: 0, color: '#dc2626' },
+  ])
   const [round, setRound] = useState(1)
   const [sportId, setSportId] = useState('basketball')
   const [scoreHistory, setScoreHistory] = useState([])
@@ -104,7 +115,7 @@ export default function ScoreCounterPage() {
       ...prev,
       {
         id: `t-${Date.now()}`,
-        name: `Team ${prev.length + 1}`,
+        name: t('scTeamN', { n: prev.length + 1 }),
         score: 0,
         color: EXTRA_COLORS[(prev.length - 2) % EXTRA_COLORS.length],
       },
@@ -112,7 +123,7 @@ export default function ScoreCounterPage() {
   }
 
   const resetMatch = () => {
-    if (!window.confirm('Reset all scores, clock, and round to 1?')) return
+    if (!window.confirm(t('scResetConfirm'))) return
     setTeams((prev) => prev.map((t) => ({ ...t, score: 0 })))
     setRound(1)
     setScoreHistory([])
@@ -125,7 +136,7 @@ export default function ScoreCounterPage() {
   const leaders = maxScore > 0 ? teams.filter((t) => t.score === maxScore) : []
 
   return (
-    <ToolPageLayout route={route}>
+    <>
       <div className="space-y-5">
         {/* Match Control Bar + Built-in Match Clock + Sport Presets */}
         <div className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm px-5 py-4 space-y-3.5">
@@ -133,12 +144,12 @@ export default function ScoreCounterPage() {
             <div className="flex flex-wrap items-center gap-3">
               {/* Round */}
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Round:</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">{t('scRound')}</span>
                 <button
                   type="button"
                   onClick={() => setRound((r) => Math.max(1, r - 1))}
-                  className="w-8 h-8 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 font-bold flex items-center justify-center"
-                  aria-label="Previous round"
+                  className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 font-bold flex items-center justify-center"
+                  aria-label={t('scPrevRound')}
                 >
                   −
                 </button>
@@ -146,8 +157,8 @@ export default function ScoreCounterPage() {
                 <button
                   type="button"
                   onClick={() => setRound((r) => r + 1)}
-                  className="w-8 h-8 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 font-bold flex items-center justify-center"
-                  aria-label="Next round"
+                  className="w-11 h-11 sm:w-8 sm:h-8 rounded-lg bg-[#F8FAFC] dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-slate-800 dark:text-zinc-100 font-bold flex items-center justify-center"
+                  aria-label={t('scNextRound')}
                 >
                   +
                 </button>
@@ -155,17 +166,17 @@ export default function ScoreCounterPage() {
 
               {/* Match Clock */}
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F8FAFC] dark:bg-zinc-900 border border-[#E2E8F0] dark:border-zinc-800">
-                <span className="font-mono font-bold text-sm text-slate-900 dark:text-zinc-100 tabular-nums">
+                <span dir="ltr" className="font-mono font-bold text-sm text-slate-900 dark:text-zinc-100 tabular-nums">
                   {formatMatchClock(clockSec)}
                 </span>
                 <button
                   type="button"
                   onClick={() => setClockRunning((r) => !r)}
-                  className={`px-2 py-0.5 rounded-md text-[11px] font-semibold text-white ${
+                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 px-2.5 sm:px-2 py-0.5 rounded-md text-[11px] font-semibold text-white ${
                     clockRunning ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'
                   }`}
                 >
-                  {clockRunning ? 'Pause' : 'Clock'}
+                  {clockRunning ? t('scClockPause') : t('scClockStart')}
                 </button>
                 {clockSec > 0 && (
                   <button
@@ -174,8 +185,8 @@ export default function ScoreCounterPage() {
                       setClockRunning(false)
                       setClockSec(0)
                     }}
-                    className="text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 px-1"
-                    title="Reset clock"
+                    className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 px-1"
+                    title={t('scResetClock')}
                   >
                     ↺
                   </button>
@@ -187,9 +198,9 @@ export default function ScoreCounterPage() {
               <button
                 type="button"
                 onClick={() => setSoundOn((s) => !s)}
-                className="h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-                title="Toggle Sound"
-                aria-label="Toggle Sound"
+                className="min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
+                title={t('swToggleSound')}
+                aria-label={t('swToggleSound')}
               >
                 {soundOn ? '🔊' : '🔇'}
               </button>
@@ -197,32 +208,32 @@ export default function ScoreCounterPage() {
                 type="button"
                 onClick={handleUndoPoint}
                 disabled={scoreHistory.length === 0}
-                className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-35 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
+                className="min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 disabled:opacity-35 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
               >
-                ↶ Undo
+                {t('scUndo')}
               </button>
               <button
                 type="button"
                 onClick={swapSides}
-                className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
+                className="min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200"
               >
-                ⇄ Swap
+                {t('scSwap')}
               </button>
               {teams.length < 6 && (
                 <button
                   type="button"
                   onClick={addTeam}
-                  className="h-9 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs text-white font-semibold shadow-sm"
+                  className="min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs text-white font-semibold shadow-sm"
                 >
-                  + Add Team
+                  {t('scAddTeam')}
                 </button>
               )}
               <button
                 type="button"
                 onClick={resetMatch}
-                className="h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 text-xs font-semibold text-rose-600 dark:text-rose-400"
+                className="min-w-[44px] h-11 sm:min-w-0 sm:h-9 px-3 rounded-lg bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-[#E2E8F0] dark:border-zinc-800 hover:border-rose-200 text-xs font-semibold text-rose-600 dark:text-rose-400"
               >
-                Reset
+                {t('scReset')}
               </button>
             </div>
           </div>
@@ -230,20 +241,23 @@ export default function ScoreCounterPage() {
           {/* Sport Increment Presets */}
           <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#E2E8F0] dark:border-zinc-800">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 me-1">
-              Point Preset:
+              {t('scPointPreset')}
             </span>
             {SPORT_PRESETS.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => setSportId(preset.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                className={`min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                   sportId === preset.id
                     ? 'bg-blue-600 border-blue-600 text-white'
                     : 'bg-[#F8FAFC] dark:bg-zinc-900 border-[#E2E8F0] dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                 }`}
               >
-                {preset.label} ({preset.increments.map((n) => `+${n}`).join('/')})
+                {t(preset.labelKey)}{' '}
+                <span dir="ltr" className="inline-block">
+                  ({preset.increments.map((n) => `+${n}`).join('/')})
+                </span>
               </button>
             ))}
           </div>
@@ -261,7 +275,7 @@ export default function ScoreCounterPage() {
               >
                 {isLeader && (
                   <span className="absolute top-3 end-4 text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 font-semibold">
-                    ★ Leading
+                    {t('scLeading')}
                   </span>
                 )}
 
@@ -270,15 +284,15 @@ export default function ScoreCounterPage() {
                     type="color"
                     value={team.color}
                     onChange={(e) =>
-                      setTeams((prev) => prev.map((t) => (t.id === team.id ? { ...t, color: e.target.value } : t)))
+                      setTeams((prev) => prev.map((tm) => (tm.id === team.id ? { ...tm, color: e.target.value } : tm)))
                     }
-                    className="w-7 h-7 rounded-lg cursor-pointer bg-transparent border border-[#E2E8F0] dark:border-zinc-700"
+                    className="w-11 h-11 sm:w-7 sm:h-7 rounded-lg cursor-pointer bg-transparent border border-[#E2E8F0] dark:border-zinc-700 shrink-0"
                   />
                   <input
                     type="text"
                     value={team.name}
                     onChange={(e) =>
-                      setTeams((prev) => prev.map((t) => (t.id === team.id ? { ...t, name: e.target.value } : t)))
+                      setTeams((prev) => prev.map((tm) => (tm.id === team.id ? { ...tm, name: e.target.value } : tm)))
                     }
                     className="bg-transparent text-center text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:bg-slate-50 dark:focus:bg-zinc-900 px-2 py-1 rounded-lg max-w-[200px]"
                   />
@@ -286,11 +300,11 @@ export default function ScoreCounterPage() {
                     <button
                       type="button"
                       onClick={() => {
-                        setTeams((prev) => prev.filter((t) => t.id !== team.id))
+                        setTeams((prev) => prev.filter((tm) => tm.id !== team.id))
                         setScoreHistory((h) => h.filter((entry) => entry.id !== team.id))
                       }}
-                      className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 w-9 h-9 flex items-center justify-center rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-sm transition-colors"
-                      aria-label="Remove team"
+                      className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-sm transition-colors"
+                      aria-label={t('scRemoveTeam')}
                     >
                       ✕
                     </button>
@@ -298,10 +312,12 @@ export default function ScoreCounterPage() {
                 </div>
 
                 <div className="text-8xl sm:text-9xl font-extrabold tabular-nums leading-none" style={{ color: team.color }}>
-                  {team.score}
+                  <span key={team.score} className={`inline-block ${team.score !== 0 ? 'animate-digit-up' : ''}`}>
+                    {team.score}
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2 w-full">
+                <div dir="ltr" className="grid grid-cols-4 gap-2 w-full">
                   <button
                     type="button"
                     onClick={() => addPoints(team.id, -1)}
@@ -326,6 +342,8 @@ export default function ScoreCounterPage() {
           })}
         </div>
       </div>
-    </ToolPageLayout>
+
+      {lang === 'en' ? <ScoreContent /> : <LocalizedScoreContent lang={lang} />}
+    </>
   )
 }

@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { localizeCounterName } from '../i18n/translations'
 
 function CounterList({
   counters,
@@ -13,7 +14,7 @@ function CounterList({
   onCreateClick,
   onClose,
 }) {
-  const { t } = useI18n()
+  const { lang, t, formatNumber } = useI18n()
   const [searchQuery, setSearchQuery] = useState('')
   const [dragIndex, setDragIndex] = useState(null)
   const [backupStatus, setBackupStatus] = useState('')
@@ -23,7 +24,8 @@ function CounterList({
     if (!searchQuery.trim()) return counters
     const query = searchQuery.toLowerCase().trim()
     return counters.filter((counter) => {
-      const nameMatch = counter.name.toLowerCase().includes(query)
+      const displayName = localizeCounterName(counter.name, lang).toLowerCase()
+      const nameMatch = counter.name.toLowerCase().includes(query) || displayName.includes(query)
       const hasRecent =
         counter.history &&
         counter.history.length > 0 &&
@@ -33,7 +35,7 @@ function CounterList({
       const recentMatch = ['recent', 'active', 'recently'].includes(query) && hasRecent
       return nameMatch || recentMatch
     })
-  }, [counters, searchQuery])
+  }, [counters, searchQuery, lang])
 
   const canReorder = !searchQuery.trim() && typeof onReorderCounters === 'function'
 
@@ -50,7 +52,7 @@ function CounterList({
     a.download = `number-counter-backup-${new Date().toISOString().split('T')[0]}.json`
     a.click()
     URL.revokeObjectURL(url)
-    setBackupStatus('Backup JSON downloaded!')
+    setBackupStatus(t('backupDownloaded'))
     setTimeout(() => setBackupStatus(''), 2500)
   }
 
@@ -64,12 +66,12 @@ function CounterList({
         const list = Array.isArray(parsed) ? parsed : parsed?.counters
         if (Array.isArray(list) && list.length > 0) {
           onImportCounters(list)
-          setBackupStatus(`Restored ${list.length} counter(s)!`)
+          setBackupStatus(`${list.length} ${t('backupRestoredSuffix')}`)
         } else {
-          setBackupStatus('Invalid backup file.')
+          setBackupStatus(t('backupInvalid'))
         }
       } catch {
-        setBackupStatus('Could not read JSON file.')
+        setBackupStatus(t('backupReadError'))
       }
       setTimeout(() => setBackupStatus(''), 3000)
     }
@@ -79,8 +81,8 @@ function CounterList({
 
   return (
     <>
-      <div className="fixed inset-0 bg-slate-900/35 dark:bg-black/65 backdrop-blur-sm z-40" onClick={onClose} />
-      <aside className="fixed start-0 top-0 h-full w-full sm:w-80 max-w-sm bg-white dark:bg-[#111113] border-e border-[#E2E8F0] dark:border-zinc-800 z-50 flex flex-col overscroll-contain shadow-2xl">
+      <div className="animate-backdrop-in fixed inset-0 bg-slate-900/35 dark:bg-black/65 backdrop-blur-sm z-40" onClick={onClose} />
+      <aside className="animate-drawer-in-start fixed start-0 top-0 h-full w-full sm:w-80 max-w-sm bg-white dark:bg-[#111113] border-e border-[#E2E8F0] dark:border-zinc-800 z-50 flex flex-col overscroll-contain shadow-2xl">
         <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-zinc-800 shrink-0">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">
@@ -90,7 +92,7 @@ function CounterList({
               type="button"
               onClick={onClose}
               className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-50 transition-colors touch-manipulation w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800"
-              aria-label="Close"
+              aria-label={t('close')}
             >
               ✕
             </button>
@@ -109,7 +111,7 @@ function CounterList({
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute inset-y-0 end-0 w-10 flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-zinc-200 text-sm"
-                aria-label="Clear search"
+                aria-label={t('clearSearchAria')}
               >
                 ✕
               </button>
@@ -125,14 +127,14 @@ function CounterList({
           </button>
           {canReorder && counters.length > 1 && (
             <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-2">
-              Tip: Drag cards or use arrows to reorder counters.
+              {t('reorderTip')}
             </p>
           )}
         </div>
 
         <div className="flex-1 overflow-y-auto p-3 space-y-2">
           {filteredCounters.length === 0 ? (
-            <div className="text-center py-10 text-slate-500 dark:text-zinc-400 text-sm">No counters match your search.</div>
+            <div className="text-center py-10 text-slate-500 dark:text-zinc-400 text-sm">{t('noCountersMatch')}</div>
           ) : (
             filteredCounters.map((counter, idx) => (
               <div
@@ -166,11 +168,13 @@ function CounterList({
                       style={{ backgroundColor: counter.settings?.accentColor || '#2563eb' }}
                     />
                     <div className="min-w-0">
-                      <div className="text-slate-900 dark:text-zinc-100 font-semibold text-sm truncate">{counter.name}</div>
+                      <div className="text-slate-900 dark:text-zinc-100 font-semibold text-sm truncate">
+                        {localizeCounterName(counter.name, lang)}
+                      </div>
                       <div className="text-slate-500 dark:text-zinc-400 text-xs tabular-nums">
-                        Count: <span className="text-slate-800 dark:text-zinc-200 font-semibold">{counter.value}</span>
+                        {t('countLabel')}: <span className="text-slate-800 dark:text-zinc-200 font-semibold">{formatNumber(counter.value)}</span>
                         {counter.settings?.step && counter.settings.step !== 1
-                          ? ` · Step ${counter.settings.step}`
+                          ? ` · ${t('step')} ${counter.settings.step}`
                           : ''}
                       </div>
                     </div>
@@ -187,7 +191,7 @@ function CounterList({
                             onReorderCounters(idx, idx - 1)
                           }}
                           className="text-slate-400 hover:text-slate-800 dark:hover:text-zinc-100 disabled:opacity-25 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800 text-xs"
-                          aria-label="Move up"
+                          aria-label={t('moveUpAria')}
                         >
                           ▲
                         </button>
@@ -199,7 +203,7 @@ function CounterList({
                             onReorderCounters(idx, idx + 1)
                           }}
                           className="text-slate-400 hover:text-slate-800 dark:hover:text-zinc-100 disabled:opacity-25 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800 text-xs"
-                          aria-label="Move down"
+                          aria-label={t('moveDownAria')}
                         >
                           ▼
                         </button>
@@ -213,8 +217,8 @@ function CounterList({
                         onRenameCounter(counter.id)
                       }}
                       className="text-slate-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
-                      aria-label="Rename counter"
-                      title="Rename"
+                      aria-label={t('renameCounter')}
+                      title={t('renameLabel')}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -228,8 +232,8 @@ function CounterList({
                         onDuplicateCounter(counter.id)
                       }}
                       className="text-slate-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
-                      aria-label="Duplicate counter"
-                      title="Duplicate"
+                      aria-label={t('duplicateLabel')}
+                      title={t('duplicateLabel')}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -244,8 +248,8 @@ function CounterList({
                           onDeleteCounter(counter.id)
                         }}
                         className="text-slate-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-zinc-800"
-                        aria-label="Delete counter"
-                        title="Delete"
+                        aria-label={t('deleteLabel')}
+                        title={t('deleteLabel')}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

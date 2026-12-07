@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 
 export default function ResetConfirmModal({ counterName, startValue = 0, onConfirm, onCancel }) {
-  const { t } = useI18n()
+  const { t, formatNumber } = useI18n()
   const confirmBtnRef = useRef(null)
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function ResetConfirmModal({ counterName, startValue = 0, onConfi
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="animate-backdrop-in fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onCancel()
       }}
@@ -34,15 +34,15 @@ export default function ResetConfirmModal({ counterName, startValue = 0, onConfi
         role="dialog"
         aria-modal="true"
         aria-labelledby="reset-dialog-title"
-        className="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 p-6 shadow-2xl"
+        className="animate-modal-in w-full max-w-sm rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 p-6 shadow-2xl"
       >
         <h2 id="reset-dialog-title" className="text-xl font-bold text-slate-900 dark:text-zinc-50 mb-2">
           {t('resetConfirmTitle')}
         </h2>
         <p className="text-sm text-slate-600 dark:text-zinc-400 mb-6 leading-relaxed">
           {t('resetConfirmBody')}{' '}
-          <span className="font-semibold text-slate-900 dark:text-zinc-100">({startValue})</span>
-          {counterName ? ` — ${counterName}` : ''}.
+          <span className="font-semibold text-slate-900 dark:text-zinc-100">({formatNumber(startValue)})</span>
+          {counterName ? `: ${counterName}` : ''}.
         </p>
         <div className="flex items-center justify-end gap-3">
           <button

@@ -35,21 +35,34 @@ function buildHeadTags(route, { SITE_URL, SITE_NAME, buildCanonical, buildJsonLd
     lines.push(`<link rel="canonical" href="${escapeHtml(canonical)}" />`)
   }
 
+  const ogLocales = { en: 'en_US', ar: 'ar_SA', es: 'es_US', pt: 'pt_BR', tr: 'tr_TR', id: 'id_ID', ja: 'ja_JP' }
+  const ogLocale = ogLocales[route.lang] || 'en_US'
+  const needsArabicFont = route.lang === 'ar' || route.id === 'tasbih-counter' || (route.path || '').endsWith('/tasbih-counter')
+  const arabicFontHref = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap'
+
   lines.push(
     '<meta property="og:type" content="website" />',
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
-    ...(route.path === '/' ? ['<meta property="og:locale" content="en_US" />'] : []),
+    `<meta property="og:locale" content="${ogLocale}" />`,
     ...(canonical ? [`<meta property="og:url" content="${escapeHtml(canonical)}" />`] : []),
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
     `<meta property="og:image" content="${escapeHtml(ogImg)}" />`,
-    ...(route.path === '/' ? [`<meta property="og:image:alt" content="${escapeHtml(route.title)}" />`] : []),
+    `<meta property="og:image:alt" content="${escapeHtml(route.title)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     ...(canonical ? [`<meta name="twitter:url" content="${escapeHtml(canonical)}" />`] : []),
     `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(ogImg)}" />`
   )
+
+  if (needsArabicFont) {
+    lines.push(
+      `<link rel="preload" as="style" href="${arabicFontHref}" />`,
+      `<link rel="stylesheet" data-arabic-font="true" href="${arabicFontHref}" media="print" onload="this.media='all'" />`,
+      `<noscript><link rel="stylesheet" href="${arabicFontHref}" /></noscript>`
+    )
+  }
 
   if (hasCanonical && route.alternates) {
     for (const [lang, altPath] of Object.entries(route.alternates)) {
@@ -71,11 +84,12 @@ function buildHeadTags(route, { SITE_URL, SITE_NAME, buildCanonical, buildJsonLd
 }
 
 function buildSitemapXml(routes, { buildCanonical }) {
-  const today = new Date().toISOString().split('T')[0]
+  const defaultLastmod = '2026-12-06'
   const urls = routes
     .filter((r) => !r.noindex)
     .map((route) => {
       const loc = buildCanonical(route.path)
+      const lastmod = route.lastmod || defaultLastmod
       const priority =
         route.path === '/'
           ? '1.0'
@@ -101,7 +115,7 @@ function buildSitemapXml(routes, { buildCanonical }) {
 
       return `  <url>
     <loc>${escapeHtml(loc)}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${escapeHtml(lastmod)}</lastmod>
     <changefreq>${route.type === 'tool' ? 'weekly' : 'monthly'}</changefreq>
     <priority>${priority}</priority>${xhtmlLinks ? '\n' + xhtmlLinks : ''}
   </url>`
@@ -116,8 +130,25 @@ ${urls}
 `
 }
 
-function renderTemplate(template, route, appHtml, helpers) {
-  const headTags = buildHeadTags(route, helpers)
+// <link rel="modulepreload"> for a page's own code-split chunks (and their imports), so the browser
+// fetches them in parallel with the main bundle instead of after it. Skips files the template already preloads.
+function modulePreloadTags(srcFiles, manifest, template) {
+  const seen = new Set()
+  const visit = (key) => {
+    const entry = manifest[key]
+    if (!entry || seen.has(entry.file)) return
+    seen.add(entry.file)
+    for (const imp of entry.imports || []) visit(imp)
+  }
+  srcFiles.forEach(visit)
+  return [...seen]
+    .filter((file) => !template.includes(`/${file}`))
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .join('\n  ')
+}
+
+function renderTemplate(template, route, appHtml, helpers, preloadTags = '') {
+  const headTags = buildHeadTags(route, helpers) + (preloadTags ? `\n  ${preloadTags}` : '')
   return template
     .replace(
       /<html[^>]*>/i,
@@ -136,7 +167,16 @@ async function run() {
 
   const serverEntryPath = path.resolve(ssrDir, 'entry-server.js')
   const serverModule = await import(pathToFileURL(serverEntryPath).href)
-  const { render, ROUTES, SITE_URL, SITE_NAME, buildCanonical, buildJsonLd } = serverModule
+  const { render, ROUTES, SITE_URL, SITE_NAME, buildCanonical, buildJsonLd, preloadAllContent, preloadAllPages, pageFileForPath, contentForPath } = serverModule
+  // Translated articles are code-split; load them all before rendering so every page is complete.
+  // Pages are code-split too.
+  await Promise.all([preloadAllContent(), preloadAllPages()])
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(distDir, '.vite/manifest.json'), 'utf-8'))
+  const preloadLinks = (routePath) => {
+    const content = contentForPath(routePath)
+    const files = [pageFileForPath(routePath), content && `src/data/${content.folder}/${content.lang}.js`]
+    return modulePreloadTags(files.filter(Boolean), manifest, template)
+  }
   const helpers = { SITE_URL, SITE_NAME, buildCanonical, buildJsonLd }
 
   const routesToPrerender = [
@@ -159,7 +199,7 @@ async function run() {
   let count = 0
   for (const route of routesToPrerender) {
     const appHtml = render(route.path)
-    const html = renderTemplate(template, route, appHtml, helpers)
+    const html = renderTemplate(template, route, appHtml, helpers, preloadLinks(route.path))
 
     const isDirIndex = route.path === '/' || route.path.endsWith('/')
     const cleanPath = route.path.replace(/^\/+|\/+$/g, '')
@@ -184,11 +224,11 @@ async function run() {
     noindex: true,
     noCanonical: true,
     noSchema: true,
-    title: 'Page Not Found – Number-Counter.com',
-    description: 'The requested page could not be found on Number-Counter.com. Choose from our free online counter tools below.',
+    title: 'Page Not Found | Number-Counter.com',
+    description: 'This page could not be found on Number-Counter.com. Pick one of our free online counting tools below.',
     ogImage: '/og/number-counter.png',
   }
-  const notFoundHtml = renderTemplate(template, notFoundMeta, render('/404-not-found'), helpers)
+  const notFoundHtml = renderTemplate(template, notFoundMeta, render('/404-not-found'), helpers, preloadLinks('/404-not-found'))
   fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8')
   count++
 
@@ -196,6 +236,9 @@ async function run() {
   const sitemapXml = buildSitemapXml(ROUTES, { buildCanonical })
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
   fs.writeFileSync(path.resolve(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+
+  // The build manifest is only needed here; do not deploy it
+  fs.rmSync(path.resolve(distDir, '.vite'), { recursive: true, force: true })
 
   // Clean up temporary SSR build output
   fs.rmSync(ssrDir, { recursive: true, force: true })
