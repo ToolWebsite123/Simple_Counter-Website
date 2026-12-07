@@ -89,32 +89,19 @@ function buildSitemapXml(routes, { buildCanonical }) {
           ? '0.8'
           : '0.5'
 
-      const xhtmlLinks = route.alternates
-        ? Object.entries(route.alternates)
-            .map(
-              ([lang, altPath]) =>
-                `    <xhtml:link rel="alternate" hreflang="${escapeHtml(lang)}" href="${escapeHtml(buildCanonical(altPath))}" />`
-            )
-            .concat(
-              route.alternates.en
-                ? `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(buildCanonical(route.alternates.en))}" />`
-                : []
-            )
-            .join('\n')
-        : ''
-
+      // hreflang alternates live in each page's <head> (buildHeadTags), so the sitemap stays a
+      // plain urlset: one method is enough for Google, and Chrome shows the file as a readable tree.
       return `  <url>
     <loc>${escapeHtml(loc)}</loc>
     <lastmod>${escapeHtml(lastmod)}</lastmod>
     <changefreq>${route.type === 'tool' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${priority}</priority>${xhtmlLinks ? '\n' + xhtmlLinks : ''}
+    <priority>${priority}</priority>
   </url>`
     })
     .join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>
 `
