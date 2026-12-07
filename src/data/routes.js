@@ -366,7 +366,7 @@ const BASE_ROUTES = [
     wave: 1,
     navLabel: 'Privacy Policy',
     title: 'Privacy Policy | Number-Counter.com',
-    lastmod: '2026-12-06',
+    lastmod: '2026-12-07',
     description: 'See how Number-Counter.com saves counts on your device with no accounts, ads, or tracking cookies.',
     h1: 'Privacy Policy',
     subtitle: 'Your counts stay on your device. Learn how browser storage, share links, and privacy work on Number-Counter.com.',

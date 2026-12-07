@@ -222,7 +222,7 @@ async function run() {
   fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8')
   count++
 
-  // Generate sitemap.xml in both dist/ and public/ (23 indexable URLs only; excludes /embed and 404.html)
+  // Generate sitemap.xml in both dist/ and public/ (indexable routes only; noindex pages and 404.html are left out)
   const sitemapXml = buildSitemapXml(ROUTES, { buildCanonical })
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
   fs.writeFileSync(path.resolve(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
