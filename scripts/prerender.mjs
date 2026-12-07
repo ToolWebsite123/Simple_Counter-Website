@@ -37,8 +37,6 @@ function buildHeadTags(route, { SITE_URL, SITE_NAME, buildCanonical, buildJsonLd
 
   const ogLocales = { en: 'en_US', ar: 'ar_SA', es: 'es_US', pt: 'pt_BR', tr: 'tr_TR', id: 'id_ID', ja: 'ja_JP' }
   const ogLocale = ogLocales[route.lang] || 'en_US'
-  const needsArabicFont = route.lang === 'ar' || route.id === 'tasbih-counter' || (route.path || '').endsWith('/tasbih-counter')
-  const arabicFontHref = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap'
 
   lines.push(
     '<meta property="og:type" content="website" />',
@@ -55,14 +53,6 @@ function buildHeadTags(route, { SITE_URL, SITE_NAME, buildCanonical, buildJsonLd
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(ogImg)}" />`
   )
-
-  if (needsArabicFont) {
-    lines.push(
-      `<link rel="preload" as="style" href="${arabicFontHref}" />`,
-      `<link rel="stylesheet" data-arabic-font="true" href="${arabicFontHref}" media="print" onload="this.media='all'" />`,
-      `<noscript><link rel="stylesheet" href="${arabicFontHref}" /></noscript>`
-    )
-  }
 
   if (hasCanonical && route.alternates) {
     for (const [lang, altPath] of Object.entries(route.alternates)) {

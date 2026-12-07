@@ -65,15 +65,6 @@ export function useDocumentHead(route) {
     setMeta('property', 'og:image', ogImg)
     setMeta('property', 'og:image:alt', route.title)
 
-    // Load Noto Naskh Arabic only when visiting Arabic or Tasbih routes
-    const needsArabicFont = route.lang === 'ar' || route.id === 'tasbih-counter' || (route.path || '').endsWith('/tasbih-counter')
-    if (needsArabicFont && !document.head.querySelector('link[data-arabic-font="true"]')) {
-      const fontLink = document.createElement('link')
-      fontLink.rel = 'stylesheet'
-      fontLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap'
-      fontLink.setAttribute('data-arabic-font', 'true')
-      document.head.appendChild(fontLink)
-    }
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', route.title)
     if (route.description) setMeta('name', 'twitter:description', route.description)

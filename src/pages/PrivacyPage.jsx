@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <ToolPageLayout route={route}>
       <div className="max-w-3xl space-y-6 text-slate-600 dark:text-zinc-400 mt-4">
         <section className="rounded-2xl bg-white dark:bg-[#111113] border border-[#E2E8F0] dark:border-zinc-800 shadow-sm p-6 sm:p-8 space-y-4">
-          <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Last updated: December 6, 2026</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Last updated: December 7, 2026</p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50">1. Summary</h2>
           <p className="leading-relaxed">
@@ -63,25 +63,9 @@ export default function PrivacyPage() {
             Our hosting provider uses these server logs to protect the site from abuse, diagnose technical errors, and keep the service running reliably.
           </p>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">6. Google Fonts</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">6. Fonts</h2>
           <p className="leading-relaxed">
-            This site loads the Inter font (and Noto Naskh Arabic on Tasbih and Arabic pages) from Google Fonts (
-            <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-900 text-blue-700 dark:text-blue-400 text-xs">fonts.googleapis.com</code>{' '}
-            and{' '}
-            <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-900 text-blue-700 dark:text-blue-400 text-xs">fonts.gstatic.com</code>
-            ). When your browser fetches these font files, Google receives your IP address and basic browser request details.
-          </p>
-          <p className="leading-relaxed">
-            You can learn how Google handles that information in the{' '}
-            <a
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
-            >
-              Google Privacy Policy
-            </a>
-            .
+            The Inter and Noto Naskh Arabic fonts used on this site are served directly from Number-Counter.com. Your browser does not contact Google Fonts or any other third-party font service when you visit our pages.
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">7. Emails You Send Us</h2>
@@ -115,17 +99,36 @@ export default function PrivacyPage() {
             .
           </p>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">11. Do Not Track</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">11. Visitors in the EU, UK, Brazil, and Other Regions</h2>
+          <p className="leading-relaxed">
+            If you are in the European Union, the United Kingdom, Brazil, or another region with a comprehensive privacy law (such as the GDPR, UK GDPR, or LGPD), the operator of Number-Counter.com is the controller of the limited personal data described in this policy.
+          </p>
+          <ul className="space-y-2 list-disc list-inside leading-relaxed">
+            <li>
+              <strong className="text-slate-900 dark:text-zinc-100">Server logs:</strong> processed on the basis of our legitimate interest in keeping the site secure and working, and kept only as long as our hosting provider needs them for that purpose.
+            </li>
+            <li>
+              <strong className="text-slate-900 dark:text-zinc-100">Emails you send us:</strong> processed to answer your message (your request, or our legitimate interest in replying), and deleted when they are no longer needed.
+            </li>
+            <li>
+              <strong className="text-slate-900 dark:text-zinc-100">Data in your browser:</strong> stays on your device and is never sent to us, so we cannot see, access, or delete it for you. You control it fully through the tools and your browser settings.
+            </li>
+          </ul>
+          <p className="leading-relaxed">
+            Our hosting provider may process server logs outside your country, including in the United States, under its own safeguards for international transfers. You have the right to request access to, correction of, deletion of, or a copy of personal data we hold about you, to object to or restrict its processing, and to lodge a complaint with your local data protection authority. To make a request, email us using the address in the Contact section below. We do not use your data for automated decision-making or profiling.
+          </p>
+
+          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">12. Do Not Track</h2>
           <p className="leading-relaxed">
             Some browsers send a Do Not Track (DNT) header to websites you visit. Because Number-Counter.com does not track visitors or run third-party tracking scripts, nothing changes on the site whether or not a DNT signal is sent.
           </p>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">12. Changes to This Policy</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">13. Changes to This Policy</h2>
           <p className="leading-relaxed">
             We may update this Privacy Policy from time to time if our tools or practices change. When we make changes, we will publish the updated version here and update the &quot;Last updated&quot; date at the top of this page.
           </p>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">13. Contact</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-50 pt-2">14. Contact</h2>
           <p className="leading-relaxed">
             If you have questions about this Privacy Policy, email us at{' '}
             <a href="mailto:contact@number-counter.com" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">

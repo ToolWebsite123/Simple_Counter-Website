@@ -1,4 +1,4 @@
-const CACHE_NAME = 'number-counter-v4'
+const CACHE_NAME = 'number-counter-v5'
 const PRECACHE_URLS = [
   '/',
   '/tally-counter',
