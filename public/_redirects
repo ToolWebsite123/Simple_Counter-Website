@@ -1,9 +1,0 @@
-# Permanent 301 redirects for retired Urdu routes
-/ur / 301
-/ur/ / 301
-/ur/tally-counter /tally-counter 301
-/ur/tasbih-counter /tasbih-counter 301
-/ur/* / 301
-
-# Serve real HTTP 404 for unknown routes (existing prerendered static routes are served first with 200)
-/* /404.html 404

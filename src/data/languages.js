@@ -3,7 +3,7 @@
 // LocalizedHomeContent and localized tool articles (links to the same-language page when it exists).
 //
 // To publish a new localized tool page: add the language code to LOCALIZED_TOOL_PAGES[toolId] AFTER the
-// version passes every test in docs/translation-progress.md. Nothing else needs to be edited for links,
+// translation is finished and reviewed. Nothing else needs to be edited for links,
 // hreflang, the language switcher or the sitemap.
 
 export const LANGUAGES = [
@@ -37,15 +37,8 @@ export const LOCALIZED_TOOL_PAGES = {
   'multi-counter': ['es', 'pt', 'tr', 'id', 'ja', 'ar'],
 }
 
-// Pages that existed before this translation project (hand-written routes in routes.js).
-// All legacy routes (/ar/tasbih-counter, /ar/tally-counter) have been migrated into LOCALIZED_TOOL_PAGES.
-export const LEGACY_LOCALIZED_TOOL_PAGES = {}
-
 export function hasLocalizedToolPage(toolId, lang) {
-  return (
-    (LOCALIZED_TOOL_PAGES[toolId] || []).includes(lang) ||
-    (LEGACY_LOCALIZED_TOOL_PAGES[toolId] || []).includes(lang)
-  )
+  return (LOCALIZED_TOOL_PAGES[toolId] || []).includes(lang)
 }
 
 // English tool ids are also the URL slugs ('tasbih-counter' -> /tasbih-counter), except the home page.
@@ -67,9 +60,5 @@ export function buildToolAlternates(toolId) {
     if (code !== 'en' && hasLocalizedToolPage(toolId, code)) alternates[code] = `/${code}/${toolId}`
   }
   return alternates
-}
-
-export function getLanguage(code) {
-  return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0]
 }
 

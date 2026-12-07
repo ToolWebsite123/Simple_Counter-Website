@@ -7,7 +7,7 @@ A fast, prerendered (SSG), offline-capable PWA multi-tool counting hub built wit
 - **Wave 1 (Core):** `/` (Number Counter), `/tally-counter`, `/click-counter`, `/tasbih-counter`
 - **Wave 2 (Smart & Speed):** `/auto-counter`, `/multi-counter`, `/people-counter`, `/score-counter`, `/cps-test`
 - **Wave 3 (Fitness, Timers & Utilities):** `/spacebar-counter`, `/rep-counter`, `/habit-counter`, `/countdown-timer`, `/stopwatch`, `/word-counter`, `/random-number`
-- **Localized RTL Pages:** `/ur/`, `/ur/tasbih-counter`, `/ur/tally-counter`, `/ar/`, `/ar/tasbih-counter`, `/ar/tally-counter`
+- **Localized Pages:** `/es`, `/pt`, `/ar` (RTL), `/tr`, `/id`, `/ja` home pages plus every tool at `/<lang>/<tool>` (e.g. `/es/tally-counter`)
 - **Embed & Trust:** `/embed`, `/about`, `/privacy`, `/contact`
 
 ## Key Features
